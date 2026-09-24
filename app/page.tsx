@@ -194,6 +194,29 @@ export default function Home() {
     void loadDemoOptions();
     void loadProductCatalog();
     loadFaqs();
+
+    // Load services for the Services section
+    (async function loadServices() {
+      try {
+        setServicesLoading(true);
+        setServicesError("");
+
+        const resp = await fetch("/api/Services", { cache: "no-store" });
+        const data = await resp.json();
+
+        if (!resp.ok) {
+          throw new Error(data?.error || "Services could not be loaded.");
+        }
+
+        const list = Array.isArray(data?.services) ? data.services : [];
+        setServicesList(list);
+      } catch (err) {
+        setServicesError(err instanceof Error ? err.message : String(err));
+        setServicesList([]);
+      } finally {
+        setServicesLoading(false);
+      }
+    })();
   }, []);
 
   const itemsByProduct = useMemo(() => {
@@ -220,6 +243,16 @@ export default function Home() {
   const [demoServices, setDemoServices] = useState<string[]>([]);
   const [demoServicesLoading, setDemoServicesLoading] = useState(false);
   const [demoServicesError, setDemoServicesError] = useState("");
+
+  const [servicesList, setServicesList] = useState<
+    {
+      name?: string;
+      service_name?: string;
+      service_description?: string;
+    }[]
+  >([]);
+  const [servicesLoading, setServicesLoading] = useState(true);
+  const [servicesError, setServicesError] = useState("");
 
   useEffect(() => {
     if (!demoOpen) return;
@@ -589,35 +622,61 @@ export default function Home() {
           </h2>
         </div>
         <div className="service-list">
-          {[
-            [
-              "01",
-              "Strategy & Architecture",
-              "Turn ideas and requirements into a technology roadmap that your business can deliver.",
-            ],
-            [
-              "02",
-              "Digital Platforms",
-              "Launch customer-facing and internal digital products that connect business goals to modern tools.",
-            ],
-            [
-              "03",
-              "Managed Infrastructure",
-              "Operate secure, agile cloud and communications environments with vendor alignment.",
-            ],
-            [
-              "04",
-              "Partner Enablement",
-              "Grow regional ecosystem capability with practical enablement and dependable supply.",
-            ],
-          ].map(([number, title, text]) => (
-            <a className="service-row" href="#contact" key={title}>
-              <span>{number}</span>
-              <h3>{title}</h3>
-              <p>{text}</p>
-              <b>↗</b>
-            </a>
-          ))}
+          {servicesLoading ? (
+            <p className="catalog-status">Loading services...</p>
+          ) : servicesError ? (
+            <p className="catalog-status error">{servicesError}</p>
+          ) : servicesList.length === 0 ? (
+            <>
+              {[
+                [
+                  "01",
+                  "Strategy & Architecture",
+                  "Turn ideas and requirements into a technology roadmap that your business can deliver.",
+                ],
+                [
+                  "02",
+                  "Digital Platforms",
+                  "Launch customer-facing and internal digital products that connect business goals to modern tools.",
+                ],
+                [
+                  "03",
+                  "Managed Infrastructure",
+                  "Operate secure, agile cloud and communications environments with vendor alignment.",
+                ],
+                [
+                  "04",
+                  "Partner Enablement",
+                  "Grow regional ecosystem capability with practical enablement and dependable supply.",
+                ],
+              ].map(([number, title, text]) => (
+                <a
+                  className="service-row"
+                  href="#contact"
+                  key={title as string}
+                >
+                  <span>{number}</span>
+                  <h3>{title}</h3>
+                  <p>{text}</p>
+                  <b>↗</b>
+                </a>
+              ))}
+            </>
+          ) : (
+            servicesList.map((s, idx) => {
+              const title = s.service_name || s.name || `Service ${idx + 1}`;
+              const desc = s.service_description || "No description available.";
+
+              return (
+                <a className="service-row" href="#contact" key={title}>
+                  <span>{String(idx + 1).padStart(2, "0")}</span>
+                  <h3>{title}</h3>
+                  <p>{desc}</p>
+                  <b>↗</b>
+                </a>
+              );
+            })
+          )}
         </div>
       </section>
 
