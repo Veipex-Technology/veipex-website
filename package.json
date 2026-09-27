@@ -12,7 +12,7 @@
   },
   "devDependencies": {
     "@types/node": "^20",
-    "@types/react": "^19",
+    "@types/react": "^19.3.0",
     "typescript": "^5"
   }
 }
