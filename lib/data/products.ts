@@ -1,5 +1,9 @@
 import "server-only";
-import { getLocalizedList, isErpConfigured } from "@/lib/erpnext/client";
+import {
+  getList,
+  getLocalizedList,
+  isErpConfigured,
+} from "@/lib/erpnext/client";
 import type { Locale } from "@/lib/i18n/config";
 import type { MenuNode, ProductSubItemList } from "@/lib/content/types";
 
@@ -34,9 +38,13 @@ export type SubItem = {
   description: string | null;
   summarize_features: string | null;
   key_feature: string | null;
-  sub_item_image: string | null;
+  sub_item_image: unknown;
   sheet_url: string | null;
   paner_of_page: string | null;
+};
+
+type FrappeFile = {
+  file_url: string | null;
 };
 
 const cache = { tags: ["products"] };
@@ -48,6 +56,29 @@ const slugify = (value: string) =>
     .replace(/^-|-$/g, "");
 
 export const productSlug = slugify;
+
+async function getSubItemGallery(name: string): Promise<string[]> {
+  if (!isErpConfigured()) return [];
+
+  try {
+    const files = await getList<FrappeFile>(
+      "File",
+      {
+        fields: ["file_url"],
+        filters: [
+          ["attached_to_doctype", "=", "Sub Item"],
+          ["attached_to_name", "=", name],
+          ["attached_to_field", "=", "sub_item_image"],
+        ],
+        limit: 100,
+      },
+      cache,
+    );
+    return files.flatMap((file) => (file.file_url ? [file.file_url] : []));
+  } catch {
+    return [];
+  }
+}
 
 const fallbackHomeSubItemLists: Record<Locale, ProductSubItemList[]> = {
   en: [
@@ -378,5 +409,10 @@ export async function getSubItemPageDataByPath(
   );
   if (!item) return null;
 
-  return { ...parent, item };
+  const gallery = await getSubItemGallery(item.name);
+  return {
+    ...parent,
+    parentItem: parent.item,
+    item: gallery.length ? { ...item, sub_item_image: gallery } : item,
+  };
 }

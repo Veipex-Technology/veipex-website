@@ -10,6 +10,7 @@ export type AboutHeaderProps = {
   description: string;
   bookDemoLabel: string;
   exploreSolutionsLabel: string;
+  highlights: string[];
 };
 
 export function AboutHeader({
@@ -19,6 +20,7 @@ export function AboutHeader({
   description,
   bookDemoLabel,
   exploreSolutionsLabel,
+  highlights,
 }: AboutHeaderProps) {
   return (
     <section className={styles.header} aria-labelledby="about-header-title">
@@ -57,25 +59,17 @@ export function AboutHeader({
 
         {/* Feature Highlights bar */}
         <div className={styles.featureBar}>
-          <div className={styles.featureItem}>
-            <span className={styles.featureDot} />
-            <span>Value-Added Distribution</span>
-          </div>
-          <div className={styles.featureDivider} aria-hidden="true" />
-          <div className={styles.featureItem}>
-            <span className={styles.featureDot} />
-            <span>Middle East & Africa Hubs</span>
-          </div>
-          <div className={styles.featureDivider} aria-hidden="true" />
-          <div className={styles.featureItem}>
-            <span className={styles.featureDot} />
-            <span>Certified Pre-Sales Architecture</span>
-          </div>
-          <div className={styles.featureDivider} aria-hidden="true" />
-          <div className={styles.featureItem}>
-            <span className={styles.featureDot} />
-            <span>24/7 SLA-Backed Support</span>
-          </div>
+          {highlights.map((highlight, index) => (
+            <div key={highlight} className={styles.featureGroup}>
+              {index > 0 ? (
+                <div className={styles.featureDivider} aria-hidden="true" />
+              ) : null}
+              <div className={styles.featureItem}>
+                <span className={styles.featureDot} />
+                <span>{highlight}</span>
+              </div>
+            </div>
+          ))}
         </div>
       </div>
     </section>

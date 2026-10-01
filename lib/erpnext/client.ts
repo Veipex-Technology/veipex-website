@@ -231,11 +231,46 @@ function pick<T>(source: Record<string, unknown>, keys: string[]): T {
   return Object.fromEntries(keys.map((key) => [key, source[key] ?? null])) as T;
 }
 
+type ErpAttachment = {
+  file_url?: string | null;
+  url?: string | null;
+};
+
+/** Normalizes Frappe Attach/Attachment Gallery values into file paths. */
+function attachmentPaths(value: unknown): string[] {
+  if (!value) return [];
+  if (Array.isArray(value)) return value.flatMap(attachmentPaths);
+  if (typeof value === "object") {
+    const attachment = value as ErpAttachment;
+    return attachmentPaths(attachment.file_url ?? attachment.url);
+  }
+  if (typeof value !== "string") return [];
+
+  const text = value.trim();
+  if (!text) return [];
+  if (text.startsWith("[") || text.startsWith("{")) {
+    try {
+      return attachmentPaths(JSON.parse(text));
+    } catch {
+      return [text];
+    }
+  }
+  return [text];
+}
+
 /** Turns an ERPNext file path into an absolute URL served by the Frappe site. */
-export function erpFileUrl(path?: string | null): string | null {
-  if (!path) return null;
+export function erpFileUrl(path?: unknown): string | null {
+  const [filePath] = attachmentPaths(path);
+  if (!filePath) return null;
   const base = process.env.ERPNEXT_IMAGE_URL?.replace(/\/$/, "");
   if (!base) return null;
-  const filePath = path.replace(/^https?:\/\/[^/]+/, "");
-  return `${base}${filePath.startsWith("/") ? "" : "/"}${filePath}`;
+  const normalizedPath = filePath.replace(/^https?:\/\/[^/]+/, "");
+  return `${base}${normalizedPath.startsWith("/") ? "" : "/"}${normalizedPath}`;
+}
+
+/** Turns a Frappe Attachment Gallery value into all absolute image URLs. */
+export function erpFileUrls(value?: unknown): string[] {
+  return attachmentPaths(value)
+    .map((path) => erpFileUrl(path))
+    .filter((url): url is string => Boolean(url));
 }

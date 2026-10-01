@@ -17,6 +17,7 @@ export type CardProps = {
   meta?: ReactNode;
   badge?: string;
   imageAspect?: "video" | "square" | "portrait";
+  unoptimizedImage?: boolean;
   delay?: number;
   className?: string;
 };
@@ -36,6 +37,7 @@ export function Card({
   meta,
   badge,
   imageAspect = "video",
+  unoptimizedImage = false,
   delay,
   className,
 }: CardProps) {
@@ -47,6 +49,7 @@ export function Card({
             src={image}
             alt=""
             fill
+            unoptimized={unoptimizedImage}
             sizes="(max-width: 640px) 100vw, 33vw"
             className={styles.image}
           />

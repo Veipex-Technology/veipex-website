@@ -7,7 +7,7 @@ export type Technology = {
   name: string;
   technology_category: string | null;
   description: string | null;
-  image: string | null;
+  custom_image: string | null;
 };
 
 export type TechnologyItem = {
@@ -15,6 +15,7 @@ export type TechnologyItem = {
   technology_item_name: string | null;
   assigned_to_technology_category: string | null;
   description: string | null;
+  custom_image: string | null;
 };
 
 const cache = { tags: ["technology"] };
@@ -98,7 +99,7 @@ export async function getHomeTechnologies(
       const records = await getLocalizedList<Technology>(
         "Technology",
         locale,
-        ["name", "technology_category", "description", "image"],
+        ["name", "technology_category", "description", "custom_image"],
         { limit: 4 },
         cache,
       );
@@ -110,6 +111,7 @@ export async function getHomeTechnologies(
             title: tech.technology_category || tech.name,
             description: tech.description || "",
             icon: "chip",
+            image: tech.custom_image,
             href: `/technologies/${slug}`,
           };
         });
@@ -127,7 +129,7 @@ export async function getTechnologyCatalog(locale: Locale) {
     getLocalizedList<Technology>(
       "Technology",
       locale,
-      ["name", "technology_category", "description", "image"],
+      ["name", "technology_category", "description", "custom_image"],
       {},
       cache,
     ),
@@ -139,12 +141,35 @@ export async function getTechnologyCatalog(locale: Locale) {
         "technology_item_name",
         "assigned_to_technology_category",
         "description",
+        "custom_image",
       ],
       {},
       cache,
     ),
   ]);
   return { technologies, technologyItems };
+}
+
+export async function getTechnologyPageData(
+  locale: Locale,
+  technologySlug: string,
+) {
+  const catalog = await getTechnologyCatalog(locale);
+  const technology = catalog.technologies.find(
+    (record) =>
+      record.name
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, "") === technologySlug,
+  );
+  if (!technology) return null;
+
+  return {
+    technology,
+    items: catalog.technologyItems.filter(
+      (item) => item.assigned_to_technology_category === technology.name,
+    ),
+  };
 }
 
 export async function getTechnologyMenuFromErp(
@@ -154,6 +179,6 @@ export async function getTechnologyMenuFromErp(
   return technologies.map((technology) => ({
     slug: technology.name.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
     title: technology.technology_category || technology.name,
-    image: technology.image,
+    image: technology.custom_image,
   }));
 }

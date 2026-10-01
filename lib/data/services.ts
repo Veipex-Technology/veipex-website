@@ -125,6 +125,7 @@ export async function getHomeServices(locale: Locale): Promise<ServiceCard[]> {
             title: s.service_name || s.name,
             description: s.service_description || "",
             icon: "sparkles",
+            image: s.image,
             href: `/services#${slug}`,
           };
         });

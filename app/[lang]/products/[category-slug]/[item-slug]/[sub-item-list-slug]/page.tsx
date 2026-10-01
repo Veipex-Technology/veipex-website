@@ -146,6 +146,7 @@ export default async function SubItemListPage({
                   undefined
                 }
                 image={erpFileUrl(subItem.sub_item_image)}
+                unoptimizedImage
                 href={localizedPath(
                   lang,
                   `/products/${categorySlug}/${itemSlug}/${subItemListSlug}/${productSlug(subItem.sub_item_name || subItem.name)}`,

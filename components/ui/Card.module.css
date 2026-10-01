@@ -21,7 +21,11 @@ a.card:focus-visible {
 
 .media {
   position: relative;
+  inline-size: calc(100% - 1.5rem);
+  margin-block-start: 0.75rem;
+  margin-inline: auto;
   overflow: hidden;
+  border-radius: var(--radius-sm);
   background: var(--color-surface-alt);
 }
 

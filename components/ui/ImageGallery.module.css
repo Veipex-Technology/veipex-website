@@ -1,0 +1,123 @@
+.gallery {
+  inline-size: 100%;
+}
+
+.stage {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  min-block-size: 320px;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: var(--gradient-soft);
+  box-shadow: var(--shadow-md);
+}
+
+.image {
+  object-fit: cover;
+  animation: reveal 360ms var(--ease-out);
+  width: auto !important;
+}
+
+.control {
+  position: absolute;
+  inset-block-start: 50%;
+  display: grid;
+  place-items: center;
+  inline-size: 3rem;
+  block-size: 3rem;
+  border: 1px solid rgb(255 255 255 / 0.55);
+  border-radius: 50%;
+  background: rgb(22 19 58 / 0.7);
+  color: #fff;
+  transform: translateY(-50%);
+  transition:
+    background-color var(--duration) var(--ease-out),
+    scale var(--duration) var(--ease-out);
+  backdrop-filter: blur(8px);
+}
+
+.control:hover,
+.control:focus-visible {
+  background: var(--color-primary);
+  scale: 1.08;
+}
+
+.previous {
+  inset-inline-start: 1.25rem;
+}
+
+.next {
+  inset-inline-end: 1.25rem;
+}
+
+.previous svg {
+  transform: rotate(180deg);
+}
+
+.next svg {
+  transform: none;
+}
+
+:global([dir="rtl"]) .previous svg {
+  transform: none;
+}
+
+:global([dir="rtl"]) .next svg {
+  transform: rotate(180deg);
+}
+
+.counter {
+  position: absolute;
+  inset-block-end: 1.25rem;
+  inset-inline-start: 50%;
+  padding: 0.35rem 0.7rem;
+  border: 1px solid rgb(255 255 255 / 0.45);
+  border-radius: var(--radius-pill);
+  background: rgb(22 19 58 / 0.65);
+  color: #fff;
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  transform: translateX(-50%);
+  backdrop-filter: blur(8px);
+}
+
+.empty {
+  display: grid;
+  min-block-size: 420px;
+  place-items: center;
+  padding: 2rem;
+  border-radius: var(--radius-md);
+  background: var(--gradient-soft);
+  color: var(--color-primary);
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    scale: 1.02;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@media (max-width: 560px) {
+  .stage {
+    min-block-size: 250px;
+  }
+
+  .control {
+    inline-size: 2.625rem;
+    block-size: 2.625rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .image {
+    animation: none;
+  }
+}

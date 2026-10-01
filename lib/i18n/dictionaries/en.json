@@ -231,6 +231,30 @@
     "success": "Thanks! Your download is starting.",
     "error": "We could not process your request. Please try again."
   },
+  "technologiesPage": {
+    "eyebrow": "Technology Portfolio",
+    "title": "Technology That Moves Business Forward",
+    "description": "Explore the technology domains and platforms we deliver with regional expertise, certified architecture, and dependable support."
+  },
+  "servicesPage": {
+    "eyebrow": "Engineering and Support",
+    "title": "Services Built Around Your Technology Goals",
+    "description": "From architecture and implementation to enablement and ongoing support, our services help enterprises turn technology into dependable business outcomes."
+  },
+  "technologyDetail": {
+    "itemsTitle": "Related Technology Items",
+    "itemsDescription": "Explore the platforms and capabilities within this technology domain.",
+    "bookDemoDescription": "Talk with our solutions team about applying this technology to your organization."
+  },
+  "subItemPage": {
+    "moreDetails": "More Details",
+    "keyFeatures": "Key Features",
+    "description": "Description",
+    "previousImage": "Previous image",
+    "nextImage": "Next image",
+    "whatsappMessage": "Hello, I would like more details about {name}.",
+    "whatsappUnavailable": "WhatsApp contact is currently unavailable."
+  },
   "requestDemo": {
     "eyebrow": "VEIPEX",
     "title": "Request a demo",
@@ -268,7 +292,13 @@
       "title": "Innovating Technology Distribution for a Smarter Future",
       "description": "Connecting global innovators with regional enterprises across the Middle East and Africa — delivering certified IT infrastructure across Cybersecurity, VoIP & IP-PBX, ERP, Custom Applications, CRM & POS.",
       "bookDemo": "Book A Demo",
-      "exploreSolutions": "Explore Solutions"
+      "exploreSolutions": "Explore Solutions",
+      "highlights": [
+        "Value-Added Distribution",
+        "Middle East & Africa Hubs",
+        "Certified Pre-Sales Architecture",
+        "24/7 SLA-Backed Support"
+      ]
     },
     "presence": {
       "eyebrow": "Our Regional Footprint",

@@ -49,9 +49,7 @@ export async function generateMetadata({
   };
 }
 
-export default async function AboutUsPage({
-  params,
-}: AboutPageProps) {
+export default async function AboutUsPage({ params }: AboutPageProps) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
 
@@ -77,13 +75,11 @@ export default async function AboutUsPage({
         description={p.header.description}
         bookDemoLabel={p.header.bookDemo}
         exploreSolutionsLabel={p.header.exploreSolutions}
+        highlights={p.header.highlights}
       />
 
       {/* 2. About Us (Veipex Overview) — API-driven rich text/content block + solutions portfolio + demo banner */}
-      <AboutOverview
-        locale={lang}
-        data={overview}
-      />
+      <AboutOverview locale={lang} data={overview} />
 
       {/* 3. Our Presence — grid of countries VEIPEX operates in (Egypt, Saudi Arabia, UAE, Kenya), API-driven */}
       <AboutPresence
