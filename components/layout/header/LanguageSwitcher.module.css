@@ -1,0 +1,31 @@
+.switcher {
+  display: inline-flex;
+  padding: 3px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: #fff;
+}
+
+.option {
+  min-inline-size: 38px;
+  padding: 0.375rem 0.625rem;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-poppins), system-ui, sans-serif;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  color: var(--color-muted);
+  transition:
+    background-color var(--duration) var(--ease-out),
+    color var(--duration) var(--ease-out);
+}
+
+.option:hover {
+  color: var(--color-primary);
+}
+
+.option[aria-current="true"] {
+  background: var(--color-primary);
+  color: #fff;
+}

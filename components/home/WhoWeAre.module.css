@@ -1,0 +1,112 @@
+.boxedCard {
+  position: relative;
+  padding: clamp(2rem, 1.8rem + 2.5vw, 4.5rem);
+  border-radius: var(--radius-lg);
+  background: #fff;
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+
+.boxedCard::before {
+  content: "";
+  position: absolute;
+  inset-block-start: -30%;
+  inset-inline-start: -15%;
+  inline-size: 400px;
+  block-size: 400px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(90 67 193 / 0.08), transparent 70%);
+  pointer-events: none;
+}
+
+.grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.25fr 0.95fr;
+  align-items: center;
+  gap: clamp(2rem, 3vw, 4rem);
+}
+
+.contentCol {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.title {
+  font-size: var(--fs-h2);
+  line-height: 1.25;
+}
+
+.paragraph {
+  font-size: 1rem;
+  color: var(--color-muted);
+  line-height: 1.75;
+}
+
+.ctaWrap {
+  margin-block-start: 0.5rem;
+}
+
+.statsCol {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+}
+
+.statBox {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.75rem 1.25rem;
+  border-radius: var(--radius-md);
+  background: var(--color-surface-alt);
+  border: 1px solid var(--color-border);
+  transition: all var(--duration) var(--ease-out);
+}
+
+.statBox:hover {
+  border-color: var(--color-accent);
+  box-shadow: var(--shadow-sm);
+  translate: 0 -3px;
+}
+
+.badgeBanner {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.85rem 1.25rem;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(135deg, var(--color-lavender), var(--color-sky));
+  color: var(--color-ink);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.badgeDot {
+  inline-size: 8px;
+  block-size: 8px;
+  border-radius: 50%;
+  background: var(--color-teal);
+  flex-shrink: 0;
+}
+
+@media (max-width: 960px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .statsGrid {
+    grid-template-columns: 1fr;
+  }
+}

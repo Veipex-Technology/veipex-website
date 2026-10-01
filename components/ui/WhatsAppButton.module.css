@@ -1,0 +1,29 @@
+.button {
+  position: fixed;
+  inset-block-end: clamp(1.25rem, 1rem + 1vw, 2rem);
+  inset-inline-end: clamp(1.25rem, 1rem + 1vw, 2rem);
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  inline-size: 58px;
+  block-size: 58px;
+  border-radius: 50%;
+  background: #25d366;
+  color: #fff;
+  box-shadow: 0 12px 28px -8px rgb(37 211 102 / 0.55);
+  transition:
+    translate var(--duration) var(--ease-out),
+    box-shadow var(--duration) var(--ease-out);
+}
+
+.button:hover {
+  translate: 0 -3px;
+  box-shadow: 0 16px 34px -8px rgb(37 211 102 / 0.65);
+}
+
+@media (max-width: 560px) {
+  .button {
+    inline-size: 52px;
+    block-size: 52px;
+  }
+}

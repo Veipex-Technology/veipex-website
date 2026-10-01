@@ -1,0 +1,78 @@
+.nav {
+  align-self: stretch;
+  margin-inline: auto;
+}
+
+.list {
+  display: flex;
+  align-items: stretch;
+  block-size: 100%;
+}
+
+.item {
+  position: relative;
+  display: flex;
+}
+
+/* The mega-menu positions against the header container instead of its trigger */
+.static {
+  position: static;
+}
+
+.trigger {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding-inline: 0.75rem;
+  border: 0;
+  background: none;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--color-ink);
+  transition: color var(--duration) var(--ease-out);
+}
+
+.trigger::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0.75rem;
+  inset-block-end: 1.25rem;
+  block-size: 2px;
+  border-radius: 2px;
+  background: var(--gradient-brand);
+  transform: scaleX(0);
+  transform-origin: var(--origin-start, left);
+  transition: transform var(--duration) var(--ease-out);
+}
+
+:global([dir="rtl"]) .trigger::after {
+  --origin-start: right;
+}
+
+.trigger:hover,
+.trigger[aria-expanded="true"],
+.trigger[aria-current="page"],
+.trigger[data-active] {
+  color: var(--color-primary);
+}
+
+.trigger:hover::after,
+.trigger[aria-expanded="true"]::after,
+.trigger[aria-current="page"]::after,
+.trigger[data-active]::after {
+  transform: scaleX(1);
+}
+
+.trigger:focus-visible {
+  outline-offset: -6px;
+}
+
+.caret {
+  transition: rotate var(--duration) var(--ease-out);
+}
+
+.trigger[aria-expanded="true"] .caret {
+  rotate: 180deg;
+}

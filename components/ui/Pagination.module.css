@@ -1,0 +1,72 @@
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-block-start: clamp(2rem, 1.5rem + 2vw, 3rem);
+}
+
+.list {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.item {
+  display: grid;
+  place-items: center;
+  inline-size: 42px;
+  block-size: 42px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-ink);
+  transition:
+    background-color var(--duration) var(--ease-out),
+    border-color var(--duration) var(--ease-out),
+    color var(--duration) var(--ease-out);
+}
+
+a.item:hover {
+  border-color: var(--color-accent);
+  color: var(--color-primary);
+}
+
+.item[aria-current="page"] {
+  border-color: transparent;
+  background: var(--gradient-brand);
+  color: #fff;
+}
+
+.item[aria-disabled="true"] {
+  border-color: var(--color-border);
+  color: var(--color-grey);
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.edge svg {
+  transition: translate var(--duration) var(--ease-out);
+}
+
+a.edge:hover svg {
+  translate: -3px 0;
+}
+
+:global([dir="rtl"]) a.edge:hover svg {
+  translate: 3px 0;
+}
+
+/* The trailing "next" control mirrors the shared chevron icon to point forward */
+.prev {
+  rotate: 180deg;
+}
+
+.gap {
+  display: grid;
+  place-items: center;
+  inline-size: 42px;
+  block-size: 42px;
+  color: var(--color-muted);
+}

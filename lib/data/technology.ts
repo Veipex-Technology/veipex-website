@@ -1,0 +1,159 @@
+import "server-only";
+import { getLocalizedList, isErpConfigured } from "@/lib/erpnext/client";
+import type { Locale } from "@/lib/i18n/config";
+import type { MenuNode, TechnologyCard } from "@/lib/content/types";
+
+export type Technology = {
+  name: string;
+  technology_category: string | null;
+  description: string | null;
+  image: string | null;
+};
+
+export type TechnologyItem = {
+  name: string;
+  technology_item_name: string | null;
+  assigned_to_technology_category: string | null;
+  description: string | null;
+};
+
+const cache = { tags: ["technology"] };
+
+const fallbackHomeTechnologies: Record<Locale, TechnologyCard[]> = {
+  en: [
+    {
+      slug: "business-applications",
+      title: "Business Applications",
+      description:
+        "Modern ERP, CRM, and POS platforms that unify financials, supply chain, retail operations, and customer relationships.",
+      icon: "chart",
+      href: "/technologies/business-applications",
+    },
+    {
+      slug: "cyber-security",
+      title: "Cyber Security",
+      description:
+        "Multi-layered defense with next-generation firewalls, endpoint detection and response (EDR), and identity-driven access.",
+      icon: "shield",
+      href: "/technologies/cyber-security",
+    },
+    {
+      slug: "unified-communications",
+      title: "Unified Communications",
+      description:
+        "Enterprise-grade VoIP, cloud IP-PBX, and conference systems delivering crystal-clear voice and secure team collaboration.",
+      icon: "phone",
+      href: "/technologies/unified-communications",
+    },
+    {
+      slug: "automation-ai",
+      title: "Automation & AI",
+      description:
+        "Intelligent workflows, AI-assisted analytics, and data integration that remove friction and accelerate regional business growth.",
+      icon: "sparkles",
+      href: "/technologies/automation-ai",
+    },
+  ],
+  ar: [
+    {
+      slug: "business-applications",
+      title: "تطبيقات الأعمال",
+      description:
+        "منصات ERP و CRM ونقاط البيع الحديثة التي توحد الإدارة المالية وسلاسل الإمداد وعمليات التجزئة وإدارة علاقات العملاء.",
+      icon: "chart",
+      href: "/technologies/business-applications",
+    },
+    {
+      slug: "cyber-security",
+      title: "الأمن السيبراني",
+      description:
+        "دفاع متعدد الطبقات يشمل جدران الحماية المتقدمة وكشف التهديدات الطرفية (EDR) وإدارة الوصول المستندة إلى الهوية.",
+      icon: "shield",
+      href: "/technologies/cyber-security",
+    },
+    {
+      slug: "unified-communications",
+      title: "الاتصالات الموحدة",
+      description:
+        "حلول VoIP بمستوى المؤسسات ومقاسم IP-PBX سحابية وأنظمة مؤتمرات تمنحك اتصالاً صوتيًا فائق النقاء وتواصلاً آمنًا للفرق.",
+      icon: "phone",
+      href: "/technologies/unified-communications",
+    },
+    {
+      slug: "automation-ai",
+      title: "الأتمتة والذكاء الاصطناعي",
+      description:
+        "مسارات عمل ذكية وتحليلات مدعومة بالذكاء الاصطناعي وتكامل للبيانات يزيل التعقيد ويسرع نمو الأعمال الإقليمية.",
+      icon: "sparkles",
+      href: "/technologies/automation-ai",
+    },
+  ],
+};
+
+export async function getHomeTechnologies(
+  locale: Locale,
+): Promise<TechnologyCard[]> {
+  if (isErpConfigured()) {
+    try {
+      const records = await getLocalizedList<Technology>(
+        "Technology",
+        locale,
+        ["name", "technology_category", "description", "image"],
+        { limit: 4 },
+        cache,
+      );
+      if (records.length >= 4) {
+        return records.slice(0, 4).map((tech) => {
+          const slug = tech.name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+          return {
+            slug,
+            title: tech.technology_category || tech.name,
+            description: tech.description || "",
+            icon: "chip",
+            href: `/technologies/${slug}`,
+          };
+        });
+      }
+    } catch {
+      // Fallback
+    }
+  }
+
+  return fallbackHomeTechnologies[locale];
+}
+
+export async function getTechnologyCatalog(locale: Locale) {
+  const [technologies, technologyItems] = await Promise.all([
+    getLocalizedList<Technology>(
+      "Technology",
+      locale,
+      ["name", "technology_category", "description", "image"],
+      {},
+      cache,
+    ),
+    getLocalizedList<TechnologyItem>(
+      "Technology Item",
+      locale,
+      [
+        "name",
+        "technology_item_name",
+        "assigned_to_technology_category",
+        "description",
+      ],
+      {},
+      cache,
+    ),
+  ]);
+  return { technologies, technologyItems };
+}
+
+export async function getTechnologyMenuFromErp(
+  locale: Locale,
+): Promise<MenuNode[]> {
+  const { technologies } = await getTechnologyCatalog(locale);
+  return technologies.map((technology) => ({
+    slug: technology.name.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
+    title: technology.technology_category || technology.name,
+    image: technology.image,
+  }));
+}

@@ -1,0 +1,29 @@
+.wrap {
+  text-align: center;
+  background: var(--gradient-soft);
+  min-block-size: 60vh;
+  display: grid;
+  place-items: center;
+}
+
+.code {
+  font-size: clamp(5rem, 3rem + 10vw, 9rem);
+  font-weight: 800;
+  line-height: 1;
+  background: var(--gradient-brand);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.title {
+  margin-block: 1rem 0.75rem;
+  font-size: var(--fs-h2);
+}
+
+.description {
+  max-width: 48ch;
+  margin-inline: auto;
+  margin-block-end: 2rem;
+  color: var(--color-muted);
+}

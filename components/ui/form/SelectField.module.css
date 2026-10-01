@@ -1,0 +1,19 @@
+.wrapper {
+  position: relative;
+  display: block;
+}
+
+.select {
+  appearance: none;
+  padding-inline-end: 2.75rem;
+  cursor: pointer;
+}
+
+.caret {
+  position: absolute;
+  inset-inline-end: 0.875rem;
+  inset-block-start: 50%;
+  translate: 0 -50%;
+  pointer-events: none;
+  color: var(--color-muted);
+}

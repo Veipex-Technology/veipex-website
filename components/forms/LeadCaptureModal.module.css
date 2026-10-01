@@ -1,0 +1,20 @@
+.form {
+  display: grid;
+  gap: 1.25rem;
+  margin-block-start: 1.5rem;
+}
+
+.formError {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-coral);
+}
+
+.success {
+  margin-block-start: 1.5rem;
+  padding: 1rem 1.125rem;
+  border-radius: var(--radius-sm);
+  background: rgb(0 190 166 / 0.1);
+  color: var(--color-teal);
+  font-weight: 600;
+}

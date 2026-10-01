@@ -1,0 +1,101 @@
+.header {
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(3.5rem, 2.5rem + 5vw, 6.5rem) clamp(3rem, 2rem + 3vw, 4.5rem);
+  background: var(--gradient-soft);
+  border-block-end: 1px solid var(--color-border);
+}
+
+.glow {
+  position: absolute;
+  inset-block-start: -30%;
+  inset-inline-end: -10%;
+  inline-size: 60vw;
+  block-size: 60vw;
+  max-inline-size: 900px;
+  max-block-size: 900px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgb(123 97 255 / 0.18),
+    rgb(47 128 237 / 0.08) 50%,
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+.content {
+  position: relative;
+  max-inline-size: 820px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.title {
+  font-size: var(--fs-display);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.18;
+}
+
+:global(html[lang="ar"]) .title {
+  letter-spacing: 0;
+  line-height: 1.35;
+}
+
+.description {
+  font-size: var(--fs-lead);
+  color: var(--color-muted);
+  line-height: 1.7;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-block-start: 0.75rem;
+}
+
+.featureBar {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem;
+  margin-block-start: clamp(2.5rem, 2rem + 2vw, 3.75rem);
+  padding: 1rem 1.5rem;
+  border-radius: var(--radius-md);
+  background: #fff;
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.featureItem {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.featureDot {
+  inline-size: 8px;
+  block-size: 8px;
+  border-radius: 50%;
+  background: var(--color-teal);
+  flex-shrink: 0;
+}
+
+.featureDivider {
+  inline-size: 1px;
+  block-size: 18px;
+  background: var(--color-border);
+}
+
+@media (max-width: 768px) {
+  .featureDivider {
+    display: none;
+  }
+}

@@ -8,11 +8,13 @@
     "start": "next start"
   },
   "dependencies": {
-    "next": "16.3.4"
+    "next": "16.3.4",
+    "server-only": "^0.0.1"
   },
   "devDependencies": {
     "@types/node": "^20",
     "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
     "typescript": "^5"
   }
 }

@@ -1,0 +1,123 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { isLocale } from "@/lib/i18n/config";
+import { getDictionary } from "@/lib/i18n/get-dictionary";
+
+// Data services (API-driven / ERPNext-backed with fallback)
+import {
+  getAboutOverview,
+  getRegionalPresence,
+  getQuoteAchievements,
+  getMissionVisionValues,
+} from "@/lib/data/about";
+
+// Section components
+import { AboutHeader } from "@/components/about/AboutHeader";
+import { AboutOverview } from "@/components/about/AboutOverview";
+import { AboutPresence } from "@/components/about/AboutPresence";
+import { AboutQuoteAchievements } from "@/components/about/AboutQuoteAchievements";
+import { AboutMissionVision } from "@/components/about/AboutMissionVision";
+import { AboutCtaBand } from "@/components/about/AboutCtaBand";
+
+type AboutPageProps = {
+  params: Promise<{ lang: string }>;
+};
+
+export async function generateMetadata({
+  params,
+}: AboutPageProps): Promise<Metadata> {
+  const { lang } = await params;
+  if (!isLocale(lang)) return {};
+  const dict = await getDictionary(lang);
+
+  return {
+    title: dict.aboutPage.header.title,
+    description: dict.aboutPage.header.description,
+    alternates: {
+      canonical: `/${lang}/about-us`,
+      languages: {
+        en: "/en/about-us",
+        ar: "/ar/about-us",
+        "x-default": "/en/about-us",
+      },
+    },
+    openGraph: {
+      title: `${dict.aboutPage.header.title} | ${dict.meta.siteName}`,
+      description: dict.aboutPage.header.description,
+      url: `/${lang}/about-us`,
+    },
+  };
+}
+
+export default async function AboutUsPage({
+  params,
+}: AboutPageProps) {
+  const { lang } = await params;
+  if (!isLocale(lang)) notFound();
+
+  // Fetch dictionary and API-driven sections in parallel
+  const [dict, overview, presence, quoteAchievements, missionVisionValues] =
+    await Promise.all([
+      getDictionary(lang),
+      getAboutOverview(lang),
+      getRegionalPresence(lang),
+      getQuoteAchievements(lang),
+      getMissionVisionValues(lang),
+    ]);
+
+  const p = dict.aboutPage;
+
+  return (
+    <>
+      {/* 1. Page header/banner with prominent primary "Book A Demo" CTA */}
+      <AboutHeader
+        locale={lang}
+        eyebrow={p.header.eyebrow}
+        title={p.header.title}
+        description={p.header.description}
+        bookDemoLabel={p.header.bookDemo}
+        exploreSolutionsLabel={p.header.exploreSolutions}
+      />
+
+      {/* 2. About Us (Veipex Overview) — API-driven rich text/content block + solutions portfolio + demo banner */}
+      <AboutOverview
+        locale={lang}
+        data={overview}
+      />
+
+      {/* 3. Our Presence — grid of countries VEIPEX operates in (Egypt, Saudi Arabia, UAE, Kenya), API-driven */}
+      <AboutPresence
+        eyebrow={p.presence.eyebrow}
+        title={p.presence.title}
+        description={p.presence.description}
+        activeBadge={p.presence.activeBadge}
+        countries={presence}
+      />
+
+      {/* 4. Quote + Achievements Counter — highlighted quote alongside animated stats counter */}
+      <AboutQuoteAchievements
+        eyebrow={p.quote.eyebrow}
+        title={p.quote.title}
+        data={quoteAchievements}
+      />
+
+      {/* 5. Mission & Vision & Values — 3 side-by-side sections with visual, title, description, API-driven */}
+      <AboutMissionVision
+        eyebrow={p.missionVision.eyebrow}
+        title={p.missionVision.title}
+        description={p.missionVision.description}
+        items={missionVisionValues}
+      />
+
+      {/* Prominent Closing CTA Band */}
+      <AboutCtaBand
+        locale={lang}
+        eyebrow={p.cta.eyebrow}
+        title={p.cta.title}
+        description={p.cta.description}
+        bookDemoLabel={p.cta.bookDemo}
+        contactUsLabel={p.cta.contactUs}
+      />
+    </>
+  );
+}

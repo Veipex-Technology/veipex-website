@@ -1,0 +1,89 @@
+.form {
+  padding: clamp(1.5rem, 4vw, 3rem);
+  border: 1px solid rgb(230 232 240 / 0.8);
+  border-radius: var(--radius-md);
+  background: rgb(255 255 255 / 0.88);
+  box-shadow: var(--shadow-lg);
+  backdrop-filter: blur(10px);
+}
+
+.formHeader {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: center;
+  padding-block-end: 1.5rem;
+  border-block-end: 1px solid var(--color-border);
+  color: var(--color-muted);
+  font-size: 0.875rem;
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-block: 1.75rem;
+}
+
+.fields > :nth-child(3),
+.fields > :nth-child(9) {
+  grid-column: 1 / -1;
+}
+
+.formError {
+  margin-block-end: 1rem;
+  color: var(--color-coral);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.success {
+  align-self: start;
+  padding: clamp(2rem, 5vw, 4rem);
+  border-radius: var(--radius-md);
+  background: var(--color-ink);
+  color: #fff;
+  box-shadow: var(--shadow-lg);
+}
+
+.successMark {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  margin-block-end: 2rem;
+  border-radius: 50%;
+  background: var(--color-teal);
+  color: var(--color-ink);
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.success h2 {
+  color: #fff;
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+}
+
+.success p {
+  margin-block-start: 1rem;
+  color: rgb(255 255 255 / 0.78);
+}
+
+@media (max-width: 560px) {
+  .formHeader {
+    display: block;
+  }
+
+  .formHeader > p:last-child {
+    margin-block-start: 0.5rem;
+  }
+
+  .fields {
+    grid-template-columns: 1fr;
+  }
+
+  .fields > :nth-child(3),
+  .fields > :nth-child(9) {
+    grid-column: auto;
+  }
+}

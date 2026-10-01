@@ -1,0 +1,139 @@
+.wrapper {
+  display: grid;
+  grid-template-columns: 1.15fr 0.95fr;
+  align-items: stretch;
+  gap: 2rem;
+}
+
+.quoteCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(2rem, 1.8rem + 2vw, 3.5rem);
+  border-radius: var(--radius-lg);
+  background: var(--gradient-brand);
+  color: #fff;
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+
+.quoteCard::before {
+  content: "";
+  position: absolute;
+  inset-block-start: -40%;
+  inset-inline-end: -20%;
+  inline-size: 350px;
+  block-size: 350px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(255 255 255 / 0.15), transparent 70%);
+  pointer-events: none;
+}
+
+.quoteMark {
+  font-family: Georgia, serif;
+  font-size: 5rem;
+  line-height: 0.8;
+  color: rgb(255 255 255 / 0.35);
+  margin-block-end: 0.5rem;
+  user-select: none;
+}
+
+.quoteText {
+  margin: 0;
+  font-size: clamp(1.1rem, 1rem + 0.4vw, 1.35rem);
+  font-weight: 500;
+  line-height: 1.7;
+  color: rgb(255 255 255 / 0.95);
+  font-style: italic;
+  margin-block-end: 2rem;
+}
+
+:global(html[lang="ar"]) .quoteText {
+  font-style: normal;
+  line-height: 1.8;
+}
+
+.authorInfo {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding-block-start: 1.5rem;
+  border-block-start: 1px solid rgb(255 255 255 / 0.2);
+}
+
+.authorAvatar {
+  display: grid;
+  place-items: center;
+  inline-size: 48px;
+  block-size: 48px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.2);
+  border: 2px solid rgb(255 255 255 / 0.4);
+}
+
+.avatarInitial {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #fff;
+}
+
+.authorName {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #fff;
+  font-style: normal;
+  display: block;
+}
+
+.authorTitle {
+  font-size: 0.85rem;
+  color: rgb(255 255 255 / 0.75);
+}
+
+.statsCard {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(1.75rem, 1.5rem + 1vw, 2.5rem);
+  border-radius: var(--radius-lg);
+  background: #fff;
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+}
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+}
+
+.statBox {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem 1rem;
+  border-radius: var(--radius-md);
+  background: var(--color-surface-alt);
+  border: 1px solid var(--color-border);
+  transition: all var(--duration) var(--ease-out);
+}
+
+.statBox:hover {
+  border-color: var(--color-accent);
+  box-shadow: var(--shadow-sm);
+  translate: 0 -3px;
+}
+
+@media (max-width: 960px) {
+  .wrapper {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .statsGrid {
+    grid-template-columns: 1fr;
+  }
+}

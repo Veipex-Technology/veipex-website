@@ -1,0 +1,100 @@
+/* Shared open/close animation for header panels (also used by MegaMenu via composes) */
+.panelBase {
+  position: absolute;
+  inset-block-start: 100%;
+  z-index: 40;
+  background: #fff;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  opacity: 0;
+  visibility: hidden;
+  translate: 0 8px;
+  transition:
+    opacity 220ms var(--ease-out),
+    translate 220ms var(--ease-out),
+    visibility 0s linear 220ms;
+}
+
+.panelBase[data-open="true"] {
+  opacity: 1;
+  visibility: visible;
+  translate: 0 0;
+  transition:
+    opacity 220ms var(--ease-out),
+    translate 220ms var(--ease-out),
+    visibility 0s;
+}
+
+.panel {
+  composes: panelBase;
+  inset-inline-start: -0.5rem;
+  min-inline-size: 290px;
+  padding: 0.625rem;
+}
+
+.list {
+  display: grid;
+  gap: 2px;
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0.625rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--color-ink);
+  transition:
+    background-color var(--duration) var(--ease-out),
+    color var(--duration) var(--ease-out);
+}
+
+.link:hover,
+.link:focus-visible {
+  background: #f5f3ff;
+  color: var(--color-primary);
+}
+
+.link:hover > span:first-child,
+.link:focus-visible > span:first-child,
+.link[aria-current="page"] > span:first-child {
+  background: var(--color-primary);
+  color: #fff;
+}
+
+.link[aria-current="page"] {
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.title {
+  line-height: 1.35;
+}
+
+.overview {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-block-start: 0.5rem;
+  padding: 0.75rem 0.75rem 0.375rem;
+  border-block-start: 1px solid var(--color-border);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.overview svg {
+  transition: translate var(--duration) var(--ease-out);
+}
+
+.overview:hover svg {
+  translate: 4px 0;
+}
+
+:global([dir="rtl"]) .overview:hover svg {
+  translate: -4px 0;
+}

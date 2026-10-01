@@ -1,0 +1,67 @@
+.band {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2.5rem;
+  padding: clamp(2.5rem, 2rem + 3vw, 4rem);
+  border-radius: var(--radius-lg);
+  background: var(--gradient-brand);
+  color: #fff;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+
+.band::after {
+  content: "";
+  position: absolute;
+  inset-block-start: -60%;
+  inset-inline-end: -10%;
+  inline-size: 400px;
+  block-size: 400px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(255 255 255 / 0.2), transparent 70%);
+  pointer-events: none;
+}
+
+.copy {
+  max-inline-size: 640px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-eyebrow);
+  color: var(--color-lavender);
+}
+
+.title {
+  font-size: var(--fs-h2);
+  color: #fff;
+  line-height: 1.25;
+}
+
+.description {
+  font-size: var(--fs-lead);
+  color: rgb(255 255 255 / 0.88);
+  line-height: 1.65;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  flex-shrink: 0;
+}
+
+@media (max-width: 860px) {
+  .band {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

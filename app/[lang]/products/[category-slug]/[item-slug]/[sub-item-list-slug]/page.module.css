@@ -1,0 +1,102 @@
+.header {
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(3.5rem, 2.5rem + 5vw, 6.5rem);
+  background: var(--gradient-soft);
+  border-block-end: 1px solid var(--color-border);
+}
+
+.header::before {
+  position: absolute;
+  inset: 0;
+  background: var(--cover-image) center / cover;
+  content: "";
+  opacity: 0;
+}
+
+.headerWithImage::before {
+  opacity: 0.06;
+}
+
+.headerContent,
+.headerDescription {
+  position: relative;
+}
+
+.headerTitle {
+  max-inline-size: 820px;
+  margin-block-start: 1rem;
+  font-size: var(--fs-display);
+  font-weight: 800;
+}
+
+.headerDescription {
+  max-inline-size: 760px;
+  margin-block-start: 1.25rem;
+  font-size: var(--fs-lead);
+  color: var(--color-muted);
+}
+
+.details {
+  max-inline-size: 860px;
+  margin-inline: auto;
+}
+
+.details :global(.heading) {
+  margin-block-end: 1.5rem;
+}
+
+.richText {
+  color: var(--color-body);
+  line-height: 1.8;
+}
+
+.richText :global(p) {
+  margin-block-end: 1rem;
+}
+
+.richText :global(p:last-child) {
+  margin-block-end: 0;
+}
+
+.richText :global(ul),
+.richText :global(ol) {
+  margin-block: 1rem;
+  padding-inline-start: 1.5rem;
+}
+
+.richText :global(a) {
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.pageDescription {
+  max-inline-size: 860px;
+  margin-block: 3rem;
+  padding: 1.5rem 2rem;
+  border-inline-start: 4px solid var(--color-accent);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-alt);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (max-width: 860px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 580px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

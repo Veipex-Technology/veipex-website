@@ -1,0 +1,150 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-pill);
+  font-family: inherit;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  transition:
+    translate var(--duration) var(--ease-out),
+    box-shadow var(--duration) var(--ease-out),
+    background-color var(--duration) var(--ease-out),
+    color var(--duration) var(--ease-out),
+    border-color var(--duration) var(--ease-out),
+    opacity var(--duration) var(--ease-out);
+}
+
+.sm {
+  padding: 0.5625rem 1.125rem;
+  font-size: 0.875rem;
+}
+
+.md {
+  padding: 0.8125rem 1.5rem;
+  font-size: 0.9375rem;
+}
+
+.lg {
+  padding: 1rem 1.875rem;
+  font-size: 1rem;
+}
+
+.fullWidth {
+  inline-size: 100%;
+}
+
+.button:hover {
+  translate: 0 -2px;
+}
+
+.button:disabled,
+.button[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: 0.6;
+  translate: none;
+}
+
+.icon {
+  flex-shrink: 0;
+  transition: translate var(--duration) var(--ease-out);
+}
+
+.trailing {
+  order: 1;
+}
+
+.button:hover:not(:disabled) .trailing {
+  translate: 4px 0;
+}
+
+:global([dir="rtl"]) .button:hover:not(:disabled) .trailing {
+  translate: -4px 0;
+}
+
+.button:hover:not(:disabled) .leading {
+  translate: -3px 0;
+}
+
+:global([dir="rtl"]) .button:hover:not(:disabled) .leading {
+  translate: 3px 0;
+}
+
+.spinner {
+  inline-size: 1em;
+  block-size: 1em;
+  border: 2px solid currentColor;
+  border-inline-end-color: transparent;
+  border-radius: 50%;
+  opacity: 0.9;
+  animation: spin 700ms linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------- Variants ---------- */
+.primary {
+  background: var(--gradient-brand);
+  background-size: 150% 100%;
+  color: #fff;
+  box-shadow: var(--shadow-md);
+}
+
+.primary:hover:not(:disabled) {
+  background-position: 100% 0;
+  box-shadow: var(--shadow-lg);
+}
+
+.secondary {
+  background: transparent;
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.secondary:hover:not(:disabled) {
+  background: var(--color-primary);
+  color: #fff;
+}
+
+.text {
+  padding-inline: 0.25rem;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-primary);
+}
+
+.text:hover:not(:disabled) {
+  color: var(--color-primary-700);
+  translate: none;
+}
+
+.text:hover:not(:disabled) .trailing {
+  translate: 4px 0;
+}
+
+/* On brand-colored / dark surfaces (e.g. the home CTA band) */
+.ghost {
+  background: rgb(255 255 255 / 0.14);
+  border-color: rgb(255 255 255 / 0.4);
+  color: #fff;
+}
+
+.ghost:hover:not(:disabled) {
+  background: rgb(255 255 255 / 0.24);
+}
+
+.light {
+  background: #fff;
+  color: var(--color-primary);
+}
+
+.light:hover:not(:disabled) {
+  box-shadow: 0 12px 30px -10px rgb(0 0 0 / 0.3);
+}

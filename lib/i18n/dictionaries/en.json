@@ -1,0 +1,301 @@
+{
+  "meta": {
+    "siteName": "Veipex Technologies",
+    "tagline": "Innovate Your World",
+    "defaultTitle": "Veipex Technologies | Innovate Your World",
+    "defaultDescription": "We redefine technology distribution for a smarter future — connecting global innovators with regional enterprises. Cybersecurity, VoIP, IP-PBX, ERP, websites, mobile apps, CRM & POS."
+  },
+  "a11y": {
+    "skipToContent": "Skip to main content",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "mainNav": "Main navigation",
+    "footerNav": "Footer navigation",
+    "legalNav": "Legal",
+    "switchLanguage": "Switch language",
+    "home": "Veipex Technologies home",
+    "social": "Veipex on {platform}",
+    "whatsapp": "Chat with us on WhatsApp"
+  },
+  "nav": {
+    "home": "Home",
+    "products": "Products",
+    "technologies": "Technologies",
+    "services": "Services",
+    "partners": "Partners",
+    "resources": "Resources",
+    "about": "About Us"
+  },
+  "resources": {
+    "blog": "Blog",
+    "events": "Events",
+    "faq": "FAQ",
+    "contactUs": "Contact Us",
+    "career": "Career"
+  },
+  "menu": {
+    "categories": "Categories",
+    "items": "Product lines",
+    "subItems": "Products",
+    "allProducts": "View all products",
+    "allTechnologies": "View all technologies",
+    "allServices": "View all services"
+  },
+  "cta": {
+    "reachUs": "Reach Us",
+    "learnMore": "Learn more",
+    "requestDemo": "Request a demo",
+    "bookDemo": "Book A Demo",
+    "becomePartner": "Become a Partner",
+    "backHome": "Back to home"
+  },
+  "home": {
+    "hero": {
+      "eyebrow": "Innovate Your World",
+      "headlinePrefix": "At Veipex Technology, we",
+      "headlineHighlight": "Innovate Your World.",
+      "headlineBody": "We redefine technology distribution for a smarter future — connecting global innovators with regional enterprises.",
+      "cta": "Reach Us",
+      "slides": [
+        {
+          "eyebrow": "Enterprise Cybersecurity",
+          "title": "Shielding Regional Enterprises Against Advanced Cyber Threats",
+          "description": "Next-generation firewalls, zero-trust network architectures, and automated endpoint protection from global security leaders.",
+          "badge": "Cyber Defense"
+        },
+        {
+          "eyebrow": "Unified Communications & VoIP",
+          "title": "Seamless Enterprise Voice & Cloud IP-PBX Telephony",
+          "description": "High-availability IP phone systems, VoIP gateways, and collaborative telephony engineered for resilient business operations.",
+          "badge": "Enterprise Telecom"
+        },
+        {
+          "eyebrow": "Digital Business & ERP",
+          "title": "Unifying Regional Commerce with Modern ERP & CRM",
+          "description": "Intelligent supply chain, multi-currency financials, connected POS, and custom mobile portals on Frappe/ERPNext.",
+          "badge": "Business Systems"
+        }
+      ]
+    },
+    "whoWeAre": {
+      "eyebrow": "Who We Are",
+      "title": "Bridging Global Technology Innovators with Regional Ambition",
+      "p1": "Veipex Technologies is a premier value-added distributor of next-generation enterprise technology. Headquartered regionally, we empower resellers, system integrators, and enterprises with curated infrastructure portfolios across Cybersecurity, VoIP & IP-PBX, ERP, Custom Web & Mobile Platforms, and modern POS.",
+      "p2": "We don't merely move hardware — our team of certified solutions architects delivers pre-sales engineering, localization, deployment guidance, and SLA-backed support to ensure technology investments generate tangible enterprise value.",
+      "cta": "Learn More About Us",
+      "stats": [
+        { "value": 250, "suffix": "+", "label": "Regional Partners" },
+        { "value": 15, "suffix": "+", "label": "Global Vendors" },
+        { "value": 99, "suffix": ".9%", "label": "SLA Support Uptime" },
+        { "value": 8, "suffix": "+", "label": "Solution Pillars" }
+      ]
+    },
+    "solutionsCta": {
+      "eyebrow": "Solutions Architecture",
+      "title": "Get in touch with our solutions team",
+      "description": "Have an upcoming enterprise deployment or looking to upgrade your telecom and cybersecurity stack? Schedule a tailored demonstration with our certified engineering specialists.",
+      "cta": "Request a demo"
+    },
+    "technologies": {
+      "eyebrow": "Technology Pillars",
+      "title": "Four Strategic Infrastructure Domains",
+      "description": "Curated enterprise solutions engineered to secure your perimeter, connect your teams, and automate critical operations."
+    },
+    "services": {
+      "eyebrow": "Engineering & Support",
+      "title": "Value-Added Distribution Services",
+      "description": "From solution sizing and architectural reviews to 24/7 SLA-backed escalation, our certified engineers support every step of your journey."
+    },
+    "products": {
+      "eyebrow": "Product Catalog",
+      "title": "Featured Product Solutions & Lineups",
+      "description": "Explore curated hardware, software licenses, and unified appliance packages ready for enterprise deployment."
+    },
+    "whyPartner": {
+      "eyebrow": "Partner Ecosystem",
+      "title": "Why Partner with Veipex Technology",
+      "description": "We are committed to mutual growth. Our reseller and integrator partners gain unfair competitive advantages in their local markets.",
+      "cta": "Explore Partner Program",
+      "reasons": [
+        {
+          "icon": "handshake",
+          "title": "Direct Vendor Backing",
+          "description": "Direct tier-1 relationships with leading global innovators, guaranteeing priority manufacturing allocations and competitive margins."
+        },
+        {
+          "icon": "sparkles",
+          "title": "Certified Pre-Sales Engineering",
+          "description": "Our solutions architects design BOMs, run proof-of-concept tests, and support complex RFP tenders alongside your team."
+        },
+        {
+          "icon": "layers",
+          "title": "Local Stock & Flexible Credit",
+          "description": "Regional warehousing and tailored commercial terms that protect your working capital and accelerate project delivery."
+        },
+        {
+          "icon": "support",
+          "title": "Bilingual 24/7 Escalation",
+          "description": "Round-the-clock technical support in Arabic and English, bridging your engineers directly to vendor escalation paths."
+        }
+      ]
+    },
+    "values": {
+      "eyebrow": "Our Culture",
+      "title": "The Values that Guide Everything We Build",
+      "description": "Rooted in trust, regional commitment, and technical excellence.",
+      "items": [
+        {
+          "icon": "shield",
+          "title": "Integrity & Trust",
+          "description": "We build transparent, enduring relationships with vendors, partners, and enterprise customers."
+        },
+        {
+          "icon": "sparkles",
+          "title": "Technological Excellence",
+          "description": "We rigorously curate only proven, high-performance solutions capable of meeting enterprise demands."
+        },
+        {
+          "icon": "users",
+          "title": "Partner-Centric Growth",
+          "description": "We never compete with our channel partners; our success is defined entirely by their regional market leadership."
+        },
+        {
+          "icon": "globe",
+          "title": "Regional Agility",
+          "description": "Deep understanding of Middle Eastern regulatory, linguistic, and commercial realities backed by local responsiveness."
+        }
+      ]
+    },
+    "events": {
+      "eyebrow": "Industry & Channel",
+      "title": "Latest Events & Summits",
+      "description": "Meet our team and global vendor executives at upcoming trade expos, technical bootcamps, and executive roundtables.",
+      "viewAll": "View all events"
+    },
+    "blogs": {
+      "eyebrow": "Knowledge & Insights",
+      "title": "Latest Insights & Technology News",
+      "description": "Expert perspectives on cybersecurity trends, VoIP migration, cloud ERP architectures, and regional IT regulations.",
+      "viewAll": "Read our blog"
+    },
+    "team": {
+      "eyebrow": "Leadership",
+      "title": "Our Technology Leadership Team",
+      "description": "Guided by decades of collective enterprise technology experience across the Middle East and global distribution."
+    },
+    "faq": {
+      "eyebrow": "FAQ",
+      "title": "Frequently Asked Questions",
+      "description": "Clear answers to the most common questions about our distribution model, partner program, and solutions."
+    }
+  },
+  "footer": {
+    "about": "Distributor of IT solutions connecting global innovators with regional enterprises.",
+    "company": "Company",
+    "getInTouch": "Get in touch",
+    "followUs": "Follow us",
+    "privacy": "Privacy Policy",
+    "terms": "Terms & Conditions",
+    "rights": "All rights reserved."
+  },
+  "newsletter": {
+    "title": "Stay ahead of technology",
+    "description": "Get product news, events and insights from Veipex — no spam, unsubscribe anytime.",
+    "emailLabel": "Email address",
+    "placeholder": "you@company.com",
+    "subscribe": "Subscribe",
+    "subscribing": "Subscribing…",
+    "success": "Thanks! You’re subscribed.",
+    "invalid": "Please enter a valid email address.",
+    "error": "Something went wrong. Please try again."
+  },
+  "notFound": {
+    "title": "Page not found",
+    "description": "The page you are looking for doesn’t exist or has been moved."
+  },
+  "form": {
+    "name": "Full name",
+    "phone": "Phone number",
+    "email": "Email address",
+    "nameRequired": "Please enter your name.",
+    "phoneRequired": "Please enter your phone number.",
+    "emailInvalid": "Please enter a valid email address.",
+    "submit": "Submit",
+    "submitting": "Submitting…"
+  },
+  "leadCapture": {
+    "trigger": "Show more",
+    "title": "Get the full details",
+    "description": "Share your details and we’ll send the datasheet straight to your inbox.",
+    "submit": "Download PDF",
+    "success": "Thanks! Your download is starting.",
+    "error": "We could not process your request. Please try again."
+  },
+  "requestDemo": {
+    "eyebrow": "VEIPEX",
+    "title": "Request a demo",
+    "description": "Tell us what your organization needs and we will connect you with the right technology, products, and services.",
+    "note": "A focused conversation, shaped around your goals.",
+    "formEyebrow": "Start here",
+    "formDescription": "Tell us a little about your needs.",
+    "fullName": "Full Name",
+    "phoneNumber": "Phone Number",
+    "email": "Email",
+    "country": "Country",
+    "companyName": "Company Name",
+    "products": "Interested In — Products",
+    "technology": "Interested In — Technology",
+    "services": "Interested In — Services",
+    "message": "Message",
+    "countryPlaceholder": "Select your country",
+    "productsPlaceholder": "Select one or more products",
+    "technologyPlaceholder": "Select one or more technologies",
+    "servicesPlaceholder": "Select one or more services",
+    "optionsUnavailable": "Options unavailable",
+    "messagePlaceholder": "What would you like to explore?",
+    "fullNameRequired": "Please enter your full name.",
+    "phoneRequired": "Please enter your phone number.",
+    "emailInvalid": "Please enter a valid email address.",
+    "submit": "Request Demo",
+    "submitting": "Submitting...",
+    "error": "We couldn't submit your request. Please try again.",
+    "successTitle": "Thank you for reaching out.",
+    "successDescription": "Our team will review your request and be in touch shortly."
+  },
+  "aboutPage": {
+    "header": {
+      "eyebrow": "About Veipex Technologies",
+      "title": "Innovating Technology Distribution for a Smarter Future",
+      "description": "Connecting global innovators with regional enterprises across the Middle East and Africa — delivering certified IT infrastructure across Cybersecurity, VoIP & IP-PBX, ERP, Custom Applications, CRM & POS.",
+      "bookDemo": "Book A Demo",
+      "exploreSolutions": "Explore Solutions"
+    },
+    "presence": {
+      "eyebrow": "Our Regional Footprint",
+      "title": "Where We Operate",
+      "description": "Direct strategic presence and logistics hubs across Egypt, Saudi Arabia, the UAE, and Kenya ensuring localized stock, rapid deployment, and regulatory compliance.",
+      "activeBadge": "Operational Hub",
+      "contactOffice": "Contact Regional Office"
+    },
+    "quote": {
+      "eyebrow": "Executive Vision",
+      "title": "Leadership Perspective & Regional Impact"
+    },
+    "missionVision": {
+      "eyebrow": "Strategic Foundations",
+      "title": "Mission, Vision & Core Values",
+      "description": "The strategic pillars and cultural principles that steer our commitment to regional enterprises and global technology partners."
+    },
+    "cta": {
+      "eyebrow": "Experience the Difference",
+      "title": "Ready to Transform Your Enterprise Technology Stack?",
+      "description": "Connect with our certified solutions engineers today for a tailored infrastructure review and live demonstration of our distributed technologies.",
+      "bookDemo": "Book A Demo",
+      "contactUs": "Contact Solutions Team"
+    }
+  },
+  "states": {
+    "loading": "Loading…",
+    "contentUnavailable": "This content is temporarily unavailable. Please try again shortly."
+  }
+}

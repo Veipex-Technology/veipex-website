@@ -1,0 +1,35 @@
+.thumb {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--color-lavender), var(--color-sky));
+  color: var(--color-primary);
+  transition:
+    background var(--duration) var(--ease-out),
+    color var(--duration) var(--ease-out);
+}
+
+.thumb img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.sm {
+  inline-size: 32px;
+  block-size: 32px;
+  border-radius: 9px;
+}
+
+.md {
+  inline-size: 40px;
+  block-size: 40px;
+}
+
+.lg {
+  inline-size: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: var(--radius-sm);
+}

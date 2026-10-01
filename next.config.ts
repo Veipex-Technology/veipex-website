@@ -1,7 +1,20 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  images: {
+    // ERPNext file attachments (Frappe Cloud) and the production domain
+    remotePatterns: [
+      {
+        protocol: "http",
+        hostname: "v16.localhost",
+        port: "8001",
+        pathname: "/**",
+      },
+      { protocol: "https", hostname: "**.frappe.cloud" },
+      { protocol: "https", hostname: "veipex.com" },
+      { protocol: "https", hostname: "**.veipex.com" },
+    ],
+  },
 };
 
 export default nextConfig;

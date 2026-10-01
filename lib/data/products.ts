@@ -1,0 +1,382 @@
+import "server-only";
+import { getLocalizedList, isErpConfigured } from "@/lib/erpnext/client";
+import type { Locale } from "@/lib/i18n/config";
+import type { MenuNode, ProductSubItemList } from "@/lib/content/types";
+
+export type Product = {
+  name: string;
+  product_category: string | null;
+  description: string | null;
+};
+
+export type ProductItem = {
+  name: string;
+  item_category: string | null;
+  assigned_to_product: string | null;
+  description: string | null;
+};
+
+export type SubItemList = {
+  name: string;
+  sub_item_category: string | null;
+  assigned_to_item: string | null;
+  description: string | null;
+  page_header: string | null;
+  page_subtitle: string | null;
+  cover_image: string | null;
+  page_description: string | null;
+};
+
+export type SubItem = {
+  name: string;
+  sub_item_name: string | null;
+  assigned_to_sub_item_list: string | null;
+  description: string | null;
+  summarize_features: string | null;
+  key_feature: string | null;
+  sub_item_image: string | null;
+  sheet_url: string | null;
+  paner_of_page: string | null;
+};
+
+const cache = { tags: ["products"] };
+
+const slugify = (value: string) =>
+  value
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+
+export const productSlug = slugify;
+
+const fallbackHomeSubItemLists: Record<Locale, ProductSubItemList[]> = {
+  en: [
+    {
+      slug: "next-gen-firewalls",
+      title: "Next-Gen Firewalls & Threat Defense",
+      category: "Cybersecurity",
+      description:
+        "High-throughput intrusion prevention, deep packet inspection, and unified threat management for enterprise edge and branch networks.",
+      icon: "shield",
+      href: "/products/next-gen-firewalls",
+    },
+    {
+      slug: "enterprise-ip-phones",
+      title: "Enterprise IP Telephony & Desk Phones",
+      category: "VoIP & IP-PBX",
+      description:
+        "HD audio, color touchscreens, and multi-line SIP handsets engineered for high-call-volume receptionists, executives, and remote teams.",
+      icon: "phone",
+      href: "/products/enterprise-ip-phones",
+    },
+    {
+      slug: "cloud-ip-pbx",
+      title: "Unified Cloud IP-PBX Telephony Systems",
+      category: "VoIP & IP-PBX",
+      description:
+        "Scalable communication platforms with IVR call routing, team queues, session recording, and seamless CRM voice integration.",
+      icon: "server",
+      href: "/products/cloud-ip-pbx",
+    },
+    {
+      slug: "financial-supply-chain-erp",
+      title: "ERPNext Financials & Supply Chain Management",
+      category: "ERP",
+      description:
+        "Fully localized general ledger, multi-warehouse stock management, automated procurement, and regional VAT compliance.",
+      icon: "chart",
+      href: "/products/financial-supply-chain-erp",
+    },
+    {
+      slug: "omnichannel-retail-pos",
+      title: "Connected Point-of-Sale Hardware & Software",
+      category: "CRM & POS",
+      description:
+        "Cloud-connected retail checkout counters, receipt printers, barcode scanners, and live inventory sync to central ERP.",
+      icon: "cart",
+      href: "/products/omnichannel-retail-pos",
+    },
+    {
+      slug: "enterprise-custom-apps",
+      title: "Custom Corporate Portals & Mobile Apps",
+      category: "Websites & Mobile Apps",
+      description:
+        "Bespoke customer self-service web portals, native mobile apps, and custom workflow connectors built on Frappe Framework.",
+      icon: "globe",
+      href: "/products/enterprise-custom-apps",
+    },
+  ],
+  ar: [
+    {
+      slug: "next-gen-firewalls",
+      title: "جدران الحماية المتقدمة والحماية من التهديدات",
+      category: "الأمن السيبراني",
+      description:
+        "أنظمة كشف ومنع التسلل عالية السعة، والفحص العميق للحزم، وإدارة التهديدات الموحدة لشبكات الفروع والمؤسسات.",
+      icon: "shield",
+      href: "/products/next-gen-firewalls",
+    },
+    {
+      slug: "enterprise-ip-phones",
+      title: "الهواتف المكتبية وهواتف IP للمؤسسات",
+      category: "الاتصال الصوتي ومقاسم IP-PBX",
+      description:
+        "أجهزة هاتفية بتقنية الصوت فائق النقاء، وشاشات لمس ملونة، ودعم خطوط SIP متعددة للرؤساء وموظفي الاستقبال والفرق عن بُعد.",
+      icon: "phone",
+      href: "/products/enterprise-ip-phones",
+    },
+    {
+      slug: "cloud-ip-pbx",
+      title: "أنظمة المقاسم الهاتفية السحابية الموحدة",
+      category: "الاتصال الصوتي ومقاسم IP-PBX",
+      description:
+        "منصات اتصال قابلة للتوسع مع توجيه المكالمات الآلي IVR، وطوابير الانتظار، وتسجيل المكالمات، وتكامل صوتي فوري مع CRM.",
+      icon: "server",
+      href: "/products/cloud-ip-pbx",
+    },
+    {
+      slug: "financial-supply-chain-erp",
+      title: "أنظمة ERPNext للمالية وسلاسل الإمداد",
+      category: "أنظمة تخطيط الموارد ERP",
+      description:
+        "دفتر أستاذ عام معرب بالكامل، وإدارة المستودعات المتعددة، وأتمتة المشتريات، والامتثال الضريبي الإقليمي المعتمد.",
+      icon: "chart",
+      href: "/products/financial-supply-chain-erp",
+    },
+    {
+      slug: "omnichannel-retail-pos",
+      title: "حلول نقاط البيع المتكاملة لقطاع التجزئة",
+      category: "إدارة العملاء ونقاط البيع",
+      description:
+        "محطات كاشير سحابية، وطابعات فواتير، وماسحات باركود، مع مزامنة فورية للمخزون مع نظام ERP المركزي.",
+      icon: "cart",
+      href: "/products/omnichannel-retail-pos",
+    },
+    {
+      slug: "enterprise-custom-apps",
+      title: "بوابات وتطبيقات المؤسسات المخصصة",
+      category: "المواقع وتطبيقات الجوال",
+      description:
+        "بوابات خدمة ذاتية للعملاء، وتطبيقات جوال أصلية، ومسارات عمل مخصصة مبنية على منصة Frappe المفتوحة.",
+      icon: "globe",
+      href: "/products/enterprise-custom-apps",
+    },
+  ],
+};
+
+export async function getHomeSubItemLists(
+  locale: Locale,
+): Promise<ProductSubItemList[]> {
+  if (isErpConfigured()) {
+    try {
+      const records = await getLocalizedList<SubItemList>(
+        "Sub Item List",
+        locale,
+        [
+          "name",
+          "sub_item_category",
+          "assigned_to_item",
+          "description",
+          "page_header",
+          "page_subtitle",
+          "cover_image",
+          "page_description",
+        ],
+        { limit: 6 },
+        cache,
+      );
+      if (records.length > 0) {
+        return records.map((item) => {
+          const slug = item.name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+          return {
+            slug,
+            title: item.page_header || item.sub_item_category || item.name,
+            category: item.assigned_to_item || item.sub_item_category,
+            description: item.description || item.page_description || "",
+            image: item.cover_image || null,
+            icon: "layers",
+            href: `/products/${slug}`,
+          };
+        });
+      }
+    } catch {
+      // Fallback
+    }
+  }
+
+  return fallbackHomeSubItemLists[locale];
+}
+
+export async function getProductCatalog(locale: Locale) {
+  const [products, items, subItemLists, subItems] = await Promise.all([
+    getLocalizedList<Product>(
+      "Products",
+      locale,
+      ["name", "product_category", "description"],
+      {},
+      cache,
+    ),
+    getLocalizedList<ProductItem>(
+      "Items",
+      locale,
+      ["name", "item_category", "assigned_to_product", "description"],
+      {},
+      cache,
+    ),
+    getLocalizedList<SubItemList>(
+      "Sub Item List",
+      locale,
+      [
+        "name",
+        "sub_item_category",
+        "assigned_to_item",
+        "description",
+        "page_header",
+        "page_subtitle",
+        "cover_image",
+        "page_description",
+      ],
+      {},
+      cache,
+    ),
+    getLocalizedList<SubItem>(
+      "Sub Item",
+      locale,
+      [
+        "name",
+        "sub_item_name",
+        "assigned_to_sub_item_list",
+        "description",
+        "summarize_features",
+        "key_feature",
+        "sub_item_image",
+        "sheet_url",
+        "paner_of_page",
+      ],
+      {},
+      cache,
+    ),
+  ]);
+
+  return { products, items, subItemLists, subItems };
+}
+
+/** Builds the three-level Product Category -> Item -> Sub-Item menu from ERPNext records. */
+export async function getProductMenuFromErp(
+  locale: Locale,
+): Promise<MenuNode[]> {
+  const { products, items, subItemLists } = await getProductCatalog(locale);
+
+  return products.map((product) => ({
+    slug: slugify(product.name),
+    title: product.product_category || product.name,
+    image: null,
+    children: items
+      .filter((item) => item.assigned_to_product === product.name)
+      .map((item) => ({
+        slug: slugify(item.name),
+        title: item.item_category || item.name,
+        image: null,
+        children: subItemLists
+          .filter((subItem) => subItem.assigned_to_item === item.name)
+          .map((subItem) => ({
+            slug: slugify(subItem.name),
+            title:
+              subItem.page_header || subItem.sub_item_category || subItem.name,
+            image: subItem.cover_image,
+          })),
+      })),
+  }));
+}
+
+export async function getSubItemListPageData(
+  locale: Locale,
+  subItemListSlug: string,
+) {
+  const catalog = await getProductCatalog(locale);
+  const list = catalog.subItemLists.find(
+    (item) => slugify(item.name) === subItemListSlug,
+  );
+  if (!list) return null;
+
+  return {
+    list,
+    items: catalog.subItems.filter(
+      (item) => item.assigned_to_sub_item_list === list.name,
+    ),
+  };
+}
+
+export async function getSubItemPageData(
+  locale: Locale,
+  subItemListSlug: string,
+  subItemSlug: string,
+) {
+  const page = await getSubItemListPageData(locale, subItemListSlug);
+  if (!page) return null;
+
+  const item = page.items.find(
+    (subItem) => slugify(subItem.sub_item_name || subItem.name) === subItemSlug,
+  );
+  if (!item) return null;
+
+  return { ...page, item };
+}
+
+export async function getSubItemListPageDataByPath(
+  locale: Locale,
+  categorySlug: string,
+  itemSlug: string,
+  subItemListSlug: string,
+) {
+  const catalog = await getProductCatalog(locale);
+  const product = catalog.products.find(
+    (record) => slugify(record.name) === categorySlug,
+  );
+  if (!product) return null;
+
+  const item = catalog.items.find(
+    (record) =>
+      record.assigned_to_product === product.name &&
+      slugify(record.name) === itemSlug,
+  );
+  if (!item) return null;
+
+  const lists = catalog.subItemLists.filter(
+    (record) => record.assigned_to_item === item.name,
+  );
+  const list = lists.find((record) => slugify(record.name) === subItemListSlug);
+  if (!list) return null;
+
+  return {
+    product,
+    item,
+    list,
+    items: catalog.subItems.filter(
+      (record) => record.assigned_to_sub_item_list === list.name,
+    ),
+  };
+}
+
+export async function getSubItemPageDataByPath(
+  locale: Locale,
+  categorySlug: string,
+  itemSlug: string,
+  subItemListSlug: string,
+  subItemSlug: string,
+) {
+  const parent = await getSubItemListPageDataByPath(
+    locale,
+    categorySlug,
+    itemSlug,
+    subItemListSlug,
+  );
+  if (!parent) return null;
+
+  const item = parent.items.find(
+    (record) => slugify(record.sub_item_name || record.name) === subItemSlug,
+  );
+  if (!item) return null;
+
+  return { ...parent, item };
+}
