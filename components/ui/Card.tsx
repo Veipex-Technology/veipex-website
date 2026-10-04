@@ -17,7 +17,10 @@ export type CardProps = {
   meta?: ReactNode;
   badge?: string;
   imageAspect?: "video" | "square" | "portrait";
+  imageFit?: "cover" | "contain";
   unoptimizedImage?: boolean;
+  descriptionOnHover?: boolean;
+  logoOnly?: boolean;
   delay?: number;
   className?: string;
 };
@@ -37,7 +40,10 @@ export function Card({
   meta,
   badge,
   imageAspect = "video",
+  imageFit = "cover",
   unoptimizedImage = false,
+  descriptionOnHover = false,
+  logoOnly = false,
   delay,
   className,
 }: CardProps) {
@@ -51,7 +57,7 @@ export function Card({
             fill
             unoptimized={unoptimizedImage}
             sizes="(max-width: 640px) 100vw, 33vw"
-            className={styles.image}
+            className={`${styles.image} ${imageFit === "contain" ? styles.containImage : ""}`}
           />
           {badge ? <span className={styles.badge}>{badge}</span> : null}
         </div>
@@ -64,22 +70,26 @@ export function Card({
         </div>
       ) : null}
 
-      <div className={styles.body}>
-        {meta ? <div className={styles.meta}>{meta}</div> : null}
-        <h3 className={styles.title}>{title}</h3>
-        {description ? (
-          <p
-            className={styles.description}
-            dangerouslySetInnerHTML={{ __html: description }}
-          ></p>
-        ) : null}
-        {href && learnMoreLabel ? (
-          <span className={styles.more}>
-            {learnMoreLabel}
-            <Icon name="arrow" size={16} />
-          </span>
-        ) : null}
-      </div>
+      {logoOnly ? null : (
+        <div
+          className={`${styles.body} ${descriptionOnHover ? styles.descriptionOnHover : ""}`}
+        >
+          {meta ? <div className={styles.meta}>{meta}</div> : null}
+          <h3 className={styles.title}>{title}</h3>
+          {description ? (
+            <p
+              className={`${styles.description} ${descriptionOnHover ? styles.hoverDescription : ""}`}
+              dangerouslySetInnerHTML={{ __html: description }}
+            ></p>
+          ) : null}
+          {href && learnMoreLabel ? (
+            <span className={styles.more}>
+              {learnMoreLabel}
+              <Icon name="arrow" size={16} />
+            </span>
+          ) : null}
+        </div>
+      )}
     </>
   );
 

@@ -1,0 +1,165 @@
+.hero {
+  position: relative;
+  min-block-size: clamp(25rem, 55vh, 38rem);
+  display: flex;
+  align-items: end;
+  overflow: hidden;
+  background: var(--color-ink);
+  color: #fff;
+}
+
+.heroImage {
+  object-fit: cover;
+}
+
+.heroShade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgb(22 19 58 / 0.9), rgb(22 19 58 / 0.35));
+}
+
+.heroContent {
+  position: relative;
+  z-index: 1;
+  inline-size: 100%;
+  padding-block: clamp(3rem, 8vw, 7rem);
+}
+
+.hero h1 {
+  max-width: 16ch;
+  margin-block-start: 1rem;
+  color: #fff;
+  font-size: var(--fs-display);
+}
+
+.heroMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 2rem;
+  margin-block-start: 1.5rem;
+  color: rgb(255 255 255 / 0.78);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(20rem, 0.85fr);
+  gap: clamp(2rem, 7vw, 7rem);
+  align-items: start;
+}
+
+.content h2 {
+  margin-block-end: 1.5rem;
+  font-size: var(--fs-h2);
+}
+
+.content > div {
+  color: var(--color-body);
+  font-size: 1.05rem;
+  line-height: 1.9;
+}
+
+.content > div :is(h2, h3, h4) {
+  margin-block: 2rem 0.75rem;
+}
+
+.content > div p {
+  margin-block: 1rem;
+}
+
+.listSection {
+  margin-block-start: 2.5rem;
+  padding-block-start: 1.5rem;
+  border-block-start: 1px solid var(--color-border);
+}
+
+.listSection h3 {
+  font-size: var(--fs-h3);
+}
+
+.listSection ul {
+  display: grid;
+  gap: 0.75rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.listSection li {
+  padding-inline-start: 1.25rem;
+  color: var(--color-body);
+}
+
+.listSection li::before {
+  content: "•";
+  margin-inline-start: -1.25rem;
+  margin-inline-end: 0.75rem;
+  color: var(--color-primary);
+}
+
+.registration {
+  display: grid;
+  gap: 1rem;
+  position: sticky;
+  top: calc(var(--header-height) + 1.5rem);
+}
+
+.infoPanel,
+.formPanel {
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: #fff;
+  box-shadow: var(--shadow-md);
+}
+
+.infoPanel {
+  display: grid;
+  gap: 1rem;
+  background: var(--color-surface-alt);
+}
+
+.infoPanel div {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.infoPanel span {
+  color: var(--color-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+}
+
+.infoPanel strong {
+  color: var(--color-ink);
+}
+
+.formPanel h2 {
+  font-size: var(--fs-h3);
+}
+
+.formPanel > p {
+  margin-block: 0.75rem 1.25rem;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
+.closed {
+  padding-block: 2rem;
+  text-align: center;
+}
+
+.closed h2 {
+  color: var(--color-muted);
+}
+
+@media (max-width: 850px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .registration {
+    position: static;
+  }
+}

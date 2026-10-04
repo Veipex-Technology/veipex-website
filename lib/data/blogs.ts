@@ -1,16 +1,28 @@
 import "server-only";
-import { getLocalizedList, isErpConfigured } from "@/lib/erpnext/client";
+import {
+  erpFileUrl,
+  getLocalizedList,
+  isErpConfigured,
+} from "@/lib/erpnext/client";
 import type { Locale } from "@/lib/i18n/config";
 import type { BlogItem } from "@/lib/content/types";
 
 type ERPBlogPost = {
   name: string;
   title?: string;
+  route?: string;
+  blogger?: string;
   published_on?: string;
   blog_category?: string;
   blog_intro?: string;
   meta_description?: string;
   cover_image?: string;
+  meta_image?: string;
+  is_event?: boolean | number | string;
+  event_date?: string;
+  content?: string;
+  content_md?: string;
+  content_html?: string;
 };
 
 const fallbackBlogs: Record<Locale, BlogItem[]> = {
@@ -80,35 +92,57 @@ const fallbackBlogs: Record<Locale, BlogItem[]> = {
   ],
 };
 
-export async function getLatestBlogs(locale: Locale): Promise<BlogItem[]> {
+function mapBlogs(records: ERPBlogPost[]): BlogItem[] {
+  return records.map((rec) => ({
+    slug: rec.route || rec.name.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
+    title: rec.title || rec.name,
+    date: rec.event_date || rec.published_on || "",
+    category: rec.blog_category || "Technology",
+    excerpt: rec.blog_intro || rec.meta_description || "",
+    image: erpFileUrl(rec.meta_image || rec.cover_image),
+    icon: "newspaper",
+    href: `/blog/${encodeURIComponent(rec.name)}`,
+    isEvent:
+      rec.is_event === true ||
+      rec.is_event === 1 ||
+      (typeof rec.is_event === "string" &&
+        ["1", "true", "yes", "on"].includes(rec.is_event.toLowerCase())),
+  }));
+}
+
+async function getErpBlogs(locale: Locale, limit = 0): Promise<BlogItem[]> {
+  const records = await getLocalizedList<ERPBlogPost>(
+    "Blog Post",
+    locale,
+    [
+      "name",
+      "title",
+      "route",
+      "blogger",
+      "published_on",
+      "blog_category",
+      "blog_intro",
+      "meta_description",
+      "cover_image",
+      "meta_image",
+      "is_event",
+      "event_date",
+      "content",
+      "content_md",
+      "content_html",
+    ],
+    { limit, orderBy: "published_on desc" },
+    { tags: ["blogs"] },
+  );
+  return mapBlogs(records);
+}
+
+export async function getBlogs(locale: Locale): Promise<BlogItem[]> {
   if (isErpConfigured()) {
     try {
-      const records = await getLocalizedList<ERPBlogPost>(
-        "Blog Post",
-        locale,
-        [
-          "name",
-          "title",
-          "published_on",
-          "blog_category",
-          "blog_intro",
-          "meta_description",
-          "cover_image",
-        ],
-        { limit: 3, orderBy: "published_on desc" },
-        { tags: ["blogs"] },
-      );
+      const records = await getErpBlogs(locale);
       if (records.length > 0) {
-        return records.map((rec) => ({
-          slug: rec.name.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
-          title: rec.title || rec.name,
-          date: rec.published_on || "",
-          category: rec.blog_category || "Technology",
-          excerpt: rec.blog_intro || rec.meta_description || "",
-          image: rec.cover_image || null,
-          icon: "newspaper",
-          href: `/blog/${encodeURIComponent(rec.name)}`,
-        }));
+        return records;
       }
     } catch {
       // Fallback
@@ -116,4 +150,64 @@ export async function getLatestBlogs(locale: Locale): Promise<BlogItem[]> {
   }
 
   return fallbackBlogs[locale];
+}
+
+export async function getLatestBlogs(locale: Locale): Promise<BlogItem[]> {
+  return (await getBlogs(locale)).slice(0, 3);
+}
+
+export async function getEventHighlights(locale: Locale): Promise<BlogItem[]> {
+  if (!isErpConfigured()) return [];
+  try {
+    const records = await getErpBlogs(locale);
+    return records.filter((record) => record.isEvent);
+  } catch {
+    return [];
+  }
+}
+
+export type BlogPost = ERPBlogPost & { image: string | null };
+
+export async function getBlogPost(
+  locale: Locale,
+  slug: string,
+): Promise<BlogPost | null> {
+  if (!isErpConfigured()) return null;
+
+  try {
+    const records = await getLocalizedList<ERPBlogPost>(
+      "Blog Post",
+      locale,
+      [
+        "name",
+        "title",
+        "route",
+        "blogger",
+        "published_on",
+        "blog_category",
+        "blog_intro",
+        "meta_description",
+        "cover_image",
+        "meta_image",
+        "content",
+        "content_md",
+        "content_html",
+      ],
+      { limit: 0 },
+      { tags: ["blogs"] },
+    );
+    const record = records.find(
+      (item) =>
+        item.route === slug ||
+        item.name.toLowerCase().replace(/[^a-z0-9]+/g, "-") === slug,
+    );
+    return record
+      ? {
+          ...record,
+          image: erpFileUrl(record.meta_image || record.cover_image),
+        }
+      : null;
+  } catch {
+    return null;
+  }
 }

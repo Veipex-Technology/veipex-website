@@ -78,6 +78,27 @@ export async function getHomeFaqs(locale: Locale): Promise<HomeFaq[]> {
   return fallbackHomeFaqs[locale];
 }
 
+export async function getAllFaqs(locale: Locale): Promise<HomeFaq[]> {
+  if (isErpConfigured()) {
+    try {
+      const records = await getFaqs(locale);
+      const items = records
+        .filter(
+          (record) => record.frequently_question && record.frequently_answer,
+        )
+        .map((record, index) => ({
+          id: `faq-${record.name || index}`,
+          question: record.frequently_question || "",
+          answer: record.frequently_answer || "",
+        }));
+      if (items.length > 0) return items;
+    } catch {
+      // Fallback
+    }
+  }
+  return getHomeFaqs(locale);
+}
+
 export const getFaqs = (locale: Locale) =>
   getLocalizedList<Faq>(
     "FAQS",

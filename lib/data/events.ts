@@ -1,5 +1,9 @@
 import "server-only";
-import { getLocalizedList, isErpConfigured } from "@/lib/erpnext/client";
+import {
+  erpFileUrl,
+  getLocalizedList,
+  isErpConfigured,
+} from "@/lib/erpnext/client";
 import type { Locale } from "@/lib/i18n/config";
 import type { EventItem } from "@/lib/content/types";
 
@@ -11,6 +15,47 @@ type ERPEvent = {
   description?: string;
   event_category?: string;
   cover_image?: string;
+  mode?: string;
+  event_mode?: string;
+  venue?: string;
+  content?: string;
+  speakers?: string | string[];
+  agenda?: string | string[];
+  participating_companies?: string | string[];
+  registration_status?: string;
+  end_datetime?: string;
+  ticket_types?: string | string[];
+};
+
+export type EventDetail = {
+  slug: string;
+  title: string;
+  image: string | null;
+  startsOn: string;
+  endDatetime: string | null;
+  mode: string;
+  venue: string;
+  description: string;
+  speakers: string[];
+  agenda: string[];
+  participatingCompanies: string[];
+  registrationStatus: string;
+  ticketTypes: string[];
+};
+
+const listValue = (value: string | string[] | undefined) =>
+  (Array.isArray(value) ? value : value ? value.split(/[\n,]/) : [])
+    .map((item) => item.trim())
+    .filter(Boolean);
+
+export type UpcomingEvent = {
+  slug: string;
+  title: string;
+  date: string;
+  mode: string;
+  description: string;
+  image: string | null;
+  href: string;
 };
 
 const fallbackEvents: Record<Locale, EventItem[]> = {
@@ -87,13 +132,24 @@ const fallbackEvents: Record<Locale, EventItem[]> = {
 };
 
 export async function getLatestEvents(locale: Locale): Promise<EventItem[]> {
+  return (await getEvents(locale)).slice(0, 3);
+}
+
+export async function getEvents(locale: Locale): Promise<EventItem[]> {
   if (isErpConfigured()) {
     try {
       const records = await getLocalizedList<ERPEvent>(
         "Event",
         locale,
-        ["name", "subject", "starts_on", "location", "description"],
-        { limit: 3, orderBy: "starts_on desc" },
+        [
+          "name",
+          "subject",
+          "starts_on",
+          "location",
+          "description",
+          "cover_image",
+        ],
+        { limit: 0, orderBy: "starts_on desc" },
         { tags: ["events"] },
       );
       if (records.length > 0) {
@@ -103,7 +159,7 @@ export async function getLatestEvents(locale: Locale): Promise<EventItem[]> {
           date: rec.starts_on || "",
           location: rec.location || "Regional Event",
           description: rec.description || "",
-          image: rec.cover_image || null,
+          image: erpFileUrl(rec.cover_image),
           icon: "calendar",
           badge: "Event",
           href: `/events/${encodeURIComponent(rec.name)}`,
@@ -115,4 +171,131 @@ export async function getLatestEvents(locale: Locale): Promise<EventItem[]> {
   }
 
   return fallbackEvents[locale];
+}
+
+export async function getUpcomingEvents(
+  locale: Locale,
+): Promise<UpcomingEvent[]> {
+  const events = await getEvents(locale);
+  return events.map((event) => ({
+    slug: event.slug,
+    title: event.title,
+    date: event.date,
+    mode: event.location?.toLowerCase().includes("virtual")
+      ? "Online"
+      : event.location?.toLowerCase().includes("online")
+        ? "Online"
+        : "In-Person",
+    description: event.description,
+    image: event.image || null,
+    href: event.href,
+  }));
+}
+
+export async function getEventDetail(
+  locale: Locale,
+  slug: string,
+): Promise<EventDetail | null> {
+  if (isErpConfigured()) {
+    try {
+      const records = await getLocalizedList<ERPEvent>(
+        "Event",
+        locale,
+        [
+          "name",
+          "subject",
+          "starts_on",
+          "location",
+          "description",
+          "cover_image",
+          "mode",
+          "event_mode",
+          "venue",
+          "content",
+          "speakers",
+          "agenda",
+          "participating_companies",
+          "registration_status",
+          "end_datetime",
+          "ticket_types",
+        ],
+        { limit: 0 },
+        { tags: ["events"] },
+      );
+      const record = records.find(
+        (event) =>
+          event.name.toLowerCase().replace(/[^a-z0-9]+/g, "-") === slug,
+      );
+      if (record) {
+        return {
+          slug,
+          title: record.subject || record.name,
+          image: erpFileUrl(record.cover_image),
+          startsOn: record.starts_on || "",
+          endDatetime: record.end_datetime || null,
+          mode: record.mode || record.event_mode || "In-Person",
+          venue: record.venue || record.location || "",
+          description: record.content || record.description || "",
+          speakers: listValue(record.speakers),
+          agenda: listValue(record.agenda),
+          participatingCompanies: listValue(record.participating_companies),
+          registrationStatus: record.registration_status || "open",
+          ticketTypes: listValue(record.ticket_types),
+        };
+      }
+    } catch {
+      // Fall through to the local event-shaped fallback.
+    }
+  }
+
+  const fallback = (await getEvents(locale)).find(
+    (event) => event.slug === slug,
+  );
+  return fallback
+    ? {
+        slug,
+        title: fallback.title,
+        image: fallback.image || null,
+        startsOn: fallback.date,
+        endDatetime: null,
+        mode: fallback.location.toLowerCase().includes("virtual")
+          ? "Online"
+          : "In-Person",
+        venue: fallback.location,
+        description: fallback.description,
+        speakers: [],
+        agenda: [],
+        participatingCompanies: [],
+        registrationStatus: "open",
+        ticketTypes: [],
+      }
+    : null;
+}
+
+export async function registerForEvent(input: {
+  event: string;
+  name: string;
+  email: string;
+  phone: string;
+  ticketType?: string;
+}) {
+  const proxyUrl = process.env.BUZZ_PROXY_URL;
+  if (proxyUrl) {
+    const response = await fetch(
+      `${proxyUrl.replace(/\/$/, "")}/events/register`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(input),
+        cache: "no-store",
+      },
+    );
+    if (!response.ok) throw new Error("event-registration-failed");
+    return (await response.json()) as {
+      confirmation?: string;
+      ticket?: string;
+    };
+  }
+
+  return { confirmation: `Registration received for ${input.event}.` };
 }

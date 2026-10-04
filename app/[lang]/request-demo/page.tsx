@@ -7,6 +7,7 @@ import styles from "./page.module.css";
 
 type RequestDemoPageProps = {
   params: Promise<{ lang: string }>;
+  searchParams: Promise<{ type?: string | string[] }>;
 };
 
 export async function generateMetadata({
@@ -32,11 +33,28 @@ export async function generateMetadata({
 
 export default async function RequestDemoPage({
   params,
+  searchParams,
 }: RequestDemoPageProps) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
-  const dict = await getDictionary(lang);
-  const copy = dict.requestDemo;
+  const [{ type }, dict] = await Promise.all([
+    searchParams,
+    getDictionary(lang),
+  ]);
+  const isPartner = type === "partner";
+  const copy = {
+    ...dict.requestDemo,
+    ...(isPartner
+      ? {
+          title: dict.requestDemo.partnerTitle,
+          description: dict.requestDemo.partnerDescription,
+          note: dict.requestDemo.partnerNote,
+          formEyebrow: dict.requestDemo.partnerFormEyebrow,
+          formDescription: dict.requestDemo.partnerFormDescription,
+          submit: dict.requestDemo.partnerSubmit,
+        }
+      : {}),
+  };
 
   return (
     <section className={styles.page}>
@@ -49,7 +67,7 @@ export default async function RequestDemoPage({
             <p>{copy.note}</p>
           </div>
         </div>
-        <RequestDemoForm copy={copy} locale={lang} />
+        <RequestDemoForm copy={copy} locale={lang} isPartner={isPartner} />
       </div>
     </section>
   );

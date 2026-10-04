@@ -55,7 +55,12 @@ export async function POST(request: Request) {
     country: field("country"),
     company_name: field("company_name"),
     message: field("message"),
-    interstedin: tableMultiSelect("interstedin", "interestedin"),
+    custom_is_partner: ["1", "true", "on"].includes(
+      field("custom_is_partner")?.toLowerCase() || "",
+    )
+      ? true
+      : undefined,
+    interstedin: tableMultiSelect("interstedin", "interested_in_products"),
     interested_in_technology: tableMultiSelect(
       "interested_in_technology",
       "interested_in_technology",
@@ -66,9 +71,16 @@ export async function POST(request: Request) {
     ),
   };
 
-  if (!input.full_name || !input.phone_number || !input.email_addrees) {
+  if (
+    !input.full_name ||
+    !input.phone_number ||
+    !input.email_addrees ||
+    !input.company_name
+  ) {
     return NextResponse.json(
-      { error: "Full name, phone number, and email are required." },
+      {
+        error: "Full name, phone number, email, and company name are required.",
+      },
       { status: 400 },
     );
   }

@@ -1,0 +1,81 @@
+.header {
+  padding-block: clamp(4rem, 8vw, 8rem);
+  background:
+    radial-gradient(
+      circle at 85% 20%,
+      rgb(211 230 253 / 0.8),
+      transparent 28rem
+    ),
+    var(--gradient-soft);
+}
+
+.headerContent {
+  max-width: 940px;
+}
+
+.header h1 {
+  max-width: 16ch;
+  margin-block-start: 1rem;
+  font-size: var(--fs-display);
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  margin-block-start: 2rem;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
+.article {
+  max-width: 940px;
+}
+
+.featuredImage {
+  position: relative;
+  aspect-ratio: 16 / 8;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: var(--color-surface-alt);
+}
+
+.featuredImage img {
+  object-fit: cover;
+}
+
+.content {
+  max-width: 780px;
+  margin: clamp(3rem, 6vw, 5rem) auto 0;
+}
+
+.content h2 {
+  margin-block-end: 1.5rem;
+  font-size: var(--fs-h2);
+}
+
+.content > div {
+  color: var(--color-body);
+  font-size: 1.05rem;
+  line-height: 1.9;
+}
+
+.content > div :is(h2, h3, h4) {
+  margin-block: 2rem 0.75rem;
+}
+
+.content > div p {
+  margin-block: 1rem;
+}
+
+.content > div a {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+
+.markdown {
+  white-space: pre-line;
+  color: var(--color-body);
+  font-size: 1.05rem;
+  line-height: 1.9;
+}

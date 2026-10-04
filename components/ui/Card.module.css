@@ -12,6 +12,12 @@
     border-color var(--duration) var(--ease-out);
 }
 
+.logoOnly .media {
+  inline-size: 100%;
+  margin-block-start: 0;
+  border-radius: 0;
+}
+
 a.card:hover,
 a.card:focus-visible {
   translate: 0 -6px;
@@ -21,9 +27,9 @@ a.card:focus-visible {
 
 .media {
   position: relative;
-  inline-size: calc(100% - 1.5rem);
-  margin-block-start: 0.75rem;
-  margin-inline: auto;
+  /* inline-size: calc(100% - 1.5rem); */
+  /* margin-block-start: 0.75rem; */
+  /* margin-inline: auto; */
   overflow: hidden;
   border-radius: var(--radius-sm);
   background: var(--color-surface-alt);
@@ -44,6 +50,10 @@ a.card:focus-visible {
 .image {
   object-fit: cover;
   transition: scale 500ms var(--ease-out);
+}
+
+.containImage {
+  object-fit: contain;
 }
 
 a.card:hover .image {
@@ -93,6 +103,21 @@ a.card:hover .image {
   flex: 1;
   font-size: 0.9375rem;
   color: var(--color-muted);
+}
+
+.hoverDescription {
+  max-block-size: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition:
+    max-block-size var(--duration) var(--ease-out),
+    opacity var(--duration) var(--ease-out);
+}
+
+.card:hover .hoverDescription,
+.card:focus-within .hoverDescription {
+  max-block-size: 8rem;
+  opacity: 1;
 }
 
 .more {

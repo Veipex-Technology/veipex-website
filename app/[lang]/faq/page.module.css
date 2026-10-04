@@ -1,0 +1,30 @@
+.header {
+  padding-block: clamp(4rem, 8vw, 8rem);
+  background:
+    radial-gradient(
+      circle at 85% 20%,
+      rgb(211 230 253 / 0.8),
+      transparent 28rem
+    ),
+    var(--gradient-soft);
+}
+
+.headerContent {
+  max-width: 900px;
+}
+
+.header h1 {
+  max-width: 14ch;
+  margin-block-start: 1rem;
+  font-size: var(--fs-display);
+}
+
+.header p:not(.eyebrow) {
+  max-width: 44rem;
+  margin-block: 1.5rem 2rem;
+  font-size: var(--fs-lead);
+}
+
+.content {
+  max-width: 900px;
+}

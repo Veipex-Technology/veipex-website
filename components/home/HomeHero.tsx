@@ -1,6 +1,9 @@
 "use client";
 
-import { useEffect, useState, useRef } from "react";
+import { useRef, useState } from "react";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Autoplay, EffectCube } from "swiper/modules";
+import type { Swiper as SwiperInstance } from "swiper/types";
 import { ButtonLink } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { Reveal } from "@/components/ui/Reveal";
@@ -36,47 +39,10 @@ export function HomeHero({
   slides,
 }: HomeHeroProps) {
   const [current, setCurrent] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
-  const touchStartX = useRef<number | null>(null);
-
-  useEffect(() => {
-    if (isPaused || slides.length <= 1) return;
-    const timer = setInterval(() => {
-      setCurrent((prev) => (prev + 1) % slides.length);
-    }, 6000);
-    return () => clearInterval(timer);
-  }, [isPaused, slides.length]);
-
-  const nextSlide = () => setCurrent((prev) => (prev + 1) % slides.length);
-  const prevSlide = () =>
-    setCurrent((prev) => (prev - 1 + slides.length) % slides.length);
+  const swiperRef = useRef<SwiperInstance | null>(null);
 
   return (
-    <section
-      className={styles.hero}
-      aria-labelledby="hero-headline"
-      onMouseEnter={() => setIsPaused(true)}
-      onMouseLeave={() => setIsPaused(false)}
-      onTouchStart={(e) => {
-        touchStartX.current = e.touches[0].clientX;
-        setIsPaused(true);
-      }}
-      onTouchEnd={(e) => {
-        if (touchStartX.current !== null) {
-          const deltaX = e.changedTouches[0].clientX - touchStartX.current;
-          if (Math.abs(deltaX) > 40) {
-            const isRtl = locale === "ar";
-            if (deltaX > 0) {
-              isRtl ? nextSlide() : prevSlide();
-            } else {
-              isRtl ? prevSlide() : nextSlide();
-            }
-          }
-        }
-        touchStartX.current = null;
-        setIsPaused(false);
-      }}
-    >
+    <section className={styles.hero} aria-labelledby="hero-headline">
       <div className={styles.glow} aria-hidden="true" />
       <div className={`container ${styles.inner}`}>
         {/* Left column: Main headline + positioning + primary CTA */}
@@ -107,25 +73,59 @@ export function HomeHero({
 
         {/* Right column: Interactive Animated Swiper / Carousel card */}
         <Reveal delay={160} className={styles.carouselCol}>
-          <div className={styles.swiperCard}>
-            <div className={styles.cardHeader}>
-              <span className={styles.badge}>{slides[current]?.badge}</span>
-              <div className={styles.slideCounter}>
-                <span>0{current + 1}</span>
-                <span className={styles.counterDivider}>/</span>
-                <span>0{slides.length}</span>
-              </div>
-            </div>
-
-            <div className={styles.slideContent} key={current}>
-              <span className={styles.slideEyebrow}>
-                {slides[current]?.eyebrow}
-              </span>
-              <h2 className={styles.slideTitle}>{slides[current]?.title}</h2>
-              <p className={styles.slideDescription}>
-                {slides[current]?.description}
-              </p>
-            </div>
+          <div className={styles.carouselShell}>
+            <Swiper
+              className={styles.swiper}
+              modules={[Autoplay, EffectCube]}
+              effect="cube"
+              grabCursor
+              loop={slides.length > 1}
+              dir={locale === "ar" ? "rtl" : "ltr"}
+              autoplay={
+                slides.length > 1
+                  ? {
+                      delay: 6000,
+                      disableOnInteraction: false,
+                      pauseOnMouseEnter: true,
+                    }
+                  : false
+              }
+              cubeEffect={{
+                shadow: true,
+                slideShadows: true,
+                shadowOffset: 20,
+                shadowScale: 0.94,
+              }}
+              onSwiper={(swiper) => {
+                swiperRef.current = swiper;
+              }}
+              onSlideChange={(swiper) => setCurrent(swiper.realIndex)}
+              aria-live="polite"
+            >
+              {slides.map((slide) => (
+                <SwiperSlide key={slide.badge} className={styles.swiperSlide}>
+                  <div className={styles.swiperCard}>
+                    <div className={styles.cardHeader}>
+                      <span className={styles.badge}>{slide.badge}</span>
+                      <div className={styles.slideCounter}>
+                        <span>0{slides.indexOf(slide) + 1}</span>
+                        <span className={styles.counterDivider}>/</span>
+                        <span>0{slides.length}</span>
+                      </div>
+                    </div>
+                    <div className={styles.slideContent}>
+                      <span className={styles.slideEyebrow}>
+                        {slide.eyebrow}
+                      </span>
+                      <h2 className={styles.slideTitle}>{slide.title}</h2>
+                      <p className={styles.slideDescription}>
+                        {slide.description}
+                      </p>
+                    </div>
+                  </div>
+                </SwiperSlide>
+              ))}
+            </Swiper>
 
             <div className={styles.cardFooter}>
               {/* Dots navigation */}
@@ -138,7 +138,7 @@ export function HomeHero({
                     aria-selected={idx === current}
                     aria-label={`Slide ${idx + 1}: ${slide.badge}`}
                     className={`${styles.dot} ${idx === current ? styles.activeDot : ""}`}
-                    onClick={() => setCurrent(idx)}
+                    onClick={() => swiperRef.current?.slideToLoop(idx)}
                   />
                 ))}
               </div>
@@ -148,7 +148,7 @@ export function HomeHero({
                 <button
                   type="button"
                   className={styles.arrowBtn}
-                  onClick={prevSlide}
+                  onClick={() => swiperRef.current?.slidePrev()}
                   aria-label="Previous slide"
                 >
                   <Icon name="chevron" size={18} className={styles.prevIcon} />
@@ -156,7 +156,7 @@ export function HomeHero({
                 <button
                   type="button"
                   className={styles.arrowBtn}
-                  onClick={nextSlide}
+                  onClick={() => swiperRef.current?.slideNext()}
                   aria-label="Next slide"
                 >
                   <Icon name="chevron" size={18} />

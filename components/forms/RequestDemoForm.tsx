@@ -21,7 +21,10 @@ type DemoOptions = {
 };
 
 type FormErrors = Partial<
-  Record<"full_name" | "phone_number" | "email_addrees", string>
+  Record<
+    "full_name" | "phone_number" | "email_addrees" | "company_name",
+    string
+  >
 >;
 
 export type RequestDemoCopy = {
@@ -44,6 +47,7 @@ export type RequestDemoCopy = {
   messagePlaceholder: string;
   fullNameRequired: string;
   phoneRequired: string;
+  companyRequired: string;
   emailInvalid: string;
   submit: string;
   submitting: string;
@@ -60,9 +64,11 @@ const toOptions = (values: string[]): SelectOption[] =>
 export function RequestDemoForm({
   copy,
   locale,
+  isPartner = false,
 }: {
   copy: RequestDemoCopy;
   locale: Locale;
+  isPartner?: boolean;
 }) {
   const [options, setOptions] = useState<DemoOptions>({
     products: [],
@@ -102,6 +108,7 @@ export function RequestDemoForm({
     const fullName = String(data.get("full_name") ?? "").trim();
     const phone = String(data.get("phone_number") ?? "").trim();
     const email = String(data.get("email_addrees") ?? "").trim();
+    const companyName = String(data.get("company_name") ?? "").trim();
     const nextErrors: FormErrors = {};
 
     if (!fullName) nextErrors.full_name = copy.fullNameRequired;
@@ -109,6 +116,7 @@ export function RequestDemoForm({
     if (!email || !EMAIL.test(email)) {
       nextErrors.email_addrees = copy.emailInvalid;
     }
+    if (!companyName) nextErrors.company_name = copy.companyRequired;
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) return;
 
@@ -148,6 +156,9 @@ export function RequestDemoForm({
 
   return (
     <form className={styles.form} onSubmit={onSubmit} noValidate>
+      {isPartner ? (
+        <input type="hidden" name="custom_is_partner" value="true" />
+      ) : null}
       <div className={styles.formHeader}>
         <p className="eyebrow">{copy.formEyebrow}</p>
         <p>{copy.formDescription}</p>
@@ -190,6 +201,8 @@ export function RequestDemoForm({
           id="demo-company-name"
           name="company_name"
           label={copy.companyName}
+          required
+          error={errors.company_name}
           autoComplete="organization"
         />
         <MultiSelectField

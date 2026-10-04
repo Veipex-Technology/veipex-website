@@ -1,5 +1,5 @@
 import "server-only";
-import { createDoc, getList } from "@/lib/erpnext/client";
+import { createDoc, ErpError, getDoc, getList } from "@/lib/erpnext/client";
 import { getProductCatalog } from "@/lib/data/products";
 import { getServices } from "@/lib/data/services";
 import { getTechnologyCatalog } from "@/lib/data/technology";
@@ -12,8 +12,9 @@ export type DemoRequest = {
   phone_number: string;
   email_addrees: string;
   country?: string;
-  company_name?: string;
+  company_name: string;
   message?: string;
+  custom_is_partner?: boolean;
   /** Raw form value: JSON array of child rows, or a comma/newline separated list */
   interstedin?: string;
   interested_in_technology?: string;
@@ -48,6 +49,20 @@ const uniqueValues = (values: unknown[]) =>
   [...new Set(values.flatMap(normalizeMultiValue))].sort((a, b) =>
     a.localeCompare(b),
   );
+
+// Best-effort: the API user may lack read/create rights on link DocTypes, so Frappe stays the final validator.
+async function ensureLinkedRecords(doctype: string, values: string[]) {
+  await Promise.all(
+    [...new Set(values)].map(async (value) => {
+      try {
+        await getDoc(doctype, value, { tags: ["demo-form-links"] });
+      } catch (error) {
+        if (!(error instanceof ErpError) || error.status !== 404) return;
+        await createDoc(doctype, { name: value }).catch(() => undefined);
+      }
+    }),
+  );
+}
 
 /** Select options for the demo form. Never returns the submissions themselves (they contain personal data). */
 export async function getDemoFormOptions(locale: Locale) {
@@ -127,7 +142,21 @@ export async function createDemoRequest(input: DemoRequest) {
         [rowField]: value,
       }));
     }
-    if (Array.isArray(rows) && rows.length > 0) payload[name] = rows;
+    if (Array.isArray(rows) && rows.length > 0) {
+      const values = rows.flatMap((row) =>
+        typeof row === "object" && row !== null
+          ? normalizeMultiValue((row as Record<string, unknown>)[rowField])
+          : normalizeMultiValue(row),
+      );
+      const linkedDoctype =
+        name === "interstedin"
+          ? "Interested In Products"
+          : name === "interested_in_technology"
+            ? "Interested In Technology"
+            : "Interested In Services";
+      await ensureLinkedRecords(linkedDoctype, values);
+      payload[name] = rows;
+    }
   }
 
   for (const key of Object.keys(payload)) {

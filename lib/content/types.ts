@@ -102,6 +102,7 @@ export type BlogItem = {
   image?: string | null;
   icon?: IconName;
   href: string;
+  isEvent?: boolean;
 };
 
 export type TeamMember = {

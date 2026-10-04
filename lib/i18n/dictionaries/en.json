@@ -241,6 +241,73 @@
     "title": "Services Built Around Your Technology Goals",
     "description": "From architecture and implementation to enablement and ongoing support, our services help enterprises turn technology into dependable business outcomes."
   },
+  "blogPage": {
+    "eyebrow": "Knowledge & Insights",
+    "title": "Technology News & Insights",
+    "description": "Explore the latest perspectives, ideas, and practical guidance from VEIPEX.",
+    "viewBlog": "View Blog",
+    "previous": "Previous page",
+    "next": "Next page",
+    "page": "Blog pagination",
+    "empty": "No blog posts are available right now."
+  },
+  "blogDetail": {
+    "author": "By",
+    "published": "Published",
+    "content": "Article"
+  },
+  "eventsPage": {
+    "eyebrow": "Events & Enablement",
+    "title": "Events That Connect Technology Leaders",
+    "description": "Meet our teams and technology partners at upcoming conferences, workshops, and industry gatherings.",
+    "viewEvent": "View Event",
+    "previous": "Previous page",
+    "next": "Next page",
+    "page": "Events pagination",
+    "empty": "No events are available right now.",
+    "eventHighlights": "Event Highlights",
+    "upcoming": "Upcoming Webinars & Trainings",
+    "readMore": "Read More",
+    "register": "Register",
+    "noEvents": "No events right now"
+  },
+  "faqPage": {
+    "eyebrow": "Frequently Asked Questions",
+    "title": "Answers for Your Technology Journey",
+    "description": "Find clear answers about our solutions, services, partnerships, and support.",
+    "askQuestion": "Ask A Question"
+  },
+  "eventDetail": {
+    "description": "About this event",
+    "speakers": "Speakers",
+    "agenda": "Agenda",
+    "companies": "Participating Companies",
+    "date": "Date & Time",
+    "mode": "Mode",
+    "venue": "Venue",
+    "registration": "Register for this event",
+    "registrationDescription": "Reserve your place by sharing your details.",
+    "registrationClosed": "Registration closed",
+    "name": "Full Name",
+    "email": "Email",
+    "phone": "Phone Number",
+    "ticketType": "Ticket Type",
+    "ticketPlaceholder": "Select a ticket type",
+    "register": "Register",
+    "submitting": "Submitting...",
+    "success": "Your registration was received successfully.",
+    "error": "Registration could not be completed.",
+    "nameRequired": "Please enter your name.",
+    "emailInvalid": "Please enter a valid email address.",
+    "phoneRequired": "Please enter your phone number."
+  },
+  "partnersPage": {
+    "eyebrow": "Partner Ecosystem",
+    "title": "Technology Partners That Move Business Forward",
+    "description": "Explore the global technology partners we work with to deliver trusted solutions and dependable outcomes.",
+    "becomePartner": "Become A Partner",
+    "empty": "Partner information is currently unavailable."
+  },
   "technologyDetail": {
     "itemsTitle": "Related Technology Items",
     "itemsDescription": "Explore the platforms and capabilities within this technology domain.",
@@ -279,12 +346,19 @@
     "messagePlaceholder": "What would you like to explore?",
     "fullNameRequired": "Please enter your full name.",
     "phoneRequired": "Please enter your phone number.",
+    "companyRequired": "Please enter your company name.",
     "emailInvalid": "Please enter a valid email address.",
     "submit": "Request Demo",
     "submitting": "Submitting...",
     "error": "We couldn't submit your request. Please try again.",
     "successTitle": "Thank you for reaching out.",
-    "successDescription": "Our team will review your request and be in touch shortly."
+    "successDescription": "Our team will review your request and be in touch shortly.",
+    "partnerTitle": "Become a Partner",
+    "partnerDescription": "Tell us about your organization and let us explore a partnership together.",
+    "partnerNote": "Start a conversation about becoming a VEIPEX partner.",
+    "partnerFormEyebrow": "Partner with us",
+    "partnerFormDescription": "Share your details and our partner team will contact you.",
+    "partnerSubmit": "Submit Partner Request"
   },
   "aboutPage": {
     "header": {
