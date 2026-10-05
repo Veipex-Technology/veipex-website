@@ -1,0 +1,23 @@
+.form {
+  display: grid;
+  gap: 1.125rem;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: #fff;
+  box-shadow: var(--shadow-lg);
+}
+
+.success {
+  padding: 1.25rem;
+  border-radius: var(--radius-sm);
+  background: rgb(0 190 166 / 0.12);
+  color: var(--color-teal);
+  font-weight: 600;
+}
+
+.error {
+  color: var(--color-coral);
+  font-size: 0.875rem;
+  font-weight: 600;
+}

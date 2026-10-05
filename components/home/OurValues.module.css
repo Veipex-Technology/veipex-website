@@ -1,16 +1,15 @@
 .grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.5rem;
 }
 
 .valueCard {
   position: relative;
   display: flex;
-  flex-direction: column;
+  min-block-size: 250px;
   align-items: flex-start;
-  gap: 1rem;
-  padding: 2.25rem 1.75rem;
+  padding: 2rem;
   border-radius: var(--radius-md);
   background: #fff;
   border: 1px solid var(--color-border);
@@ -24,7 +23,25 @@
   border-color: var(--color-secondary);
 }
 
+.cardContent {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-inline-size: 78%;
+  gap: 0.75rem;
+}
+
+.number {
+  color: var(--color-secondary);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
 .iconWrap {
+  position: absolute;
+  inset-inline-end: 1.5rem;
+  inset-block-end: 1.5rem;
   display: grid;
   place-items: center;
   inline-size: 56px;
@@ -54,8 +71,8 @@
 }
 
 @media (max-width: 1080px) {
-  .grid {
-    grid-template-columns: repeat(2, 1fr);
+  .cardContent {
+    max-inline-size: 72%;
   }
 }
 

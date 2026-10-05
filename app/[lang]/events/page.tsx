@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Card } from "@/components/ui/Card";
 import { getEventHighlights } from "@/lib/data/blogs";
-import { getUpcomingEvents } from "@/lib/data/events";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
 import { isLocale, localizedPath } from "@/lib/i18n/config";
 import styles from "./page.module.css";
@@ -25,11 +24,12 @@ export default async function EventsPage({ params }: EventsPageProps) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
 
-  const [dict, highlights, upcoming] = await Promise.all([
+  const [dict, eventPosts] = await Promise.all([
     getDictionary(lang),
     getEventHighlights(lang),
-    getUpcomingEvents(lang),
   ]);
+  const upcoming = eventPosts.filter((event) => event.canRegister);
+  const highlights = eventPosts.filter((event) => !event.canRegister);
   const copy = dict.eventsPage;
 
   return (
@@ -57,7 +57,7 @@ export default async function EventsPage({ params }: EventsPageProps) {
                     icon={event.icon}
                     href={localizedPath(lang, event.href)}
                     learnMoreLabel={copy.readMore}
-                    meta={event.date}
+                    meta={event.eventDate || event.date}
                     badge="Event"
                     unoptimizedImage
                     delay={index * 60}
@@ -79,13 +79,13 @@ export default async function EventsPage({ params }: EventsPageProps) {
                   <Card
                     key={event.slug}
                     title={event.title}
-                    description={event.description}
+                    description={event.excerpt}
                     image={event.image}
-                    icon="calendar"
+                    icon={event.icon}
                     href={localizedPath(lang, event.href)}
                     learnMoreLabel={copy.register}
-                    meta={`${event.date} · ${event.mode}`}
-                    badge={event.mode}
+                    meta={event.eventDate || event.date}
+                    badge="Event"
                     unoptimizedImage
                     delay={index * 60}
                   />

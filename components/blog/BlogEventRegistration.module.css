@@ -1,0 +1,42 @@
+.card {
+  margin-block: 2rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: #fff;
+  box-shadow: var(--shadow-md);
+}
+.card h2 {
+  margin-block-end: 1.25rem;
+  font-size: var(--fs-h3);
+}
+.card form {
+  display: grid;
+  gap: 1rem;
+}
+.error {
+  margin: 0;
+  color: var(--color-coral);
+  font-size: 0.85rem;
+}
+.success {
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+  margin-block: 2rem;
+  padding: 2rem;
+  border-radius: var(--radius-md);
+  background: rgb(0 190 166 / 0.12);
+  color: var(--color-teal);
+  text-align: center;
+}
+.success span {
+  display: grid;
+  place-items: center;
+  inline-size: 3rem;
+  block-size: 3rem;
+  border-radius: 50%;
+  background: var(--color-teal);
+  color: #fff;
+  font-size: 1.5rem;
+}

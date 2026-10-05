@@ -15,6 +15,7 @@ type AccordionProps = {
   /** Allow more than one panel open at once. Defaults to single-open (FAQ-style). */
   allowMultiple?: boolean;
   defaultOpenId?: string;
+  variant?: "default" | "list";
   className?: string;
 };
 
@@ -22,6 +23,7 @@ export function Accordion({
   items,
   allowMultiple = false,
   defaultOpenId,
+  variant = "default",
   className,
 }: AccordionProps) {
   const [openIds, setOpenIds] = useState<Set<string>>(
@@ -38,7 +40,9 @@ export function Accordion({
   };
 
   return (
-    <div className={`${styles.accordion} ${className ?? ""}`}>
+    <div
+      className={`${styles.accordion} ${variant === "list" ? styles.listVariant : ""} ${className ?? ""}`}
+    >
       {items.map((item) => (
         <AccordionRow
           key={item.id}
@@ -74,7 +78,7 @@ function AccordionRow({
           aria-controls={panelId}
           onClick={onToggle}
         >
-          <span>{item.question}</span>
+          <span dangerouslySetInnerHTML={{ __html: item.question }} />
           <Icon name="chevronDown" size={20} className={styles.caret} />
         </button>
       </h3>
@@ -85,7 +89,10 @@ function AccordionRow({
         className={styles.panelOuter}
       >
         <div className={styles.panelInner}>
-          <p className={styles.answer}>{item.answer}</p>
+          <div
+            className={styles.answer}
+            dangerouslySetInnerHTML={{ __html: item.answer }}
+          />
         </div>
       </div>
     </div>

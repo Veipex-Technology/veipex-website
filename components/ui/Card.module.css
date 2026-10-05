@@ -47,6 +47,10 @@ a.card:focus-visible {
   aspect-ratio: 3 / 4;
 }
 
+.wide {
+  aspect-ratio: 3 / 1;
+}
+
 .image {
   object-fit: cover;
   transition: scale 500ms var(--ease-out);

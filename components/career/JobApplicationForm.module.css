@@ -1,0 +1,94 @@
+.form {
+  display: grid;
+  gap: 1.15rem;
+}
+.fileField {
+  display: grid;
+  gap: 0.5rem;
+}
+.label {
+  color: var(--color-ink);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.required {
+  margin-inline-start: 0.25rem;
+  color: var(--color-coral);
+}
+.dropzone {
+  display: grid;
+  place-items: center;
+  gap: 0.5rem;
+  min-block-size: 9rem;
+  padding: 1.25rem;
+  border: 1.5px dashed var(--color-grey);
+  border-radius: var(--radius-sm);
+  background: #fff;
+  color: var(--color-muted);
+  text-align: center;
+  cursor: pointer;
+}
+.dropzone.dragging,
+.dropzone:hover {
+  border-color: var(--color-secondary);
+  background: var(--color-sky);
+}
+.uploadIcon {
+  display: grid;
+  place-items: center;
+  inline-size: 2.25rem;
+  block-size: 2.25rem;
+  border-radius: 50%;
+  background: var(--color-sky);
+  color: var(--color-primary);
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+.dropzone strong {
+  overflow-wrap: anywhere;
+  color: var(--color-ink);
+}
+.dropzone small {
+  color: var(--color-muted);
+  font-weight: 400;
+}
+.remove {
+  justify-self: start;
+  border: 0;
+  padding: 0;
+  background: none;
+  color: var(--color-primary);
+  font: inherit;
+  font-size: 0.8rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.fieldError {
+  margin: 0;
+  color: var(--color-coral);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.success {
+  display: grid;
+  place-items: center;
+  gap: 1rem;
+  min-block-size: 20rem;
+  color: var(--color-teal);
+  text-align: center;
+}
+.success span {
+  display: grid;
+  place-items: center;
+  inline-size: 3.5rem;
+  block-size: 3.5rem;
+  border-radius: 50%;
+  background: rgb(0 190 166 / 0.14);
+  font-size: 2rem;
+  font-weight: 700;
+}
+.success p {
+  margin: 0;
+  color: var(--color-ink);
+  font-weight: 600;
+}

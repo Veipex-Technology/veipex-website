@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Accordion } from "@/components/ui/Accordion";
 import { ButtonLink } from "@/components/ui/Button";
+import { FaqBrowser } from "@/components/faq/FaqBrowser";
 import { getAllFaqs } from "@/lib/data/faqs";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
 import { isLocale, localizedPath } from "@/lib/i18n/config";
@@ -48,9 +48,29 @@ export default async function FaqPage({ params }: FaqPageProps) {
 
       <main className="section">
         <div className={`container ${styles.content}`}>
-          <Accordion items={faqs} />
+          <FaqBrowser
+            faqs={faqs}
+            labels={{
+              all: copy.all,
+              search: copy.search,
+              noMatches: copy.noMatches,
+              clear: copy.clear,
+            }}
+          />
         </div>
       </main>
+      <section className={styles.ctaBand}>
+        <div className="container">
+          <p>{copy.stillHaveQuestions}</p>
+          <ButtonLink
+            href={localizedPath(lang, "/contact-us")}
+            variant="primary"
+            size="lg"
+          >
+            {copy.askQuestion}
+          </ButtonLink>
+        </div>
+      </section>
     </>
   );
 }

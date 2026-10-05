@@ -28,3 +28,28 @@
 .content {
   max-width: 900px;
 }
+
+.ctaBand {
+  padding-block: 3rem;
+  background: var(--color-sky);
+}
+
+.ctaBand > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.ctaBand p {
+  margin: 0;
+  color: var(--color-ink);
+  font-size: var(--fs-lead);
+  font-weight: 600;
+}
+
+@media (max-width: 600px) {
+  .ctaBand > div {
+    display: grid;
+  }
+}

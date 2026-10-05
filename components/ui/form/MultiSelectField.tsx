@@ -11,6 +11,7 @@ type MultiSelectFieldProps = Omit<FieldProps, "children"> & {
   name: string;
   options: SelectOption[];
   placeholder?: string;
+  defaultValue?: string[];
 };
 
 export function MultiSelectField({
@@ -22,9 +23,10 @@ export function MultiSelectField({
   name,
   options,
   placeholder = "Select options",
+  defaultValue = [],
   id,
 }: MultiSelectFieldProps) {
-  const [selected, setSelected] = useState<string[]>([]);
+  const [selected, setSelected] = useState<string[]>(defaultValue);
   const [open, setOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
 

@@ -140,6 +140,10 @@ ul[role="list"] {
   padding: 0;
 }
 
+li {
+  list-style: none;
+}
+
 :focus-visible {
   outline: 3px solid var(--color-accent);
   outline-offset: 3px;

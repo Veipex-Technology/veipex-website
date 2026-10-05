@@ -1,5 +1,6 @@
 import "server-only";
 import {
+  callMethod,
   erpFileUrl,
   getLocalizedList,
   isErpConfigured,
@@ -20,10 +21,18 @@ type ERPBlogPost = {
   meta_image?: string;
   is_event?: boolean | number | string;
   event_date?: string;
+  event_location?: string;
+  can_register?: boolean | number | string;
   content?: string;
   content_md?: string;
   content_html?: string;
 };
+
+const blogSlug = (value: string) =>
+  decodeURIComponent(value)
+    .replace(/^\/?blog\//i, "")
+    .replace(/^\//, "")
+    .replace(/\/$/, "");
 
 const fallbackBlogs: Record<Locale, BlogItem[]> = {
   en: [
@@ -94,14 +103,24 @@ const fallbackBlogs: Record<Locale, BlogItem[]> = {
 
 function mapBlogs(records: ERPBlogPost[]): BlogItem[] {
   return records.map((rec) => ({
-    slug: rec.route || rec.name.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
+    slug: blogSlug(
+      rec.route || rec.name.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
+    ),
     title: rec.title || rec.name,
     date: rec.event_date || rec.published_on || "",
+    eventDate: rec.event_date || "",
+    eventLocation: rec.event_location || "",
+    canRegister:
+      rec.can_register === true ||
+      rec.can_register === 1 ||
+      (typeof rec.can_register === "string" &&
+        ["1", "true", "yes", "on"].includes(rec.can_register.toLowerCase())),
+    author: rec.blogger || "",
     category: rec.blog_category || "Technology",
     excerpt: rec.blog_intro || rec.meta_description || "",
     image: erpFileUrl(rec.meta_image || rec.cover_image),
     icon: "newspaper",
-    href: `/blog/${encodeURIComponent(rec.name)}`,
+    href: `/blog/${encodeURIComponent(blogSlug(rec.route || rec.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")))}`,
     isEvent:
       rec.is_event === true ||
       rec.is_event === 1 ||
@@ -127,6 +146,8 @@ async function getErpBlogs(locale: Locale, limit = 0): Promise<BlogItem[]> {
       "meta_image",
       "is_event",
       "event_date",
+      "event_location",
+      "can_register",
       "content",
       "content_md",
       "content_html",
@@ -172,7 +193,21 @@ export async function getBlogPost(
   locale: Locale,
   slug: string,
 ): Promise<BlogPost | null> {
-  if (!isErpConfigured()) return null;
+  const fallbackPost = (await getBlogs(locale)).find(
+    (post) => blogSlug(post.slug) === blogSlug(slug),
+  );
+  if (!isErpConfigured()) {
+    return fallbackPost
+      ? {
+          name: fallbackPost.slug,
+          title: fallbackPost.title,
+          blog_intro: fallbackPost.excerpt,
+          published_on: fallbackPost.date,
+          blog_category: fallbackPost.category,
+          image: fallbackPost.image || null,
+        }
+      : null;
+  }
 
   try {
     const records = await getLocalizedList<ERPBlogPost>(
@@ -192,13 +227,17 @@ export async function getBlogPost(
         "content",
         "content_md",
         "content_html",
+        "is_event",
+        "event_date",
+        "can_register",
+        "event_location",
       ],
       { limit: 0 },
       { tags: ["blogs"] },
     );
     const record = records.find(
       (item) =>
-        item.route === slug ||
+        blogSlug(item.route || "") === blogSlug(slug) ||
         item.name.toLowerCase().replace(/[^a-z0-9]+/g, "-") === slug,
     );
     return record
@@ -206,8 +245,48 @@ export async function getBlogPost(
           ...record,
           image: erpFileUrl(record.meta_image || record.cover_image),
         }
-      : null;
+      : fallbackPost
+        ? {
+            name: fallbackPost.slug,
+            title: fallbackPost.title,
+            blog_intro: fallbackPost.excerpt,
+            published_on: fallbackPost.date,
+            blog_category: fallbackPost.category,
+            image: fallbackPost.image || null,
+          }
+        : null;
   } catch {
-    return null;
+    return fallbackPost
+      ? {
+          name: fallbackPost.slug,
+          title: fallbackPost.title,
+          blog_intro: fallbackPost.excerpt,
+          published_on: fallbackPost.date,
+          blog_category: fallbackPost.category,
+          image: fallbackPost.image || null,
+        }
+      : null;
   }
+}
+
+export async function registerForEvent(input: {
+  blogPost: string;
+  fullName: string;
+  email: string;
+  phone: string;
+}) {
+  const result = await callMethod<{ message?: string; confirmation?: string }>(
+    "custom_blog.api.register_for_event",
+    {
+      blog_post: input.blogPost,
+      full_name: input.fullName,
+      email: input.email,
+      phone: input.phone,
+    },
+  );
+  return {
+    success: true,
+    message: result.message || "You're registered — see you there!",
+    confirmation: result.confirmation,
+  };
 }

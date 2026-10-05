@@ -3,6 +3,11 @@
   gap: 0.875rem;
 }
 
+.listVariant {
+  gap: 0;
+  border-block-start: 1px solid var(--color-border);
+}
+
 .item {
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
@@ -13,6 +18,21 @@
 
 .item[data-open="true"] {
   border-color: var(--color-accent);
+}
+
+.listVariant .item {
+  border: 0;
+  border-block-end: 1px solid var(--color-border);
+  border-radius: 0;
+  background: transparent;
+}
+
+.listVariant .item:hover:not([data-open="true"]) {
+  background: var(--color-sky);
+}
+
+.listVariant .item[data-open="true"] {
+  border-color: var(--color-border);
 }
 
 .heading {

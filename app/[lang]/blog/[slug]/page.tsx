@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { getBlogPost } from "@/lib/data/blogs";
+import { Card } from "@/components/ui/Card";
+import { BlogEventRegistration } from "@/components/blog/BlogEventRegistration";
+import { getBlogPost, getBlogs } from "@/lib/data/blogs";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
-import { isLocale } from "@/lib/i18n/config";
+import { isLocale, localizedPath } from "@/lib/i18n/config";
 import styles from "./page.module.css";
 
-type BlogDetailPageProps = {
-  params: Promise<{ lang: string; slug: string }>;
-};
+type BlogDetailPageProps = { params: Promise<{ lang: string; slug: string }> };
 
 export async function generateMetadata({
   params,
@@ -16,78 +16,174 @@ export async function generateMetadata({
   const { lang, slug } = await params;
   if (!isLocale(lang)) return {};
   const post = await getBlogPost(lang, slug);
-  if (!post) return {};
-
-  return {
-    title: post.title || post.name,
-    description: post.meta_description || post.blog_intro || undefined,
-  };
+  return post
+    ? {
+        title: post.title || post.name,
+        description: post.meta_description || post.blog_intro || undefined,
+      }
+    : {};
 }
 
 export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
   const { lang, slug } = await params;
   if (!isLocale(lang)) notFound();
-
-  const [post, dict] = await Promise.all([
+  const [post, dict, allPosts] = await Promise.all([
     getBlogPost(lang, slug),
     getDictionary(lang),
+    getBlogs(lang),
   ]);
   if (!post) notFound();
 
   const title = post.title || post.name;
+  const isEvent =
+    post.is_event === true ||
+    post.is_event === 1 ||
+    post.is_event === "1" ||
+    post.is_event === "true";
   const content =
     post.content_html ||
     post.content ||
     post.content_md ||
     post.blog_intro ||
     "";
-  const isHtml = Boolean(post.content_html || post.content);
+  const related = allPosts
+    .filter(
+      (item) => item.slug !== slug && item.category === post.blog_category,
+    )
+    .slice(0, 3);
+  const relatedPosts = related.length
+    ? related
+    : allPosts.filter((item) => item.slug !== slug).slice(0, 3);
+  const detail = dict.blogDetail;
+  const postPath = `/blog/${slug}`;
+  const linkedInUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(postPath)}`;
+  const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(title)}`;
 
   return (
     <>
       <header className={styles.header}>
         <div className={`container ${styles.headerContent}`}>
-          <p className="eyebrow">
-            {post.blog_category || dict.blogPage.eyebrow}
-          </p>
+          <div className={styles.breadcrumb}>
+            <a href={localizedPath(lang, "/blog")}>{detail.blog}</a>
+            <span>/</span>
+            <span>{post.blog_category || "Technology"}</span>
+          </div>
+          <span className={styles.category}>
+            {post.blog_category || "Technology"}
+          </span>
           <h1>{title}</h1>
           <div className={styles.meta}>
             {post.blogger ? (
               <span>
-                {dict.blogDetail.author} {post.blogger}
+                {detail.author} {post.blogger}
               </span>
             ) : null}
             {post.published_on ? (
               <span>
-                {dict.blogDetail.published} {post.published_on}
+                {detail.published} {post.published_on}
               </span>
             ) : null}
           </div>
+          {isEvent ? (
+            <div className={styles.eventStrip}>
+              <strong>{detail.event}</strong>
+              {post.event_date ? (
+                <span>
+                  {detail.eventDate}: {post.event_date}
+                </span>
+              ) : null}
+              {post.event_location ? (
+                <span>
+                  {detail.eventLocation}: {post.event_location}
+                </span>
+              ) : null}
+            </div>
+          ) : null}
         </div>
       </header>
 
-      <main className="section">
-        <article className={`container ${styles.article}`}>
-          {post.image ? (
-            <div className={styles.featuredImage}>
-              <Image
-                src={post.image}
-                alt={title}
-                fill
-                unoptimized
-                sizes="(max-width: 900px) 100vw, 900px"
-              />
+      <main>
+        <article className={`section ${styles.article}`}>
+          <div className="container">
+            <div className={styles.articleColumn}>
+              {isEvent && post.can_register ? (
+                <BlogEventRegistration
+                  blogPost={post.name}
+                  labels={{
+                    title: detail.registrationTitle,
+                    name: detail.registrationName,
+                    email: detail.registrationEmail,
+                    phone: detail.registrationPhone,
+                    submit: detail.registrationSubmit,
+                    submitting: detail.registrationSubmitting,
+                    success: detail.registrationSuccess,
+                    error: detail.registrationError,
+                  }}
+                />
+              ) : null}
+              {post.image ? (
+                <div className={styles.featuredImage}>
+                  <Image
+                    src={post.image}
+                    alt={title}
+                    fill
+                    unoptimized
+                    sizes="(max-width: 800px) 100vw, 800px"
+                  />
+                </div>
+              ) : null}
+              <div className={styles.shareRow}>
+                <span>{detail.share}</span>
+                <a href={linkedInUrl} aria-label="LinkedIn">
+                  in
+                </a>
+                <a href={whatsappUrl} aria-label="WhatsApp">
+                  wa
+                </a>
+              </div>
+              <div className={styles.content}>
+                <div dangerouslySetInnerHTML={{ __html: content }} />
+              </div>
+              <div className={styles.authorBlock}>
+                <div className={styles.avatar}>
+                  {(post.blogger || "V").slice(0, 1)}
+                </div>
+                <div>
+                  <strong>{post.blogger || "VEIPEX"}</strong>
+                  <p>{detail.authorBio}</p>
+                </div>
+              </div>
             </div>
-          ) : null}
-          <div className={styles.content}>
-            <h2>{dict.blogDetail.content}</h2>
-            {isHtml ? (
-              <div dangerouslySetInnerHTML={{ __html: content }} />
-            ) : (
-              <p className={styles.markdown}>{content}</p>
-            )}
           </div>
         </article>
+
+        {relatedPosts.length ? (
+          <section className="section section--alt">
+            <div className={`container ${styles.related}`}>
+              <h2>{detail.related}</h2>
+              <ul>
+                {relatedPosts.map((item) => (
+                  <Card
+                    key={item.slug}
+                    title={item.title}
+                    description={item.excerpt}
+                    image={item.image}
+                    icon={item.icon}
+                    href={localizedPath(lang, item.href)}
+                    learnMoreLabel={dict.blogPage.readMore}
+                    unoptimizedImage
+                  />
+                ))}
+              </ul>
+            </div>
+          </section>
+        ) : null}
+        <section className={styles.ctaBand}>
+          <div className="container">
+            <p>{detail.contact}</p>
+            <a href={localizedPath(lang, "/contact-us")}>{detail.contactCta}</a>
+          </div>
+        </section>
       </main>
     </>
   );

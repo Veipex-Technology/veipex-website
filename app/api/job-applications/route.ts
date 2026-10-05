@@ -26,10 +26,10 @@ export async function POST(request: Request) {
   if (
     !application.applicant_name ||
     !application.email_id ||
-    !application.cover_letter
+    !application.job_title
   ) {
     return NextResponse.json(
-      { error: "Name, email, and a message are required." },
+      { error: "Name, email, and job opening are required." },
       { status: 400 },
     );
   }

@@ -1,0 +1,232 @@
+.header {
+  background: linear-gradient(
+    135deg,
+    var(--color-primary),
+    var(--color-accent)
+  );
+  color: #fff;
+}
+
+.headerContent {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3rem;
+  min-block-size: 22rem;
+  padding-block: clamp(3.5rem, 7vw, 6rem);
+}
+
+.headerContent > div:first-child {
+  max-width: 700px;
+}
+.eyebrow {
+  color: var(--color-amber);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.header h1 {
+  margin-block-start: 1rem;
+  color: #fff;
+  font-size: var(--fs-display);
+}
+.header p:not(.eyebrow) {
+  max-width: 54ch;
+  margin-block-start: 1.25rem;
+  color: rgb(255 255 255 / 0.82);
+  font-size: var(--fs-lead);
+}
+.headerArt {
+  display: grid;
+  place-items: center;
+  inline-size: 15rem;
+  block-size: 15rem;
+  border: 1px solid rgb(255 255 255 / 0.3);
+  border-radius: 35% 65% 60% 40%;
+  background: rgb(255 177 0 / 0.12);
+  color: rgb(255 255 255 / 0.55);
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  transform: rotate(12deg);
+}
+.filterBar {
+  position: sticky;
+  top: var(--header-height);
+  z-index: 20;
+  border-block-end: 1px solid rgb(162 169 181 / 0.45);
+  background: #fff;
+  padding-block: clamp(1rem, 2vw, 2rem);
+}
+.filterInner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  min-block-size: 5.75rem;
+}
+.count {
+  color: var(--color-ink);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.desktopFilters {
+  display: flex;
+  gap: 1rem;
+  min-inline-size: min(100%, 34rem);
+}
+.desktopFilters > * {
+  flex: 1;
+}
+.desktopFilters :global(.field) {
+  gap: 0.25rem;
+}
+.desktopFilters :global(.label) {
+  font-size: 0.72rem;
+}
+.mobileFilterButton,
+.mobileFilters {
+  display: none;
+}
+.list {
+  display: grid;
+  gap: 1rem;
+}
+.jobCard {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: 1.5rem 1.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: #fff;
+  box-shadow: var(--shadow-sm);
+  transition:
+    transform var(--duration) var(--ease-out),
+    box-shadow var(--duration) var(--ease-out),
+    border-color var(--duration) var(--ease-out);
+}
+.jobCard:hover,
+.jobCard:focus-visible {
+  transform: translateY(-3px);
+  border-color: var(--color-primary);
+  box-shadow: var(--shadow-md);
+}
+.jobMain {
+  min-width: 0;
+}
+.department,
+.type {
+  display: inline-flex;
+  padding: 0.28rem 0.65rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+.department {
+  background: var(--color-sky);
+  color: var(--color-secondary);
+}
+.jobMain h2 {
+  margin-block: 0.7rem 0.45rem;
+  font-size: 1.25rem;
+}
+.location {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--color-muted);
+  font-size: 0.875rem;
+}
+.jobAction {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.8rem;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+.type {
+  background: var(--color-surface-alt);
+  color: var(--color-muted);
+}
+.apply {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--color-primary);
+  font-weight: 700;
+}
+.empty {
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  padding: 5rem 1rem;
+  color: var(--color-muted);
+  text-align: center;
+}
+.empty > svg {
+  color: var(--color-teal);
+}
+.empty button {
+  border: 0;
+  background: none;
+  color: var(--color-primary);
+  text-decoration: underline;
+  cursor: pointer;
+  font: inherit;
+}
+.skeleton {
+  display: grid;
+  gap: 0.8rem;
+  min-block-size: 8rem;
+  padding: 1.5rem 1.75rem;
+  border-radius: var(--radius-md);
+  background: linear-gradient(
+    90deg,
+    var(--color-surface-alt),
+    #fff,
+    var(--color-surface-alt)
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite;
+}
+.skeleton span {
+  display: block;
+  max-inline-size: 40%;
+  block-size: 0.8rem;
+  border-radius: var(--radius-pill);
+  background: rgb(162 169 181 / 0.25);
+}
+.skeleton span:nth-child(2) {
+  max-inline-size: 70%;
+  block-size: 1.3rem;
+}
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+@media (max-width: 760px) {
+  .headerArt {
+    display: none;
+  }
+  .desktopFilters {
+    display: none;
+  }
+  .mobileFilterButton {
+    display: inline-flex;
+  }
+  .filterInner {
+    min-block-size: 4.5rem;
+  }
+  .jobCard {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+  .jobAction {
+    align-items: flex-start;
+  }
+}

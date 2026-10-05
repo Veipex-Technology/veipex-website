@@ -103,6 +103,10 @@ export type BlogItem = {
   icon?: IconName;
   href: string;
   isEvent?: boolean;
+  eventDate?: string;
+  eventLocation?: string;
+  canRegister?: boolean;
+  author?: string;
 };
 
 export type TeamMember = {
@@ -118,6 +122,7 @@ export type HomeFaq = {
   id: string;
   question: string;
   answer: string;
+  category?: string | null;
 };
 
 export type ValueItem = {

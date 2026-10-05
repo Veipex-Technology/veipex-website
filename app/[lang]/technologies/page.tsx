@@ -79,6 +79,7 @@ export default async function TechnologiesPage({
                     title={technology.technology_category || technology.name}
                     description={technology.description || undefined}
                     image={erpFileUrl(technology.custom_image)}
+                    icon="chip"
                     unoptimizedImage
                     href={localizedPath(lang, `/technologies/${slug}`)}
                     learnMoreLabel={dict.cta.learnMore}

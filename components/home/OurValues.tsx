@@ -38,11 +38,16 @@ export function OurValues({
         <div className={styles.grid}>
           {items.map((item, idx) => (
             <Reveal key={idx} delay={idx * 80} className={styles.valueCard}>
-              <div className={styles.iconWrap}>
+              <div className={styles.cardContent}>
+                <span className={styles.number} aria-hidden="true">
+                  {String(idx + 1).padStart(2, "0")}
+                </span>
+                <h3 className={styles.valueTitle}>{item.title}</h3>
+                <p className={styles.valueDescription}>{item.description}</p>
+              </div>
+              <div className={styles.iconWrap} aria-hidden="true">
                 <Icon name={item.icon} size={28} />
               </div>
-              <h3 className={styles.valueTitle}>{item.title}</h3>
-              <p className={styles.valueDescription}>{item.description}</p>
             </Reveal>
           ))}
         </div>

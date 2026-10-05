@@ -16,7 +16,7 @@ export type CardProps = {
   /** Small text above the title, e.g. a date, category or role. */
   meta?: ReactNode;
   badge?: string;
-  imageAspect?: "video" | "square" | "portrait";
+  imageAspect?: "video" | "square" | "portrait" | "wide";
   imageFit?: "cover" | "contain";
   unoptimizedImage?: boolean;
   descriptionOnHover?: boolean;

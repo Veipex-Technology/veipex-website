@@ -12,6 +12,8 @@ export type AboutOverviewProps = {
 };
 
 export function AboutOverview({ locale, data }: AboutOverviewProps) {
+  const storyParagraphs = data.storyParagraphs.slice(0, 3);
+
   return (
     <section className="section" aria-labelledby="about-overview-title">
       <div className="container">
@@ -32,12 +34,20 @@ export function AboutOverview({ locale, data }: AboutOverviewProps) {
           </div>
 
           <div className={styles.paragraphsGrid}>
-            {data.storyParagraphs.map((para, idx) => (
+            {storyParagraphs.map((para, idx) => (
               <Reveal key={idx} delay={idx * 80} className={styles.paraItem}>
-                <div className={styles.paraNumber} aria-hidden="true">
-                  0{idx + 1}
+                <div
+                  className={styles.imagePlaceholder}
+                  aria-label={`Story image placeholder ${idx + 1}`}
+                >
+                  <span aria-hidden="true">IMAGE SLOT</span>
                 </div>
-                <p className={styles.paragraph}>{para}</p>
+                <div className={styles.paraContent}>
+                  <div className={styles.paraNumber} aria-hidden="true">
+                    0{idx + 1}
+                  </div>
+                  <p className={styles.paragraph}>{para}</p>
+                </div>
               </Reveal>
             ))}
           </div>
@@ -52,7 +62,11 @@ export function AboutOverview({ locale, data }: AboutOverviewProps) {
 
           <div className={styles.solutionsGrid}>
             {data.solutions.map((sol, idx) => (
-              <Reveal key={idx} delay={idx * 60} className={styles.solutionCard}>
+              <Reveal
+                key={idx}
+                delay={idx * 60}
+                className={styles.solutionCard}
+              >
                 <div className={styles.solIconWrap}>
                   <Icon name={sol.icon} size={26} />
                 </div>
@@ -65,9 +79,12 @@ export function AboutOverview({ locale, data }: AboutOverviewProps) {
           {/* Prominent Demo Callout */}
           <Reveal delay={160} className={styles.demoBanner}>
             <div className={styles.bannerText}>
-              <h3 className={styles.bannerTitle}>Explore our enterprise technology stack in action</h3>
+              <h3 className={styles.bannerTitle}>
+                Explore our enterprise technology stack in action
+              </h3>
               <p className={styles.bannerSubtitle}>
-                Schedule an architectural sizing session and live hands-on demonstration with our engineering specialists.
+                Schedule an architectural sizing session and live hands-on
+                demonstration with our engineering specialists.
               </p>
             </div>
             <div className={styles.bannerAction}>

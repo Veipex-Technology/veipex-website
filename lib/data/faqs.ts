@@ -8,6 +8,7 @@ export type Faq = {
   question_number: string | number | null;
   frequently_question: string | null;
   frequently_answer: string | null;
+  category: string | null;
 };
 
 const fallbackHomeFaqs: Record<Locale, HomeFaq[]> = {
@@ -68,6 +69,7 @@ export async function getHomeFaqs(locale: Locale): Promise<HomeFaq[]> {
           id: `faq-${r.name || i}`,
           question: r.frequently_question || "",
           answer: r.frequently_answer || "",
+          category: r.category,
         }));
       }
     } catch {
@@ -90,6 +92,7 @@ export async function getAllFaqs(locale: Locale): Promise<HomeFaq[]> {
           id: `faq-${record.name || index}`,
           question: record.frequently_question || "",
           answer: record.frequently_answer || "",
+          category: record.category,
         }));
       if (items.length > 0) return items;
     } catch {
@@ -103,7 +106,13 @@ export const getFaqs = (locale: Locale) =>
   getLocalizedList<Faq>(
     "FAQS",
     locale,
-    ["name", "question_number", "frequently_question", "frequently_answer"],
+    [
+      "name",
+      "question_number",
+      "frequently_question",
+      "frequently_answer",
+      "category",
+    ],
     {},
     { tags: ["faqs"] },
   );
