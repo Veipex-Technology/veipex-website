@@ -83,12 +83,7 @@
       "p1": "Veipex Technologies is a premier value-added distributor of next-generation enterprise technology. Headquartered regionally, we empower resellers, system integrators, and enterprises with curated infrastructure portfolios across Cybersecurity, VoIP & IP-PBX, ERP, Custom Web & Mobile Platforms, and modern POS.",
       "p2": "We don't merely move hardware — our team of certified solutions architects delivers pre-sales engineering, localization, deployment guidance, and SLA-backed support to ensure technology investments generate tangible enterprise value.",
       "cta": "Learn More About Us",
-      "stats": [
-        { "value": 250, "suffix": "+", "label": "Regional Partners" },
-        { "value": 15, "suffix": "+", "label": "Global Vendors" },
-        { "value": 99, "suffix": ".9%", "label": "SLA Support Uptime" },
-        { "value": 8, "suffix": "+", "label": "Solution Pillars" }
-      ]
+      "imageAlt": "Veipex Technologies engineers reviewing an enterprise infrastructure deployment"
     },
     "solutionsCta": {
       "eyebrow": "Solutions Architecture",
@@ -255,6 +250,7 @@
     "category": "Select categories",
     "readMore": "Read More",
     "event": "Event",
+    "register": "Register",
     "noCategory": "No posts in this category yet"
   },
   "blogDetail": {

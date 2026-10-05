@@ -1,18 +1,24 @@
+.section {
+  padding-block: unset !important;
+}
+
 .band {
-  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 2.5rem;
   padding: clamp(2.5rem, 2rem + 3vw, 4rem);
-  border-radius: var(--radius-lg);
+}
+
+.bandWrap {
+  position: relative;
   background: var(--gradient-brand);
   color: #fff;
   overflow: hidden;
   box-shadow: var(--shadow-lg);
 }
 
-.band::after {
+.bandWrap::after {
   content: "";
   position: absolute;
   inset-block-start: -60%;
@@ -47,7 +53,7 @@
 }
 
 .description {
-  font-size: var(--fs-lead);
+  font-size: var(--fs-body);
   color: rgb(255 255 255 / 0.88);
   line-height: 1.65;
 }
@@ -57,7 +63,7 @@
 }
 
 @media (max-width: 860px) {
-  .band {
+  .bandWrap {
     flex-direction: column;
     align-items: flex-start;
   }

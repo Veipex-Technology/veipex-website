@@ -1,3 +1,7 @@
+.section {
+  padding-block: unset !important;
+}
+
 .band {
   position: relative;
   display: flex;

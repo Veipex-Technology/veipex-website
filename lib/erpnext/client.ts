@@ -112,6 +112,20 @@ export async function callMethod<T>(
   return json.message;
 }
 
+/** Calls a whitelisted method with a JSON POST body. */
+export async function callMethodPost<T>(
+  method: string,
+  body: Record<string, unknown>,
+  options: ErpFetchOptions = {},
+): Promise<T> {
+  const json = await erpFetch<{ message: T }>(`/api/method/${method}`, {
+    ...options,
+    method: "POST",
+    body,
+  });
+  return json.message;
+}
+
 /** Reads a DocType list through the standard REST resource API. */
 export async function getList<T>(
   doctype: string,

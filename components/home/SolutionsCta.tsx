@@ -19,9 +19,12 @@ export function SolutionsCta({
   cta,
 }: SolutionsCtaProps) {
   return (
-    <section className="section" aria-labelledby="solutions-cta-title">
-      <div className="container">
-        <Reveal className={styles.band}>
+    <section
+      className={`section ${styles.section}`}
+      aria-labelledby="solutions-cta-title"
+    >
+      <Reveal className={styles.bandWrap}>
+        <div className={`container ${styles.band}`}>
           <div className={styles.copy}>
             <span className={styles.eyebrow}>{eyebrow}</span>
             <h2 id="solutions-cta-title" className={styles.title}>
@@ -39,8 +42,8 @@ export function SolutionsCta({
               {cta}
             </ButtonLink>
           </div>
-        </Reveal>
-      </div>
+        </div>
+      </Reveal>
     </section>
   );
 }

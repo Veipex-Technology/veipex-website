@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" role="img" aria-label="Placeholder for the Who We Are photograph">
+  <defs>
+    <linearGradient id="panel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#eef5ff" />
+      <stop offset="1" stop-color="#d3e6fd" />
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7b61ff" stop-opacity="0.22" />
+      <stop offset="1" stop-color="#2f80ed" stop-opacity="0.16" />
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="900" fill="url(#panel)" />
+  <rect x="80" y="80" width="460" height="740" rx="40" fill="url(#accent)" />
+
+  <g fill="none" stroke="#2f80ed" stroke-opacity="0.4" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="560" y="250" width="480" height="330" rx="24" />
+    <circle cx="690" cy="370" r="44" />
+    <path d="M600 530l130-120 90 82 76-64 104 102" />
+  </g>
+
+  <g fill="#16133a" fill-opacity="0.72" font-family="Poppins, Segoe UI, Helvetica, Arial, sans-serif" text-anchor="middle">
+    <text x="800" y="660" font-size="42" font-weight="600">Replace this placeholder</text>
+    <text x="800" y="712" font-size="28" font-weight="400" fill-opacity="0.7">public/images/who-we-are-placeholder.svg</text>
+    <text x="800" y="758" font-size="28" font-weight="400" fill-opacity="0.7">Use a real office / team photo</text>
+  </g>
+</svg>

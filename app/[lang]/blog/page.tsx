@@ -6,6 +6,7 @@ import { BlogFilterBar } from "@/components/blog/BlogFilterBar";
 import { getBlogs } from "@/lib/data/blogs";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
 import { isLocale, localizedPath } from "@/lib/i18n/config";
+import { canRegister } from "@/lib/events";
 import styles from "./page.module.css";
 
 const PAGE_SIZE = 9;
@@ -101,7 +102,11 @@ export default async function BlogPage({
                 href={localizedPath(lang, featured.href)}
                 learnMoreLabel={copy.readMore}
                 meta={`${featured.author || featured.category} · ${featured.eventDate || featured.date}`}
-                badge={featured.isEvent ? copy.event : featured.category}
+                badge={
+                  featured.isEvent
+                    ? `${copy.event}${canRegister(featured) ? ` · ${copy.register}` : ""}`
+                    : featured.category
+                }
                 imageAspect="wide"
                 unoptimizedImage
                 className={styles.featured}
@@ -118,7 +123,11 @@ export default async function BlogPage({
                     href={localizedPath(lang, blog.href)}
                     learnMoreLabel={copy.viewBlog}
                     meta={`${blog.author || blog.category} · ${blog.isEvent ? blog.eventDate || blog.date : blog.date}`}
-                    badge={blog.isEvent ? copy.event : blog.category}
+                    badge={
+                      blog.isEvent
+                        ? `${copy.event}${canRegister(blog) ? ` · ${copy.register}` : ""}`
+                        : blog.category
+                    }
                     delay={index * 60}
                   />
                 ))}
@@ -137,7 +146,11 @@ export default async function BlogPage({
                   href={localizedPath(lang, blog.href)}
                   learnMoreLabel={copy.readMore}
                   meta={`${blog.author || blog.category} · ${blog.isEvent ? blog.eventDate || blog.date : blog.date}`}
-                  badge={blog.isEvent ? copy.event : blog.category}
+                  badge={
+                    blog.isEvent
+                      ? `${copy.event}${canRegister(blog) ? ` · ${copy.register}` : ""}`
+                      : blog.category
+                  }
                   delay={index * 60}
                 />
               ))}

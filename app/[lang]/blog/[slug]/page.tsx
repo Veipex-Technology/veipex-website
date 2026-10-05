@@ -6,6 +6,7 @@ import { BlogEventRegistration } from "@/components/blog/BlogEventRegistration";
 import { getBlogPost, getBlogs } from "@/lib/data/blogs";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
 import { isLocale, localizedPath } from "@/lib/i18n/config";
+import { canRegister } from "@/lib/events";
 import styles from "./page.module.css";
 
 type BlogDetailPageProps = { params: Promise<{ lang: string; slug: string }> };
@@ -106,7 +107,7 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
         <article className={`section ${styles.article}`}>
           <div className="container">
             <div className={styles.articleColumn}>
-              {isEvent && post.can_register ? (
+              {isEvent && canRegister(post) ? (
                 <BlogEventRegistration
                   blogPost={post.name}
                   labels={{

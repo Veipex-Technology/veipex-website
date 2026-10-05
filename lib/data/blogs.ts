@@ -1,6 +1,6 @@
 import "server-only";
 import {
-  callMethod,
+  callMethodPost,
   erpFileUrl,
   getLocalizedList,
   isErpConfigured,
@@ -23,6 +23,7 @@ type ERPBlogPost = {
   event_date?: string;
   event_location?: string;
   can_register?: boolean | number | string;
+  is_owned_by_us?: boolean | number | string;
   content?: string;
   content_md?: string;
   content_html?: string;
@@ -115,6 +116,11 @@ function mapBlogs(records: ERPBlogPost[]): BlogItem[] {
       rec.can_register === 1 ||
       (typeof rec.can_register === "string" &&
         ["1", "true", "yes", "on"].includes(rec.can_register.toLowerCase())),
+    isOwnedByUs:
+      rec.is_owned_by_us === true ||
+      rec.is_owned_by_us === 1 ||
+      (typeof rec.is_owned_by_us === "string" &&
+        ["1", "true", "yes", "on"].includes(rec.is_owned_by_us.toLowerCase())),
     author: rec.blogger || "",
     category: rec.blog_category || "Technology",
     excerpt: rec.blog_intro || rec.meta_description || "",
@@ -148,6 +154,7 @@ async function getErpBlogs(locale: Locale, limit = 0): Promise<BlogItem[]> {
       "event_date",
       "event_location",
       "can_register",
+      "is_owned_by_us",
       "content",
       "content_md",
       "content_html",
@@ -230,6 +237,7 @@ export async function getBlogPost(
         "is_event",
         "event_date",
         "can_register",
+        "is_owned_by_us",
         "event_location",
       ],
       { limit: 0 },
@@ -275,15 +283,15 @@ export async function registerForEvent(input: {
   email: string;
   phone: string;
 }) {
-  const result = await callMethod<{ message?: string; confirmation?: string }>(
-    "custom_blog.api.register_for_event",
-    {
-      blog_post: input.blogPost,
-      full_name: input.fullName,
-      email: input.email,
-      phone: input.phone,
-    },
-  );
+  const result = await callMethodPost<{
+    message?: string;
+    confirmation?: string;
+  }>("custom_blog.api.register_for_event", {
+    blog_post: input.blogPost,
+    full_name: input.fullName,
+    email: input.email,
+    phone: input.phone,
+  });
   return {
     success: true,
     message: result.message || "You're registered — see you there!",

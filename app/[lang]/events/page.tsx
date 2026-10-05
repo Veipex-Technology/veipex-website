@@ -4,6 +4,7 @@ import { Card } from "@/components/ui/Card";
 import { getEventHighlights } from "@/lib/data/blogs";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
 import { isLocale, localizedPath } from "@/lib/i18n/config";
+import { canRegister } from "@/lib/events";
 import styles from "./page.module.css";
 
 type EventsPageProps = { params: Promise<{ lang: string }> };
@@ -28,9 +29,11 @@ export default async function EventsPage({ params }: EventsPageProps) {
     getDictionary(lang),
     getEventHighlights(lang),
   ]);
-  const upcoming = eventPosts.filter((event) => event.canRegister);
-  const highlights = eventPosts.filter((event) => !event.canRegister);
+  const upcoming = eventPosts.filter((event) => canRegister(event));
+  const highlights = eventPosts.filter((event) => !canRegister(event));
   const copy = dict.eventsPage;
+
+  console.log(highlights);
 
   return (
     <>

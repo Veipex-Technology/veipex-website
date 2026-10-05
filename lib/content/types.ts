@@ -106,6 +106,7 @@ export type BlogItem = {
   eventDate?: string;
   eventLocation?: string;
   canRegister?: boolean;
+  isOwnedByUs?: boolean;
   author?: string;
 };
 

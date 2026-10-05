@@ -59,7 +59,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
         slides={h.hero.slides}
       />
 
-      {/* 2. Who We Are — photo + content block introducing the company, stats, Learn More */}
+      {/* 2. Who We Are — photo + content block introducing the company, Learn More */}
       <WhoWeAre
         locale={lang}
         eyebrow={h.whoWeAre.eyebrow}
@@ -67,7 +67,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
         p1={h.whoWeAre.p1}
         p2={h.whoWeAre.p2}
         cta={h.whoWeAre.cta}
-        stats={h.whoWeAre.stats}
+        imageAlt={h.whoWeAre.imageAlt}
       />
 
       {/* 3. Get in touch with our solutions team — text + CTA button "Request a demo" */}

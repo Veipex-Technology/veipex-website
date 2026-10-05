@@ -21,7 +21,10 @@ export function AboutCtaBand({
   contactUsLabel,
 }: AboutCtaBandProps) {
   return (
-    <section className="section" aria-labelledby="about-cta-title">
+    <section
+      className={`section ${styles.section}`}
+      aria-labelledby="about-cta-title"
+    >
       <div className="container">
         <Reveal className={styles.band}>
           <div className={styles.copy}>
