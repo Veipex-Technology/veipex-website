@@ -194,12 +194,23 @@ export function MegaMenu({
                         }
                         data-nav-item=""
                       >
-                        <NavThumb
-                          image={node.image}
-                          icon={node.icon}
-                          size="lg"
-                        />
+                        <div className={styles.leafImageFrame}>
+                          <NavThumb
+                            image={node.image}
+                            icon={node.icon}
+                            size="lg"
+                            imageVariant="plain"
+                          />
+                        </div>
                         <span className={styles.leafTitle}>{node.title}</span>
+                        {node.description ? (
+                          <div
+                            className={styles.leafDescription}
+                            dangerouslySetInnerHTML={{
+                              __html: node.description,
+                            }}
+                          />
+                        ) : null}
                       </Link>
                     </li>
                   );

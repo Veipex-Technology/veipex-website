@@ -147,6 +147,22 @@ details[open] > summary > .caret {
   color: var(--color-primary);
 }
 
+.subLinkText {
+  display: grid;
+  min-inline-size: 0;
+  gap: 0.125rem;
+}
+
+.subLinkDescription {
+  overflow: hidden;
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 1.4;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--color-muted);
+}
+
 .overview {
   display: inline-flex;
   align-items: center;

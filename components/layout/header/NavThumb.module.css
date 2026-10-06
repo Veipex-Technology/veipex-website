@@ -14,7 +14,9 @@
 .thumb img {
   inline-size: 100%;
   block-size: 100%;
-  object-fit: cover;
+  padding: 6px;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
 }
 
 .sm {
@@ -32,4 +34,19 @@
   inline-size: 100%;
   aspect-ratio: 16 / 10;
   border-radius: var(--radius-sm);
+}
+
+.lg img {
+  padding: 12px;
+}
+
+.plainImage {
+  background: transparent;
+  color: inherit;
+}
+
+.plainImage img {
+  padding: 0;
+  filter: none;
+  aspect-ratio: 16 / 10;
 }

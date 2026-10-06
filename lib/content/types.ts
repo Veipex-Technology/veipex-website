@@ -38,6 +38,7 @@ export type Link = { label: string; href: string };
 export type MenuNode = {
   slug: string;
   title: string;
+  description?: string | null;
   image?: string | null;
   icon?: string | null;
   children?: MenuNode[];

@@ -84,7 +84,6 @@ export default async function LocaleLayout({
   ]);
   const navItems = buildNavigation(dict, { products, technologies, services });
 
-  console.log(dict);
   return (
     <html
       lang={lang}

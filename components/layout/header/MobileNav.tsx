@@ -108,7 +108,17 @@ export function MobileNav({
             <li key={node.slug}>
               <Link {...linkProps(href)} className={styles.subLink}>
                 <NavThumb image={node.image} icon={node.icon} size="sm" />
-                <span>{node.title}</span>
+                <span className={styles.subLinkText}>
+                  <span>{node.title}</span>
+                  {node.description ? (
+                    <span
+                      className={styles.subLinkDescription}
+                      dangerouslySetInnerHTML={{
+                        __html: node.description,
+                      }}
+                    />
+                  ) : null}
+                </span>
               </Link>
             </li>
           );

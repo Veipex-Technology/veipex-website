@@ -1,5 +1,6 @@
 import "server-only";
 import {
+  erpFileUrl,
   getList,
   getLocalizedList,
   isErpConfigured,
@@ -15,6 +16,7 @@ export type Product = FrappeIconField & {
   name: string;
   product_category: string | null;
   description: string | null;
+  image: string | null;
 };
 
 export type ProductItem = FrappeIconField & {
@@ -22,6 +24,7 @@ export type ProductItem = FrappeIconField & {
   item_category: string | null;
   assigned_to_product: string | null;
   description: string | null;
+  image: string | null;
 };
 
 export type SubItemList = FrappeIconField & {
@@ -32,6 +35,8 @@ export type SubItemList = FrappeIconField & {
   page_header: string | null;
   page_subtitle: string | null;
   cover_image: string | null;
+  image: string | null;
+  short_description: string | null;
   page_description: string | null;
 };
 
@@ -216,6 +221,7 @@ export async function getHomeSubItemLists(
           "page_subtitle",
           "cover_image",
           "page_description",
+          "image",
           "custom_icon",
         ],
         { limit: 6 },
@@ -248,7 +254,7 @@ export async function getProductCatalog(locale: Locale) {
     getLocalizedList<Product>(
       "Products",
       locale,
-      ["name", "product_category", "description", "custom_icon"],
+      ["name", "product_category", "description", "image", "custom_icon"],
       {},
       cache,
     ),
@@ -260,6 +266,7 @@ export async function getProductCatalog(locale: Locale) {
         "item_category",
         "assigned_to_product",
         "description",
+        "image",
         "custom_icon",
       ],
       {},
@@ -277,6 +284,8 @@ export async function getProductCatalog(locale: Locale) {
         "page_subtitle",
         "cover_image",
         "page_description",
+        "image",
+        "short_description",
         "custom_icon",
       ],
       {},
@@ -314,14 +323,14 @@ export async function getProductMenuFromErp(
   return products.map((product) => ({
     slug: slugify(product.name),
     title: product.product_category || product.name,
-    image: null,
+    image: erpFileUrl(product.image),
     icon: product.custom_icon,
     children: items
       .filter((item) => item.assigned_to_product === product.name)
       .map((item) => ({
         slug: slugify(item.name),
         title: item.item_category || item.name,
-        image: null,
+        image: erpFileUrl(item.image),
         icon: item.custom_icon,
         children: subItemLists
           .filter((subItem) => subItem.assigned_to_item === item.name)
@@ -329,7 +338,8 @@ export async function getProductMenuFromErp(
             slug: slugify(subItem.name),
             title:
               subItem.page_header || subItem.sub_item_category || subItem.name,
-            image: subItem.cover_image,
+            description: subItem.short_description,
+            image: erpFileUrl(subItem.image || subItem.cover_image),
             icon: subItem.custom_icon,
           })),
       })),

@@ -37,6 +37,7 @@ export async function generateMetadata({
   );
   if (!page) return {};
 
+  console.log(page);
   const title = page.list.page_header || page.list.name;
   const description =
     page.list.page_description || page.list.description || undefined;
