@@ -6,9 +6,9 @@ import {
   isErpConfigured,
 } from "@/lib/erpnext/client";
 import type { Locale } from "@/lib/i18n/config";
-import type { BlogItem } from "@/lib/content/types";
+import type { BlogItem, FrappeIconField } from "@/lib/content/types";
 
-type ERPBlogPost = {
+type ERPBlogPost = FrappeIconField & {
   name: string;
   title?: string;
   route?: string;
@@ -125,7 +125,7 @@ function mapBlogs(records: ERPBlogPost[]): BlogItem[] {
     category: rec.blog_category || "Technology",
     excerpt: rec.blog_intro || rec.meta_description || "",
     image: erpFileUrl(rec.meta_image || rec.cover_image),
-    icon: "newspaper",
+    icon: rec.custom_icon || "newspaper",
     href: `/blog/${encodeURIComponent(blogSlug(rec.route || rec.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")))}`,
     isEvent:
       rec.is_event === true ||
@@ -158,6 +158,7 @@ async function getErpBlogs(locale: Locale, limit = 0): Promise<BlogItem[]> {
       "content",
       "content_md",
       "content_html",
+      "custom_icon",
     ],
     { limit, orderBy: "published_on desc" },
     { tags: ["blogs"] },
@@ -234,6 +235,7 @@ export async function getBlogPost(
         "content",
         "content_md",
         "content_html",
+        "custom_icon",
         "is_event",
         "event_date",
         "can_register",

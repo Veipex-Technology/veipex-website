@@ -5,22 +5,26 @@ import {
   isErpConfigured,
 } from "@/lib/erpnext/client";
 import type { Locale } from "@/lib/i18n/config";
-import type { MenuNode, ProductSubItemList } from "@/lib/content/types";
+import type {
+  FrappeIconField,
+  MenuNode,
+  ProductSubItemList,
+} from "@/lib/content/types";
 
-export type Product = {
+export type Product = FrappeIconField & {
   name: string;
   product_category: string | null;
   description: string | null;
 };
 
-export type ProductItem = {
+export type ProductItem = FrappeIconField & {
   name: string;
   item_category: string | null;
   assigned_to_product: string | null;
   description: string | null;
 };
 
-export type SubItemList = {
+export type SubItemList = FrappeIconField & {
   name: string;
   sub_item_category: string | null;
   assigned_to_item: string | null;
@@ -31,7 +35,7 @@ export type SubItemList = {
   page_description: string | null;
 };
 
-export type SubItem = {
+export type SubItem = FrappeIconField & {
   name: string;
   sub_item_name: string | null;
   assigned_to_sub_item_list: string | null;
@@ -212,6 +216,7 @@ export async function getHomeSubItemLists(
           "page_subtitle",
           "cover_image",
           "page_description",
+          "custom_icon",
         ],
         { limit: 6 },
         cache,
@@ -225,7 +230,7 @@ export async function getHomeSubItemLists(
             category: item.assigned_to_item || item.sub_item_category,
             description: item.description || item.page_description || "",
             image: item.cover_image || null,
-            icon: "layers",
+            icon: item.custom_icon || "layers",
             href: `/products/${slug}`,
           };
         });
@@ -243,14 +248,20 @@ export async function getProductCatalog(locale: Locale) {
     getLocalizedList<Product>(
       "Products",
       locale,
-      ["name", "product_category", "description"],
+      ["name", "product_category", "description", "custom_icon"],
       {},
       cache,
     ),
     getLocalizedList<ProductItem>(
       "Items",
       locale,
-      ["name", "item_category", "assigned_to_product", "description"],
+      [
+        "name",
+        "item_category",
+        "assigned_to_product",
+        "description",
+        "custom_icon",
+      ],
       {},
       cache,
     ),
@@ -266,6 +277,7 @@ export async function getProductCatalog(locale: Locale) {
         "page_subtitle",
         "cover_image",
         "page_description",
+        "custom_icon",
       ],
       {},
       cache,
@@ -283,6 +295,7 @@ export async function getProductCatalog(locale: Locale) {
         "sub_item_image",
         "sheet_url",
         "paner_of_page",
+        "custom_icon",
       ],
       {},
       cache,
@@ -302,12 +315,14 @@ export async function getProductMenuFromErp(
     slug: slugify(product.name),
     title: product.product_category || product.name,
     image: null,
+    icon: product.custom_icon,
     children: items
       .filter((item) => item.assigned_to_product === product.name)
       .map((item) => ({
         slug: slugify(item.name),
         title: item.item_category || item.name,
         image: null,
+        icon: item.custom_icon,
         children: subItemLists
           .filter((subItem) => subItem.assigned_to_item === item.name)
           .map((subItem) => ({
@@ -315,6 +330,7 @@ export async function getProductMenuFromErp(
             title:
               subItem.page_header || subItem.sub_item_category || subItem.name,
             image: subItem.cover_image,
+            icon: subItem.custom_icon,
           })),
       })),
   }));

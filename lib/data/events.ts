@@ -5,9 +5,9 @@ import {
   isErpConfigured,
 } from "@/lib/erpnext/client";
 import type { Locale } from "@/lib/i18n/config";
-import type { EventItem } from "@/lib/content/types";
+import type { EventItem, FrappeIconField } from "@/lib/content/types";
 
-type ERPEvent = {
+type ERPEvent = FrappeIconField & {
   name: string;
   subject?: string;
   starts_on?: string;
@@ -148,6 +148,7 @@ export async function getEvents(locale: Locale): Promise<EventItem[]> {
           "location",
           "description",
           "cover_image",
+          "custom_icon",
         ],
         { limit: 0, orderBy: "starts_on desc" },
         { tags: ["events"] },
@@ -160,7 +161,7 @@ export async function getEvents(locale: Locale): Promise<EventItem[]> {
           location: rec.location || "Regional Event",
           description: rec.description || "",
           image: erpFileUrl(rec.cover_image),
-          icon: "calendar",
+          icon: rec.custom_icon || "calendar",
           badge: "Event",
           href: `/events/${encodeURIComponent(rec.name)}`,
         }));
@@ -218,6 +219,7 @@ export async function getEventDetail(
           "registration_status",
           "end_datetime",
           "ticket_types",
+          "custom_icon",
         ],
         { limit: 0 },
         { tags: ["events"] },

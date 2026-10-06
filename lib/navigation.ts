@@ -1,4 +1,4 @@
-import type { MenuNode, IconName } from "@/lib/content/types";
+import type { MenuNode } from "@/lib/content/types";
 import type { Dictionary } from "@/lib/i18n/get-dictionary";
 
 export const routes = {
@@ -24,7 +24,7 @@ export type NavLinkItem = {
   title: string;
   href: string;
   image?: string | null;
-  icon?: IconName;
+  icon?: string | null;
 };
 
 export type NavItem =

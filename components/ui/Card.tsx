@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import type { ReactNode } from "react";
+import { FrappeIcon } from "@/components/FrappeIcon";
 import { Icon, type IconName } from "./Icon";
 import { Reveal } from "./Reveal";
 import styles from "./Card.module.css";
@@ -9,7 +10,7 @@ export type CardProps = {
   title: string;
   description?: string;
   image?: string | null;
-  icon?: IconName;
+  icon?: string | null;
   /** Wraps the whole card in a link; omit for non-clickable cards (e.g. team members). */
   href?: string;
   learnMoreLabel?: string;
@@ -65,7 +66,7 @@ export function Card({
         <div
           className={`${styles.media} ${styles[imageAspect]} ${styles.iconMedia}`}
         >
-          <Icon name={icon} size={32} />
+          <FrappeIcon name={icon} size={32} />
           {badge ? <span className={styles.badge}>{badge}</span> : null}
         </div>
       ) : null}

@@ -28,6 +28,10 @@ export type IconName =
   | "briefcase"
   | "user";
 
+export type FrappeIconField = {
+  custom_icon?: string | null;
+};
+
 export type Link = { label: string; href: string };
 
 /** A node in a navigation tree (e.g. Product Category → Item → Sub-Item). `icon` is shown when there's no image. */
@@ -35,7 +39,7 @@ export type MenuNode = {
   slug: string;
   title: string;
   image?: string | null;
-  icon?: IconName;
+  icon?: string | null;
   children?: MenuNode[];
 };
 
@@ -57,7 +61,7 @@ export type TechnologyCard = {
   slug: string;
   title: string;
   description: string;
-  icon: IconName;
+  icon: string | null;
   image?: string | null;
   href: string;
 };
@@ -66,7 +70,7 @@ export type ServiceCard = {
   slug: string;
   title: string;
   description: string;
-  icon: IconName;
+  icon: string | null;
   image?: string | null;
   href: string;
 };
@@ -77,7 +81,7 @@ export type ProductSubItemList = {
   category?: string | null;
   description: string;
   image?: string | null;
-  icon?: IconName;
+  icon?: string | null;
   href: string;
 };
 
@@ -88,7 +92,7 @@ export type EventItem = {
   location: string;
   description: string;
   image?: string | null;
-  icon?: IconName;
+  icon?: string | null;
   badge?: string;
   href: string;
 };
@@ -100,7 +104,7 @@ export type BlogItem = {
   category: string;
   excerpt: string;
   image?: string | null;
-  icon?: IconName;
+  icon?: string | null;
   href: string;
   isEvent?: boolean;
   eventDate?: string;
@@ -115,7 +119,7 @@ export type TeamMember = {
   role: string;
   bio?: string;
   image?: string | null;
-  icon?: IconName;
+  icon?: string | null;
   linkedin?: string;
 };
 

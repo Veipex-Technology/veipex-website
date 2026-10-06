@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ButtonLink } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
+import { FrappeIcon } from "@/components/FrappeIcon";
 import { getHomeServices } from "@/lib/data/services";
 import { erpFileUrl } from "@/lib/erpnext/client";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
@@ -82,7 +83,7 @@ export default async function ServicesPage({ params }: ServicesPageProps) {
                       sizes="(max-width: 700px) 100vw, 45vw"
                     />
                   ) : (
-                    <Icon name={service.icon} size={48} />
+                    <FrappeIcon name={service.icon} size={48} />
                   )}
                 </div>
                 <div className={styles.serviceCopy}>

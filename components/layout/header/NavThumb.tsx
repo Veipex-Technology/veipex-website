@@ -1,10 +1,9 @@
-import { Icon } from "@/components/ui/Icon";
-import type { IconName } from "@/lib/content/types";
+import { FrappeIcon } from "@/components/FrappeIcon";
 import styles from "./NavThumb.module.css";
 
 type NavThumbProps = {
   image?: string | null;
-  icon?: IconName;
+  icon?: string | null;
   size?: "sm" | "md" | "lg";
 };
 
@@ -16,7 +15,7 @@ export function NavThumb({ image, icon, size = "md" }: NavThumbProps) {
         // eslint-disable-next-line @next/next/no-img-element -- CMS host varies per environment
         <img src={image} alt="" loading="lazy" decoding="async" />
       ) : (
-        <Icon
+        <FrappeIcon
           name={icon ?? "sparkles"}
           size={size === "lg" ? 26 : size === "md" ? 20 : 16}
         />

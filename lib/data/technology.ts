@@ -1,16 +1,20 @@
 import "server-only";
 import { getLocalizedList, isErpConfigured } from "@/lib/erpnext/client";
 import type { Locale } from "@/lib/i18n/config";
-import type { MenuNode, TechnologyCard } from "@/lib/content/types";
+import type {
+  FrappeIconField,
+  MenuNode,
+  TechnologyCard,
+} from "@/lib/content/types";
 
-export type Technology = {
+export type Technology = FrappeIconField & {
   name: string;
   technology_category: string | null;
   description: string | null;
   custom_image: string | null;
 };
 
-export type TechnologyItem = {
+export type TechnologyItem = FrappeIconField & {
   name: string;
   technology_item_name: string | null;
   assigned_to_technology_category: string | null;
@@ -99,7 +103,13 @@ export async function getHomeTechnologies(
       const records = await getLocalizedList<Technology>(
         "Technology",
         locale,
-        ["name", "technology_category", "description", "custom_image"],
+        [
+          "name",
+          "technology_category",
+          "description",
+          "custom_image",
+          "custom_icon",
+        ],
         { limit: 4 },
         cache,
       );
@@ -110,7 +120,7 @@ export async function getHomeTechnologies(
             slug,
             title: tech.technology_category || tech.name,
             description: tech.description || "",
-            icon: "chip",
+            icon: tech.custom_icon || "chip",
             image: tech.custom_image,
             href: `/technologies/${slug}`,
           };
@@ -129,7 +139,13 @@ export async function getTechnologyCatalog(locale: Locale) {
     getLocalizedList<Technology>(
       "Technology",
       locale,
-      ["name", "technology_category", "description", "custom_image"],
+      [
+        "name",
+        "technology_category",
+        "description",
+        "custom_image",
+        "custom_icon",
+      ],
       {},
       cache,
     ),
@@ -142,6 +158,7 @@ export async function getTechnologyCatalog(locale: Locale) {
         "assigned_to_technology_category",
         "description",
         "custom_image",
+        "custom_icon",
       ],
       {},
       cache,
@@ -180,5 +197,6 @@ export async function getTechnologyMenuFromErp(
     slug: technology.name.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
     title: technology.technology_category || technology.name,
     image: technology.custom_image,
+    icon: technology.custom_icon,
   }));
 }

@@ -37,7 +37,6 @@ export function Dropdown({
     if (moveFocusInList(list, document.activeElement, e.key))
       e.preventDefault();
   };
-
   return (
     <div
       id={id}

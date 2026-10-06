@@ -1,9 +1,13 @@
 import "server-only";
 import { getLocalizedList, isErpConfigured } from "@/lib/erpnext/client";
 import type { Locale } from "@/lib/i18n/config";
-import type { MenuNode, ServiceCard } from "@/lib/content/types";
+import type {
+  FrappeIconField,
+  MenuNode,
+  ServiceCard,
+} from "@/lib/content/types";
 
-export type Service = {
+export type Service = FrappeIconField & {
   name: string;
   service_name: string | null;
   service_description: string | null;
@@ -124,7 +128,7 @@ export async function getHomeServices(locale: Locale): Promise<ServiceCard[]> {
             slug,
             title: s.service_name || s.name,
             description: s.service_description || "",
-            icon: "sparkles",
+            icon: s.custom_icon || "sparkles",
             image: s.image,
             href: `/services#${slug}`,
           };
@@ -142,7 +146,7 @@ export const getServices = (locale: Locale) =>
   getLocalizedList<Service>(
     "Services",
     locale,
-    ["name", "service_name", "service_description", "image"],
+    ["name", "service_name", "service_description", "image", "custom_icon"],
     {},
     {
       tags: ["services"],
@@ -157,5 +161,6 @@ export async function getServiceMenuFromErp(
     slug: service.name.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
     title: service.service_name || service.name,
     image: service.image,
+    icon: service.custom_icon,
   }));
 }
