@@ -21,6 +21,7 @@ export type CardProps = {
   imageFit?: "cover" | "contain";
   unoptimizedImage?: boolean;
   descriptionOnHover?: boolean;
+  descriptionClassName?: string;
   logoOnly?: boolean;
   delay?: number;
   className?: string;
@@ -44,6 +45,7 @@ export function Card({
   imageFit = "cover",
   unoptimizedImage = false,
   descriptionOnHover = false,
+  descriptionClassName,
   logoOnly = false,
   delay,
   className,
@@ -79,7 +81,7 @@ export function Card({
           <h3 className={styles.title}>{title}</h3>
           {description ? (
             <p
-              className={`${styles.description} ${descriptionOnHover ? styles.hoverDescription : ""}`}
+              className={`${styles.description} ${descriptionOnHover ? styles.hoverDescription : ""} ${descriptionClassName ?? ""}`}
               dangerouslySetInnerHTML={{ __html: description }}
             ></p>
           ) : null}

@@ -21,6 +21,7 @@ export function HomeProducts({
   learnMoreLabel,
   products,
 }: HomeProductsProps) {
+  console.log(products[2].description);
   return (
     <section
       className="section section--alt"
@@ -42,6 +43,7 @@ export function HomeProducts({
               meta={item.category}
               icon={item.icon}
               image={item.image}
+              descriptionClassName={styles.productDescription}
               href={localizedPath(locale, item.href)}
               learnMoreLabel={learnMoreLabel}
               delay={idx * 70}

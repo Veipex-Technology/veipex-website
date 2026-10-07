@@ -16,6 +16,14 @@
   margin: 0;
 }
 
+.productDescription {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
+}
+
 .bottomAction {
   display: flex;
   justify-content: center;
