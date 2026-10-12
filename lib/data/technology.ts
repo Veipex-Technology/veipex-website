@@ -151,7 +151,14 @@ export async function getTechnologyCatalog(locale: Locale) {
     getLocalizedList<Technology>(
       "Technology",
       locale,
-      ["name", "description", "description_ar", "custom_image", "custom_icon"],
+      [
+        "name",
+        "technology_category",
+        "description",
+        "description_ar",
+        "custom_image",
+        "custom_icon",
+      ],
       {},
       cache,
     ),

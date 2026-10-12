@@ -70,13 +70,13 @@ export function buildNavigation(dict: Dictionary, data: MenuData): NavItem[] {
 
   return [
     { kind: "link", id: "home", label: dict.nav.home, href: routes.home },
-    {
-      kind: "mega",
-      id: "products",
-      label: dict.nav.products,
-      href: routes.products,
-      tree: data.products,
-    },
+    // {
+    //   kind: "mega",
+    //   id: "products",
+    //   label: dict.nav.products,
+    //   href: routes.products,
+    //   tree: data.products,
+    // },
     {
       kind: "dropdown",
       id: "technologies",

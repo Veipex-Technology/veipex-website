@@ -36,11 +36,10 @@ export function FrappeIcon({
   "aria-label": ariaLabel,
 }: FrappeIconProps) {
   const normalizedName = name?.trim().toLowerCase() ?? "";
-  const isKnown = Object.prototype.hasOwnProperty.call(
-    dynamicIconImports,
-    normalizedName,
-  );
   const Icon = STATIC_ICONS[normalizedName];
+  const isKnown =
+    Object.prototype.hasOwnProperty.call(dynamicIconImports, normalizedName) ||
+    Boolean(Icon);
   const accessibilityProps = {
     "aria-hidden": ariaLabel ? undefined : true,
     "aria-label": ariaLabel,
