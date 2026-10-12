@@ -9,6 +9,8 @@ import type {
 
 export type Service = FrappeIconField & {
   name: string;
+  service_name_ar: string | null;
+  service_description_ar: string | null;
   service_name: string | null;
   service_description: string | null;
   image: string | null;
@@ -126,8 +128,14 @@ export async function getHomeServices(locale: Locale): Promise<ServiceCard[]> {
           const slug = s.name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
           return {
             slug,
-            title: s.service_name || s.name,
-            description: s.service_description || "",
+            title:
+              locale === "ar"
+                ? s.service_name_ar || s.service_name || s.name
+                : s.service_name || s.name,
+            description:
+              locale === "ar"
+                ? s.service_description_ar || s.service_description || ""
+                : s.service_description || "",
             icon: s.custom_icon || "sparkles",
             image: s.image,
             href: `/services#${slug}`,
@@ -146,7 +154,15 @@ export const getServices = (locale: Locale) =>
   getLocalizedList<Service>(
     "Services",
     locale,
-    ["name", "service_name", "service_description", "image", "custom_icon"],
+    [
+      "name",
+      "service_name",
+      "service_name_ar",
+      "service_description_ar",
+      "service_description",
+      "image",
+      "custom_icon",
+    ],
     {},
     {
       tags: ["services"],

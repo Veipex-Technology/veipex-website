@@ -14,6 +14,8 @@ export type AboutOverviewData = {
     description: string;
     icon: IconName;
   }[];
+  demoTitle: string;
+  demoDescription: string;
   ctaText: string;
   ctaHref: string;
 };
@@ -104,6 +106,9 @@ const fallbackOverview: Record<Locale, AboutOverviewData> = {
         icon: "server",
       },
     ],
+    demoTitle: "Explore our enterprise technology stack in action",
+    demoDescription:
+      "Schedule an architectural sizing session and live hands-on demonstration with our engineering specialists.",
     ctaText: "Book A Demo",
     ctaHref: "/request-demo",
   },
@@ -155,6 +160,9 @@ const fallbackOverview: Record<Locale, AboutOverviewData> = {
         icon: "server",
       },
     ],
+    demoTitle: "استكشف منظومتنا التقنية للمؤسسات على أرض الواقع",
+    demoDescription:
+      "احجز جلسة لتقييم وتصميم البنية التقنية، وعرضًا عمليًا مباشرًا مع خبراء الهندسة لدينا.",
     ctaText: "احجز عرضًا توضيحيًا",
     ctaHref: "/request-demo",
   },

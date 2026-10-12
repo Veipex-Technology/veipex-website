@@ -1,48 +1,42 @@
 "use client";
 
-import { useEffect, useRef, type ElementType, type ReactNode } from "react";
+import { motion, useReducedMotion } from "framer-motion";
+import { type ElementType, type ReactNode } from "react";
 
 type RevealProps = {
   children: ReactNode;
   as?: ElementType;
   delay?: number;
+  duration?: number;
+  once?: boolean;
   className?: string;
 };
 
-/** Fades/slides children in once when scrolled into view. Styles live in globals.css ([data-reveal]). */
+/** Fades and slides children in once when they enter the viewport. */
 export function Reveal({
   children,
   as: Tag = "div",
   delay = 0,
+  duration = 0.9,
+  once = true,
   className,
 }: RevealProps) {
-  const ref = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const node = ref.current;
-    if (!node) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          node.dataset.visible = "true";
-          observer.disconnect();
-        }
-      },
-      { rootMargin: "0px 0px -10% 0px", threshold: 0.1 },
-    );
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, []);
+  const shouldReduceMotion = useReducedMotion();
+  const MotionTag = motion.create(Tag);
 
   return (
-    <Tag
-      ref={ref}
-      data-reveal=""
+    <MotionTag
+      initial={shouldReduceMotion ? false : { opacity: 0, y: 34 }}
+      whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
+      viewport={{ once, amount: 0.1, margin: "0px 0px -10% 0px" }}
+      transition={{
+        duration: shouldReduceMotion ? 0 : duration,
+        delay: shouldReduceMotion ? 0 : delay / 1000,
+        ease: [0.22, 1, 0.36, 1],
+      }}
       className={className}
-      style={{ "--reveal-delay": `${delay}ms` } as React.CSSProperties}
     >
       {children}
-    </Tag>
+    </MotionTag>
   );
 }

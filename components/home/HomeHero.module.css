@@ -69,6 +69,12 @@
   inline-size: 100%;
   max-inline-size: 560px;
   margin-inline: auto;
+  visibility: hidden;
+}
+
+.carouselShellReady {
+  visibility: visible;
+  animation: heroCubeIntro 2.4s var(--ease-out) 200ms both;
 }
 
 .swiperCard {
@@ -270,8 +276,22 @@
   }
 }
 
+@keyframes heroCubeIntro {
+  from {
+    transform: perspective(1100px) rotateY(-360deg) rotateX(10deg)
+      translateY(1rem);
+  }
+  to {
+    transform: perspective(1100px) rotateY(0) rotateX(0) translateY(0);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .cubeFace {
+    animation: none;
+  }
+
+  .carouselShellReady {
     animation: none;
   }
 }

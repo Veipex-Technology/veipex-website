@@ -7,7 +7,9 @@ export type Faq = {
   name: string;
   question_number: string | number | null;
   frequently_question: string | null;
+  frequently_question_ar: string | null;
   frequently_answer: string | null;
+  frequently_answer_ar: string | null;
   category: string | null;
 };
 
@@ -67,8 +69,14 @@ export async function getHomeFaqs(locale: Locale): Promise<HomeFaq[]> {
       if (filtered.length >= 3) {
         return filtered.map((r, i) => ({
           id: `faq-${r.name || i}`,
-          question: r.frequently_question || "",
-          answer: r.frequently_answer || "",
+          question:
+            locale === "ar"
+              ? r.frequently_question_ar || r.frequently_question || ""
+              : r.frequently_question || "",
+          answer:
+            locale === "ar"
+              ? r.frequently_answer_ar || r.frequently_answer || ""
+              : r.frequently_answer || "",
           category: r.category,
         }));
       }
@@ -90,8 +98,16 @@ export async function getAllFaqs(locale: Locale): Promise<HomeFaq[]> {
         )
         .map((record, index) => ({
           id: `faq-${record.name || index}`,
-          question: record.frequently_question || "",
-          answer: record.frequently_answer || "",
+          question:
+            locale === "ar"
+              ? record.frequently_question_ar ||
+                record.frequently_question ||
+                ""
+              : record.frequently_question || "",
+          answer:
+            locale === "ar"
+              ? record.frequently_answer_ar || record.frequently_answer || ""
+              : record.frequently_answer || "",
           category: record.category,
         }));
       if (items.length > 0) return items;

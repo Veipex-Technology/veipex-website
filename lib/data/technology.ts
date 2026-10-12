@@ -11,6 +11,8 @@ export type Technology = FrappeIconField & {
   name: string;
   technology_category: string | null;
   description: string | null;
+  description_ar: string | null;
+  technology_category_ar: string | null;
   custom_image: string | null;
 };
 
@@ -106,6 +108,8 @@ export async function getHomeTechnologies(
         [
           "name",
           "technology_category",
+          "technology_category_ar",
+          "description_ar",
           "description",
           "custom_image",
           "custom_icon",
@@ -118,8 +122,16 @@ export async function getHomeTechnologies(
           const slug = tech.name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
           return {
             slug,
-            title: tech.technology_category || tech.name,
-            description: tech.description || "",
+            title:
+              locale === "ar"
+                ? tech.technology_category_ar ||
+                  tech.technology_category ||
+                  tech.name
+                : tech.technology_category || tech.name,
+            description:
+              locale === "ar"
+                ? tech.description_ar || tech.description || ""
+                : tech.description || "",
             icon: tech.custom_icon || "chip",
             image: tech.custom_image,
             href: `/technologies/${slug}`,
@@ -139,13 +151,7 @@ export async function getTechnologyCatalog(locale: Locale) {
     getLocalizedList<Technology>(
       "Technology",
       locale,
-      [
-        "name",
-        "technology_category",
-        "description",
-        "custom_image",
-        "custom_icon",
-      ],
+      ["name", "description", "description_ar", "custom_image", "custom_icon"],
       {},
       cache,
     ),
@@ -195,7 +201,12 @@ export async function getTechnologyMenuFromErp(
   const { technologies } = await getTechnologyCatalog(locale);
   return technologies.map((technology) => ({
     slug: technology.name.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
-    title: technology.technology_category || technology.name,
+    title:
+      locale === "ar"
+        ? technology.technology_category_ar ||
+          technology.technology_category ||
+          technology.name
+        : technology.technology_category || technology.name,
     image: technology.custom_image,
     icon: technology.custom_icon,
   }));

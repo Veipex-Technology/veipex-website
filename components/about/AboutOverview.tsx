@@ -79,13 +79,8 @@ export function AboutOverview({ locale, data }: AboutOverviewProps) {
           {/* Prominent Demo Callout */}
           <Reveal delay={160} className={styles.demoBanner}>
             <div className={styles.bannerText}>
-              <h3 className={styles.bannerTitle}>
-                Explore our enterprise technology stack in action
-              </h3>
-              <p className={styles.bannerSubtitle}>
-                Schedule an architectural sizing session and live hands-on
-                demonstration with our engineering specialists.
-              </p>
+              <h3 className={styles.bannerTitle}>{data.demoTitle}</h3>
+              <p className={styles.bannerSubtitle}>{data.demoDescription}</p>
             </div>
             <div className={styles.bannerAction}>
               <ButtonLink

@@ -6,7 +6,6 @@ import { Autoplay, EffectCube } from "swiper/modules";
 import type { Swiper as SwiperInstance } from "swiper/types";
 import { ButtonLink } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
-import { Reveal } from "@/components/ui/Reveal";
 import { localizedPath, type Locale } from "@/lib/i18n/config";
 import styles from "./HomeHero.module.css";
 
@@ -39,6 +38,7 @@ export function HomeHero({
   slides,
 }: HomeHeroProps) {
   const [current, setCurrent] = useState(0);
+  const [isSwiperReady, setIsSwiperReady] = useState(false);
   const swiperRef = useRef<SwiperInstance | null>(null);
 
   return (
@@ -47,19 +47,13 @@ export function HomeHero({
       <div className={`container ${styles.inner}`}>
         {/* Left column: Main headline + positioning + primary CTA */}
         <div className={styles.headlineCol}>
-          <Reveal>
-            <span className="eyebrow">{eyebrow}</span>
-          </Reveal>
-          <Reveal delay={80}>
-            <h1 id="hero-headline" className={styles.title}>
-              {headlinePrefix}{" "}
-              <span className="text-gradient">{headlineHighlight}</span>
-            </h1>
-          </Reveal>
-          <Reveal delay={140}>
-            <p className={styles.lead}>{headlineBody}</p>
-          </Reveal>
-          <Reveal delay={200} className={styles.ctaWrap}>
+          <span className="eyebrow">{eyebrow}</span>
+          <h1 id="hero-headline" className={styles.title}>
+            {headlinePrefix}{" "}
+            <span className="text-gradient">{headlineHighlight}</span>
+          </h1>
+          <p className={styles.lead}>{headlineBody}</p>
+          <div className={styles.ctaWrap}>
             <ButtonLink
               href={localizedPath(locale, ctaHref)}
               variant="primary"
@@ -68,12 +62,14 @@ export function HomeHero({
             >
               {ctaLabel}
             </ButtonLink>
-          </Reveal>
+          </div>
         </div>
 
         {/* Right column: Interactive Animated Swiper / Carousel card */}
-        <Reveal delay={160} className={styles.carouselCol}>
-          <div className={styles.carouselShell}>
+        <div className={styles.carouselCol}>
+          <div
+            className={`${styles.carouselShell} ${isSwiperReady ? styles.carouselShellReady : ""}`}
+          >
             <Swiper
               className={styles.swiper}
               modules={[Autoplay, EffectCube]}
@@ -98,6 +94,7 @@ export function HomeHero({
               }}
               onSwiper={(swiper) => {
                 swiperRef.current = swiper;
+                setIsSwiperReady(true);
               }}
               onSlideChange={(swiper) => setCurrent(swiper.realIndex)}
               aria-live="polite"
@@ -164,7 +161,7 @@ export function HomeHero({
               </div>
             </div>
           </div>
-        </Reveal>
+        </div>
       </div>
     </section>
   );
