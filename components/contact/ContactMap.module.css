@@ -1,0 +1,39 @@
+.section {
+  padding-block: 0 var(--section-space);
+}
+
+.heading {
+  max-width: 42rem;
+  margin-block-end: 1.5rem;
+}
+
+.heading h2 {
+  margin-block-start: 0.75rem;
+  font-size: var(--fs-h2);
+}
+
+.heading p:last-child {
+  margin-block-start: 0.75rem;
+  color: var(--color-muted);
+}
+
+.map {
+  min-height: 28rem;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+}
+
+.address {
+  margin-block-start: 0.75rem;
+  color: var(--color-muted);
+  font-size: 0.9375rem;
+  font-style: normal;
+}
+
+@media (max-width: 560px) {
+  .map {
+    min-height: 22rem;
+  }
+}

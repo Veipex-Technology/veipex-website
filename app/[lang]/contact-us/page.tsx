@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ContactForm } from "@/components/forms/ContactForm";
+import { ContactMap } from "@/components/contact/ContactMap";
 import { CountryFlag } from "@/components/about/CountryFlags";
 import { getRegionalPresence } from "@/lib/data/about";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
@@ -86,6 +87,11 @@ export default async function ContactPage({ params }: ContactPageProps) {
           </section>
         </div>
       </main>
+      <ContactMap
+        eyebrow={copy.mapEyebrow}
+        title={copy.mapTitle}
+        description={copy.mapDescription}
+      />
     </>
   );
 }

@@ -1,5 +1,6 @@
 @import "swiper/css";
 @import "swiper/css/effect-cube";
+@import "leaflet/dist/leaflet.css";
 
 /* ==========================================================================
    Veipex design tokens
@@ -146,7 +147,7 @@ li {
 }
 
 :focus-visible {
-  outline: 3px solid var(--color-accent);
+  /* outline: 3px solid var(--color-accent); */
   outline-offset: 3px;
   border-radius: 4px;
 }

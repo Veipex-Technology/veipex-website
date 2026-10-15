@@ -100,108 +100,112 @@ export function Footer({ locale, dict, settings, items }: FooterProps) {
             }}
           />
         </section>
+      </div>
 
-        <div className={styles.grid}>
-          <div className={styles.brand}>
-            <Logo
-              href={localizedPath(locale)}
-              label={dict.a11y.home}
-              inverted
-            />
-            <p className={styles.tagline}>{dict.meta.tagline}</p>
-            <p className={styles.about}>{dict.footer.about}</p>
+      <div className={styles.body}>
+        <div className="container">
+          <div className={styles.grid}>
+            <div className={styles.brand}>
+              <Logo
+                href={localizedPath(locale)}
+                label={dict.a11y.home}
+                inverted
+              />
+              <p className={styles.tagline}>{dict.meta.tagline}</p>
+              <p className={styles.about}>{dict.footer.about}</p>
 
-            <address className={styles.contact}>
-              {settings.email ? (
-                <a href={`mailto:${settings.email}`}>
-                  <Icon name="mail" size={18} />
-                  <span dir="ltr">{settings.email}</span>
-                </a>
-              ) : null}
-              {settings.phone ? (
-                <a href={`tel:${settings.phone.replace(/\s+/g, "")}`}>
-                  <Icon name="phone" size={18} />
-                  <span dir="ltr">{settings.phone}</span>
-                </a>
-              ) : null}
-              {settings.address ? (
-                <span>
-                  <Icon name="pin" size={18} />
-                  <span>{settings.address}</span>
-                </span>
-              ) : null}
-            </address>
+              <address className={styles.contact}>
+                {settings.email ? (
+                  <a href={`mailto:${settings.email}`}>
+                    <Icon name="mail" size={18} />
+                    <span dir="ltr">{settings.email}</span>
+                  </a>
+                ) : null}
+                {settings.phone ? (
+                  <a href={`tel:${settings.phone.replace(/\s+/g, "")}`}>
+                    <Icon name="phone" size={18} />
+                    <span dir="ltr">{settings.phone}</span>
+                  </a>
+                ) : null}
+                {settings.address ? (
+                  <span>
+                    <Icon name="pin" size={18} />
+                    <span>{settings.address}</span>
+                  </span>
+                ) : null}
+              </address>
 
-            {socials.length > 0 ? (
-              <div className={styles.socialBlock}>
-                <p className={styles.socialTitle}>{dict.footer.followUs}</p>
-                <ul role="list" className={styles.socials}>
-                  {socials.map((social) => {
-                    const external = social.url !== "#";
-                    return (
-                      <li key={social.platform}>
-                        <a
-                          href={social.url}
-                          aria-label={dict.a11y.social.replace(
-                            "{platform}",
-                            PLATFORM_NAMES[social.platform],
-                          )}
-                          {...(external
-                            ? { target: "_blank", rel: "noopener noreferrer" }
-                            : {})}
-                        >
-                          <Icon name={social.platform} size={18} />
-                        </a>
+              {socials.length > 0 ? (
+                <div className={styles.socialBlock}>
+                  <p className={styles.socialTitle}>{dict.footer.followUs}</p>
+                  <ul role="list" className={styles.socials}>
+                    {socials.map((social) => {
+                      const external = social.url !== "#";
+                      return (
+                        <li key={social.platform}>
+                          <a
+                            href={social.url}
+                            aria-label={dict.a11y.social.replace(
+                              "{platform}",
+                              PLATFORM_NAMES[social.platform],
+                            )}
+                            {...(external
+                              ? { target: "_blank", rel: "noopener noreferrer" }
+                              : {})}
+                          >
+                            <Icon name={social.platform} size={18} />
+                          </a>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              ) : null}
+            </div>
+
+            <nav aria-label={dict.a11y.footerNav} className={styles.columns}>
+              {columns.map((column) => (
+                <div key={column.id}>
+                  <h2 className={styles.heading} id={`footer-${column.id}`}>
+                    {column.title}
+                  </h2>
+                  <ul
+                    role="list"
+                    aria-labelledby={`footer-${column.id}`}
+                    className={styles.list}
+                  >
+                    {column.links.map((link) => (
+                      <li key={link.href}>
+                        <Link href={localizedPath(locale, link.href)}>
+                          {link.label}
+                        </Link>
                       </li>
-                    );
-                  })}
-                </ul>
-              </div>
-            ) : null}
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </nav>
           </div>
 
-          <nav aria-label={dict.a11y.footerNav} className={styles.columns}>
-            {columns.map((column) => (
-              <div key={column.id}>
-                <h2 className={styles.heading} id={`footer-${column.id}`}>
-                  {column.title}
-                </h2>
-                <ul
-                  role="list"
-                  aria-labelledby={`footer-${column.id}`}
-                  className={styles.list}
-                >
-                  {column.links.map((link) => (
-                    <li key={link.href}>
-                      <Link href={localizedPath(locale, link.href)}>
-                        {link.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </nav>
-        </div>
-
-        <div className={styles.bottom}>
-          <p>
-            © {year} {dict.meta.siteName}. {dict.footer.rights}
-          </p>
-          <nav aria-label={dict.a11y.legalNav}>
-            <ul role="list" className={styles.legal}>
-              <li>
-                <Link href={localizedPath(locale, routes.privacy)}>
-                  {dict.footer.privacy}
-                </Link>
-              </li>
-              <li>
-                <Link href={localizedPath(locale, routes.terms)}>
-                  {dict.footer.terms}
-                </Link>
-              </li>
-            </ul>
-          </nav>
+          <div className={styles.bottom}>
+            <p>
+              © {year} {dict.meta.siteName}. {dict.footer.rights}
+            </p>
+            <nav aria-label={dict.a11y.legalNav}>
+              <ul role="list" className={styles.legal}>
+                <li>
+                  <Link href={localizedPath(locale, routes.privacy)}>
+                    {dict.footer.privacy}
+                  </Link>
+                </li>
+                <li>
+                  <Link href={localizedPath(locale, routes.terms)}>
+                    {dict.footer.terms}
+                  </Link>
+                </li>
+              </ul>
+            </nav>
+          </div>
         </div>
       </div>
     </footer>
