@@ -65,11 +65,11 @@ export function ContactMap({ eyebrow, title, description }: ContactMapProps) {
   return (
     <section className={styles.section} aria-labelledby="contact-map-title">
       <div className="container">
-        <div className={styles.heading}>
+        {/* <div className={styles.heading}>
           <p className="eyebrow">{eyebrow}</p>
           <h2 id="contact-map-title">{title}</h2>
           <p>{description}</p>
-        </div>
+        </div> */}
         <div
           className={styles.map}
           ref={mapElementRef}

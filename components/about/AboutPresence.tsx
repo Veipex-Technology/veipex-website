@@ -45,8 +45,10 @@ export function AboutPresence({
 
               <div className={styles.cardBody}>
                 <h3 className={styles.countryName}>{country.countryName}</h3>
-                <span className={styles.capitalCity}>{country.capitalCity}</span>
-                <p className={styles.role}>{country.role}</p>
+                {country.capitalCity ? (
+                  <span className={styles.capitalCity}>{country.capitalCity}</span>
+                ) : null}
+                {country.role ? <p className={styles.role}>{country.role}</p> : null}
 
                 <div className={styles.contactDetails}>
                   {country.address ? (

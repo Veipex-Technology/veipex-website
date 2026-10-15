@@ -17,7 +17,7 @@ export function HomeFaqSection({
   faqs,
 }: HomeFaqSectionProps) {
   return (
-    <section className="section section--alt" aria-labelledby="home-faq-title">
+    <section className="section " aria-labelledby="home-faq-title">
       <div className="container">
         <SectionHeading
           id="home-faq-title"

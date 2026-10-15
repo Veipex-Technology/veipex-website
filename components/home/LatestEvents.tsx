@@ -25,7 +25,10 @@ export function LatestEvents({
   events,
 }: LatestEventsProps) {
   return (
-    <section className="section" aria-labelledby="latest-events-title">
+    <section
+      className="section section--alt"
+      aria-labelledby="latest-events-title"
+    >
       <div className="container">
         <SectionHeading
           id="latest-events-title"

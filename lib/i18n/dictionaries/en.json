@@ -478,6 +478,14 @@
       "title": "Mission, Vision & Core Values",
       "description": "The strategic pillars and cultural principles that steer our commitment to regional enterprises and global technology partners."
     },
+    "solutions": {
+      "description": "Our distribution ecosystem covers the core layers of modern enterprise IT, backed by certified technical architecture and bilingual support."
+    },
+    "team": {
+      "eyebrow": "Leadership",
+      "title": "Our Technology Leadership Team",
+      "description": "Meet the people bringing regional enterprise technology expertise and trusted global partnerships together."
+    },
     "cta": {
       "eyebrow": "Experience the Difference",
       "title": "Ready to Transform Your Enterprise Technology Stack?",

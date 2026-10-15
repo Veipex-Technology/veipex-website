@@ -42,6 +42,8 @@ function buildColumns(items: NavItem[], dict: Dictionary): Column[] {
   };
 
   for (const item of items) {
+    if (item.kind === "mega" && item.id === "products") continue;
+
     if (item.kind === "link")
       company.links.push({ label: item.label, href: item.href });
     else if (item.kind === "mega")

@@ -54,10 +54,10 @@ export default async function ContactPage({ params }: ContactPageProps) {
                     <CountryFlag code={country.code} size={42} />
                     <div>
                       <h3>{country.countryName}</h3>
-                      <span>{country.capitalCity}</span>
+                      {country.capitalCity ? <span>{country.capitalCity}</span> : null}
                     </div>
                   </div>
-                  <p>{country.role}</p>
+                  {country.role ? <p>{country.role}</p> : null}
                   {country.address ? (
                     <address>{country.address}</address>
                   ) : null}

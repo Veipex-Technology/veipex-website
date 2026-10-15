@@ -10,6 +10,7 @@ import {
   getQuoteAchievements,
   getMissionVisionValues,
 } from "@/lib/data/about";
+import { getTeamMembers } from "@/lib/data/team";
 
 // Section components
 import { AboutHeader } from "@/components/about/AboutHeader";
@@ -17,7 +18,9 @@ import { AboutOverview } from "@/components/about/AboutOverview";
 import { AboutPresence } from "@/components/about/AboutPresence";
 import { AboutQuoteAchievements } from "@/components/about/AboutQuoteAchievements";
 import { AboutMissionVision } from "@/components/about/AboutMissionVision";
+import { AboutSolutionsPortfolio } from "@/components/about/AboutSolutionsPortfolio";
 import { AboutCtaBand } from "@/components/about/AboutCtaBand";
+import { OurTeam } from "@/components/home/OurTeam";
 
 type AboutPageProps = {
   params: Promise<{ lang: string }>;
@@ -54,14 +57,21 @@ export default async function AboutUsPage({ params }: AboutPageProps) {
   if (!isLocale(lang)) notFound();
 
   // Fetch dictionary and API-driven sections in parallel
-  const [dict, overview, presence, quoteAchievements, missionVisionValues] =
-    await Promise.all([
-      getDictionary(lang),
-      getAboutOverview(lang),
-      getRegionalPresence(lang),
-      getQuoteAchievements(lang),
-      getMissionVisionValues(lang),
-    ]);
+  const [
+    dict,
+    overview,
+    presence,
+    quoteAchievements,
+    missionVisionValues,
+    team,
+  ] = await Promise.all([
+    getDictionary(lang),
+    getAboutOverview(lang),
+    getRegionalPresence(lang),
+    getQuoteAchievements(lang),
+    getMissionVisionValues(lang),
+    getTeamMembers(lang),
+  ]);
 
   const p = dict.aboutPage;
 
@@ -81,6 +91,21 @@ export default async function AboutUsPage({ params }: AboutPageProps) {
       {/* 2. About Us (Veipex Overview) — API-driven rich text/content block + solutions portfolio + demo banner */}
       <AboutOverview locale={lang} data={overview} />
 
+      {/* 5. Mission & Vision & Values — 3 side-by-side sections with visual, title, description, API-driven */}
+      <AboutMissionVision
+        eyebrow={p.missionVision.eyebrow}
+        title={p.missionVision.title}
+        description={p.missionVision.description}
+        items={missionVisionValues}
+      />
+
+      {/* 6. Solutions Portfolio — the enterprise technology layers supported by Veipex */}
+      <AboutSolutionsPortfolio
+        title={overview.solutionsHeadline}
+        description={p.solutions.description}
+        solutions={overview.solutions}
+      />
+
       {/* 3. Our Presence — grid of countries VEIPEX operates in (Egypt, Saudi Arabia, UAE, Kenya), API-driven */}
       <AboutPresence
         eyebrow={p.presence.eyebrow}
@@ -97,12 +122,12 @@ export default async function AboutUsPage({ params }: AboutPageProps) {
         data={quoteAchievements}
       />
 
-      {/* 5. Mission & Vision & Values — 3 side-by-side sections with visual, title, description, API-driven */}
-      <AboutMissionVision
-        eyebrow={p.missionVision.eyebrow}
-        title={p.missionVision.title}
-        description={p.missionVision.description}
-        items={missionVisionValues}
+      {/* 6. Our Team — leadership team members from ERPNext, with localized fallback data */}
+      <OurTeam
+        eyebrow={p.team.eyebrow}
+        title={p.team.title}
+        description={p.team.description}
+        team={team}
       />
 
       {/* Prominent Closing CTA Band */}

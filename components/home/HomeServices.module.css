@@ -1,0 +1,71 @@
+.carouselViewport {
+  overflow: hidden;
+}
+
+.swiper {
+  overflow: hidden;
+}
+
+.slide {
+  display: flex;
+  block-size: auto;
+}
+
+.slide > * {
+  inline-size: 100%;
+}
+
+.serviceCard:hover,
+.serviceCard:focus-visible {
+  translate: 0 !important;
+  border-color: #eee !important;
+  box-shadow: none !important;
+}
+
+.serviceCard:hover img,
+.serviceCard:focus-visible img {
+  scale: 1;
+}
+
+.serviceCard:hover svg,
+.serviceCard:focus-visible svg {
+  translate: 0;
+}
+
+.controls {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-block-start: 1.5rem;
+}
+
+.arrow {
+  display: grid;
+  place-items: center;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--color-primary);
+  cursor: pointer;
+  transition:
+    background-color var(--duration) var(--ease-out),
+    border-color var(--duration) var(--ease-out),
+    color var(--duration) var(--ease-out);
+}
+
+.arrow:hover:not(:disabled) {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: #fff;
+}
+
+.arrow:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.previousIcon {
+  transform: rotate(180deg);
+}

@@ -6,6 +6,7 @@ import { getDictionary } from "@/lib/i18n/get-dictionary";
 import { getHomeTechnologies } from "@/lib/data/technology";
 import { getHomeServices } from "@/lib/data/services";
 import { getHomeSubItemLists } from "@/lib/data/products";
+import { getAboutOverview } from "@/lib/data/about";
 import { getLatestEvents } from "@/lib/data/events";
 import { getLatestBlogs } from "@/lib/data/blogs";
 import { getTeamMembers } from "@/lib/data/team";
@@ -30,17 +31,27 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
   if (!isLocale(lang)) notFound();
 
   // Fetch dictionary + all API-driven sections in parallel
-  const [dict, technologies, services, products, events, blogs, team, faqs] =
-    await Promise.all([
-      getDictionary(lang),
-      getHomeTechnologies(lang),
-      getHomeServices(lang),
-      getHomeSubItemLists(lang),
-      getLatestEvents(lang),
-      getLatestBlogs(lang),
-      getTeamMembers(lang),
-      getHomeFaqs(lang),
-    ]);
+  const [
+    dict,
+    technologies,
+    services,
+    products,
+    overview,
+    events,
+    blogs,
+    team,
+    faqs,
+  ] = await Promise.all([
+    getDictionary(lang),
+    getHomeTechnologies(lang),
+    getHomeServices(lang),
+    getHomeSubItemLists(lang),
+    getAboutOverview(lang),
+    getLatestEvents(lang),
+    getLatestBlogs(lang),
+    getTeamMembers(lang),
+    getHomeFaqs(lang),
+  ]);
 
   const h = dict.home;
   const learnMore = dict.cta.learnMore;
@@ -97,6 +108,10 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
         description={h.services.description}
         learnMoreLabel={learnMore}
         services={services}
+        demoTitle={overview.demoTitle}
+        demoDescription={overview.demoDescription}
+        demoCtaText={overview.ctaText}
+        demoCtaHref={overview.ctaHref}
       />
 
       {/* 6. Products — Sub-Item List cards from ERPNext-backed hierarchy */}
@@ -126,7 +141,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
       />
 
       {/* 8. Our Values — content block (values grid) */}
-      <OurValues
+      {/* <OurValues
         eyebrow={h.values.eyebrow}
         title={h.values.title}
         description={h.values.description}
@@ -137,7 +152,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
             description: string;
           }[]
         }
-      />
+      /> */}
 
       {/* 9. Latest Events — latest 3 events, API-driven */}
       <LatestEvents
@@ -151,7 +166,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
       />
 
       {/* 10. Latest Blogs — latest 3 blog posts, API-driven */}
-      <LatestBlogs
+      {/* <LatestBlogs
         locale={lang}
         eyebrow={h.blogs.eyebrow}
         title={h.blogs.title}
@@ -159,15 +174,15 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
         viewAllLabel={h.blogs.viewAll}
         learnMoreLabel={learnMore}
         blogs={blogs}
-      />
+      /> */}
 
       {/* 11. Our Team — leadership team section (photos, names, roles) */}
-      <OurTeam
+      {/* <OurTeam
         eyebrow={h.team.eyebrow}
         title={h.team.title}
         description={h.team.description}
         team={team}
-      />
+      /> */}
 
       {/* 12. FAQ — 3 most common questions, accordion style */}
       <HomeFaqSection

@@ -4,6 +4,7 @@
   gap: 0.65rem;
   max-width: 58rem;
   margin-block-start: 1.75rem;
+  margin-inline: auto;
 }
 .form > input {
   flex: 1;

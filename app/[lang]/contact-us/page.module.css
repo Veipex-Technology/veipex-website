@@ -10,18 +10,19 @@
 }
 
 .headerContent {
-  max-width: 900px;
+  /* max-width: 900px; */
+  text-align: center;
 }
 
 .header h1 {
-  max-width: 14ch;
+  /* max-width: 14ch; */
   margin-block-start: 1rem;
   font-size: var(--fs-display);
 }
 
 .header p:not(.eyebrow) {
-  max-width: 44rem;
-  margin-block-start: 1.5rem;
+  /* max-width: 44rem; */
+  /* margin-block-start: 1.5rem; */
   font-size: var(--fs-lead);
 }
 

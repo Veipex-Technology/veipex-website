@@ -23,12 +23,21 @@ export type AboutOverviewData = {
 export type PresenceCountry = {
   id: string;
   countryName: string;
-  capitalCity: string;
-  role: string;
+  capitalCity?: string;
+  role?: string;
   address?: string;
   phone?: string;
   email?: string;
   code: "EG" | "SA" | "AE" | "KE";
+};
+
+type ERP案Presence = {
+  name: string;
+  country_name?: string;
+  country_code?: string;
+  phone?: string;
+  email?: string;
+  address?: string;
 };
 
 export type QuoteAchievementsData = {
@@ -394,13 +403,56 @@ export async function getRegionalPresence(
 ): Promise<PresenceCountry[]> {
   if (isErpConfigured()) {
     try {
-      // Future ERPNext DocType hook: e.g. "Company Branch" or "Country Hub"
-      // const records = await getLocalizedList("Company Presence", locale, ...);
+      const records = await getLocalizedList<ERP案Presence>(
+        "Veipex-Presence",
+        locale,
+        ["name", "country_name", "country_code", "phone", "email", "address"],
+        { limit: 100, orderBy: "modified desc" },
+        { tags: ["presence"] },
+      );
+      const presence = records
+        .map((record): PresenceCountry | null => {
+          const countryName = record.country_name?.trim();
+          const code = getPresenceCountryCode(
+            record.country_code,
+            countryName,
+          );
+          if (!countryName || !code) return null;
+
+          return {
+            id: record.name,
+            countryName,
+            code,
+            address: record.address?.trim() || undefined,
+            phone: record.phone?.trim() || undefined,
+            email: record.email?.trim() || undefined,
+          };
+        })
+        .filter((record): record is PresenceCountry => record !== null)
+        .sort((a, b) => {
+          const aIsEgypt = a.countryName.trim().toLowerCase() === "egypt";
+          const bIsEgypt = b.countryName.trim().toLowerCase() === "egypt";
+          return Number(bIsEgypt) - Number(aIsEgypt);
+        });
+
+      if (presence.length > 0) return presence;
     } catch {
       // Fallback
     }
   }
   return fallbackPresence[locale];
+}
+
+function getPresenceCountryCode(
+  countryCode?: string,
+  countryName?: string,
+): PresenceCountry["code"] | null {
+  const value = `${countryCode ?? ""} ${countryName ?? ""}`.toLowerCase();
+  if (/\b(ae|uae|united arab emirates|الإمارات)\b/.test(value)) return "AE";
+  if (/\b(eg|egypt|مصر)\b/.test(value)) return "EG";
+  if (/\b(ke|kenya|كينيا)\b/.test(value)) return "KE";
+  if (/\b(sa|ksa|saudi arabia|السعودية)\b/.test(value)) return "SA";
+  return null;
 }
 
 export async function getQuoteAchievements(

@@ -4,6 +4,8 @@
   position: relative;
   background: #120f33;
   color: rgb(255 255 255 / 0.72);
+
+  /* margin-block-start: 8rem; */
 }
 
 .body {
@@ -39,7 +41,7 @@
   inset-inline: var(--gutter);
   max-inline-size: var(--container);
   margin-inline: auto;
-  translate: 0 -50%;
+  translate: 0 -20%;
   z-index: 1;
   display: flex;
   align-items: center;
@@ -47,9 +49,9 @@
   gap: 2rem;
   padding: clamp(2rem, 1.5rem + 2vw, 3rem) clamp(1.5rem, 1rem + 2vw, 3rem);
   border-radius: var(--radius-lg);
-  background: var(--color-surface);
+  background: var(--color-accent);
   box-shadow: var(--shadow-lg);
-  color: var(--color-body);
+  color: var(--color-surface-alt);
 }
 
 .newsletterCopy {
@@ -59,7 +61,7 @@
 .newsletterTitle {
   margin-block-end: 0.5rem;
   font-size: clamp(1.375rem, 1.2rem + 0.8vw, 1.75rem);
-  color: var(--color-ink);
+  color: var(--color-surface);
 }
 
 /* ---------- Main grid ---------- */

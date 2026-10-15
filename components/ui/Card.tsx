@@ -25,6 +25,7 @@ export type CardProps = {
   logoOnly?: boolean;
   delay?: number;
   duration?: number;
+  disableReveal?: boolean;
   className?: string;
 };
 
@@ -50,6 +51,7 @@ export function Card({
   logoOnly = false,
   delay,
   duration = 0.75,
+  disableReveal = false,
   className,
 }: CardProps) {
   const content = (
@@ -100,15 +102,19 @@ export function Card({
 
   const classes = `${styles.card} ${className ?? ""}`;
 
-  return (
+  const card = href ? (
+    <Link href={href} className={classes}>
+      {content}
+    </Link>
+  ) : (
+    <article className={classes}>{content}</article>
+  );
+
+  return disableReveal ? (
+    card
+  ) : (
     <Reveal as="li" delay={delay} duration={duration}>
-      {href ? (
-        <Link href={href} className={classes}>
-          {content}
-        </Link>
-      ) : (
-        <article className={classes}>{content}</article>
-      )}
+      {card}
     </Reveal>
   );
 }

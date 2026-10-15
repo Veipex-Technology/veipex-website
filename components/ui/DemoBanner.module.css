@@ -1,0 +1,41 @@
+.banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-block-start: clamp(2.5rem, 2rem + 2vw, 4rem);
+  padding: clamp(1.75rem, 1.5rem + 1vw, 2.5rem);
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, #f6f3ff 0%, #eef5ff 100%);
+  border: 1.5px solid var(--color-lavender);
+}
+
+.text {
+  max-inline-size: 640px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+.description {
+  font-size: 0.95rem;
+  color: var(--color-muted);
+  line-height: 1.6;
+}
+
+.action {
+  flex-shrink: 0;
+}
+
+@media (max-width: 960px) {
+  .banner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

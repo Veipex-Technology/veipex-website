@@ -1,8 +1,6 @@
-import { ButtonLink } from "@/components/ui/Button";
-import { Icon } from "@/components/ui/Icon";
 import { Reveal } from "@/components/ui/Reveal";
-import { SectionHeading } from "@/components/ui/SectionHeading";
-import { localizedPath, type Locale } from "@/lib/i18n/config";
+import { DemoBanner } from "@/components/ui/DemoBanner";
+import type { Locale } from "@/lib/i18n/config";
 import type { AboutOverviewData } from "@/lib/data/about";
 import styles from "./AboutOverview.module.css";
 
@@ -53,47 +51,13 @@ export function AboutOverview({ locale, data }: AboutOverviewProps) {
           </div>
         </div>
 
-        {/* Solutions Portfolio Showcase */}
-        <div className={styles.solutionsSection}>
-          <SectionHeading
-            title={data.solutionsHeadline}
-            description="Our distribution ecosystem covers the core layers of modern enterprise IT, backed by certified technical architecture and bilingual support."
-          />
-
-          <div className={styles.solutionsGrid}>
-            {data.solutions.map((sol, idx) => (
-              <Reveal
-                key={idx}
-                delay={idx * 60}
-                className={styles.solutionCard}
-              >
-                <div className={styles.solIconWrap}>
-                  <Icon name={sol.icon} size={26} />
-                </div>
-                <h3 className={styles.solTitle}>{sol.title}</h3>
-                <p className={styles.solDesc}>{sol.description}</p>
-              </Reveal>
-            ))}
-          </div>
-
-          {/* Prominent Demo Callout */}
-          <Reveal delay={160} className={styles.demoBanner}>
-            <div className={styles.bannerText}>
-              <h3 className={styles.bannerTitle}>{data.demoTitle}</h3>
-              <p className={styles.bannerSubtitle}>{data.demoDescription}</p>
-            </div>
-            <div className={styles.bannerAction}>
-              <ButtonLink
-                href={localizedPath(locale, data.ctaHref)}
-                variant="primary"
-                size="lg"
-                icon="arrow"
-              >
-                {data.ctaText}
-              </ButtonLink>
-            </div>
-          </Reveal>
-        </div>
+        <DemoBanner
+          locale={locale}
+          title={data.demoTitle}
+          description={data.demoDescription}
+          ctaText={data.ctaText}
+          ctaHref={data.ctaHref}
+        />
       </div>
     </section>
   );

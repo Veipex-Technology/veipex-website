@@ -10,23 +10,26 @@
 }
 
 .headerContent {
-  max-width: 900px;
+  /* max-width: 900px; */
+  text-align: center;
 }
 
 .header h1 {
-  max-width: 14ch;
+  margin-inline: auto;
+  max-width: 18ch;
   margin-block-start: 1rem;
   font-size: var(--fs-display);
 }
 
 .header p:not(.eyebrow) {
-  max-width: 44rem;
+  /* max-width: 44rem; */
   margin-block: 1.5rem 2rem;
   font-size: var(--fs-lead);
 }
 
 .content {
-  max-width: 900px;
+  /* max-width: 900px; */
+  text-align: center;
 }
 
 .ctaBand {

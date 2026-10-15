@@ -10,16 +10,19 @@
 }
 
 .headerContent {
-  max-width: 900px;
+  /* max-width: 900px; */
+  text-align: center;
 }
 
 .header h1 {
-  max-width: 15ch;
+  margin-inline: auto;
+  max-width: 18ch;
   margin-block-start: 1rem;
   font-size: var(--fs-display);
 }
 
 .header p:not(.eyebrow) {
+  margin-inline: auto;
   max-width: 44rem;
   margin-block: 1.5rem 2rem;
   font-size: var(--fs-lead);

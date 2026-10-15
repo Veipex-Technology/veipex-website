@@ -105,6 +105,7 @@ export default async function TechnologyPage({ params }: TechnologyPageProps) {
                   image={erpFileUrl(item.custom_image)}
                   unoptimizedImage
                   delay={index * 70}
+                  className={styles.technologyCard}
                 />
               ))}
             </ul>
