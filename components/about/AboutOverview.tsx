@@ -34,16 +34,10 @@ export function AboutOverview({ locale, data }: AboutOverviewProps) {
           <div className={styles.paragraphsGrid}>
             {storyParagraphs.map((para, idx) => (
               <Reveal key={idx} delay={idx * 80} className={styles.paraItem}>
-                <div
-                  className={styles.imagePlaceholder}
-                  aria-label={`Story image placeholder ${idx + 1}`}
-                >
-                  <span aria-hidden="true">IMAGE SLOT</span>
-                </div>
                 <div className={styles.paraContent}>
-                  <div className={styles.paraNumber} aria-hidden="true">
+                  {/* <div className={styles.paraNumber} aria-hidden="true">
                     0{idx + 1}
-                  </div>
+                  </div> */}
                   <p className={styles.paragraph}>{para}</p>
                 </div>
               </Reveal>
