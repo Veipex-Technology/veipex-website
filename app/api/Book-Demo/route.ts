@@ -1,14 +1,12 @@
-import { NextResponse, type NextRequest } from "next/server";
-import { apiError, formString, localeFromRequest } from "@/lib/api/http";
+import { NextResponse } from "next/server";
+import { apiError, formString } from "@/lib/api/http";
 import { createDemoRequest, getDemoFormOptions } from "@/lib/data/demo-form";
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-export async function GET(request: NextRequest) {
+export async function GET() {
   try {
-    return NextResponse.json(
-      await getDemoFormOptions(localeFromRequest(request)),
-    );
+    return NextResponse.json(await getDemoFormOptions());
   } catch (error) {
     return apiError(
       "Book-Demo GET",

@@ -1,9 +1,5 @@
 import "server-only";
 import { createDoc, ErpError, getDoc, getList } from "@/lib/erpnext/client";
-import { getProductCatalog } from "@/lib/data/products";
-import { getServices } from "@/lib/data/services";
-import { getTechnologyCatalog } from "@/lib/data/technology";
-import type { Locale } from "@/lib/i18n/config";
 
 const DOCTYPE = "Demo Form";
 
@@ -64,39 +60,38 @@ async function ensureLinkedRecords(doctype: string, values: string[]) {
   );
 }
 
+type NamedRow = {
+  name: string;
+};
+
+const optionsCache = { tags: ["demo-form-options"] };
+
+async function getDocTypeNames(doctype: string) {
+  const rows = await getList<NamedRow>(
+    doctype,
+    { fields: ["name"], limit: 0, orderBy: "name asc" },
+    optionsCache,
+  );
+  return uniqueValues(rows.map((row) => row.name));
+}
+
 /** Select options for the demo form. Never returns the submissions themselves (they contain personal data). */
-export async function getDemoFormOptions(locale: Locale) {
-  const cache = { tags: ["demo-form-options"] };
-  const [productCatalog, technologyCatalog, services, countryRows] =
-    await Promise.all([
-      getProductCatalog(locale),
-      getTechnologyCatalog(locale),
-      getServices(locale),
-      getList<{ country_name?: string }>(
-        "Country",
-        { fields: ["country_name"], limit: 0 },
-        cache,
-      ),
-    ]);
+export async function getDemoFormOptions() {
+  const [products, technologies, services, countryRows] = await Promise.all([
+    getDocTypeNames("Sub Item"),
+    getDocTypeNames("Technology Item"),
+    getDocTypeNames("Services"),
+    getList<{ country_name?: string }>(
+      "Country",
+      { fields: ["country_name"], limit: 0 },
+      optionsCache,
+    ),
+  ]);
 
   return {
-    products: uniqueValues([
-      productCatalog.subItems.map((item) => item.sub_item_name || item.name),
-      productCatalog.subItemLists.map((item) => item.page_header || item.name),
-      productCatalog.items.map((item) => item.name),
-      productCatalog.products.map((product) => product.name),
-    ]),
-    technologies: uniqueValues([
-      technologyCatalog.technologyItems.map(
-        (item) => item.technology_item_name || item.name,
-      ),
-      technologyCatalog.technologies.map(
-        (technology) => technology.technology_category || technology.name,
-      ),
-    ]),
-    services: uniqueValues(
-      services.map((service) => service.service_name || service.name),
-    ),
+    products,
+    technologies,
+    services,
     countries: countryRows
       .map((c) => c.country_name?.trim())
       .filter((n): n is string => Boolean(n))

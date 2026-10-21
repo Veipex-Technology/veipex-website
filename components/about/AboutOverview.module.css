@@ -29,75 +29,37 @@
 
 .paragraphsGrid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  /* grid-template-columns: repeat(3, minmax(0, 1fr)); */
   gap: 2rem;
   padding-block-start: 2rem;
   border-block-start: 1px solid var(--color-border);
 }
 
 .paraItem {
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
-  overflow: hidden;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  background: #fff;
-  box-shadow: var(--shadow-sm);
-}
-
-.imagePlaceholder {
   position: relative;
-  min-block-size: 190px;
-  background:
-    linear-gradient(135deg, rgb(211 230 253 / 0.8), rgb(221 217 255 / 0.72)),
-    repeating-linear-gradient(
-      135deg,
-      transparent 0 14px,
-      rgb(90 67 193 / 0.1) 14px 15px
-    );
-}
-
-.imagePlaceholder::after {
-  content: "";
-  position: absolute;
-  inset: 1.25rem;
-  border: 1px dashed rgb(90 67 193 / 0.4);
-  border-radius: var(--radius-sm);
-}
-
-.imagePlaceholder span {
-  position: absolute;
-  inset: 50% auto auto 50%;
-  z-index: 1;
-  padding: 0.4rem 0.7rem;
-  border: 1px solid rgb(90 67 193 / 0.25);
-  border-radius: var(--radius-pill);
-  color: var(--color-primary-700);
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  transform: translate(-50%, -50%);
+  padding-block-end: 1.5rem;
+  border-block-end: 1px solid var(--color-border);
 }
 
 .paraContent {
-  display: grid;
-  gap: 0.85rem;
-  padding: 0 1.75rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
 }
 
 .paraNumber {
-  font-size: 1.75rem;
+  font-size: clamp(2.5rem, 2rem + 1.5vw, 3.75rem);
   font-weight: 800;
-  color: var(--color-lavender);
+  color: var(--color-primary);
   font-variant-numeric: tabular-nums;
   line-height: 1;
+  letter-spacing: 0;
 }
 
 .paragraph {
-  font-size: 0.95rem;
+  font-size: 1rem;
   color: var(--color-muted);
-  line-height: 1.75;
+  line-height: 1.8;
 }
 
 @media (max-width: 960px) {
@@ -109,5 +71,10 @@
 @media (max-width: 700px) {
   .paragraphsGrid {
     grid-template-columns: 1fr;
+  }
+
+  .paraItem + .paraItem {
+    border-block-start: 1px solid var(--color-border);
+    padding-block-start: 1.5rem;
   }
 }
