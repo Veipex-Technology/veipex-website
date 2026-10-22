@@ -81,15 +81,6 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
         imageAlt={h.whoWeAre.imageAlt}
       />
 
-      {/* 3. Get in touch with our solutions team — text + CTA button "Request a demo" */}
-      <SolutionsCta
-        locale={lang}
-        eyebrow={h.solutionsCta.eyebrow}
-        title={h.solutionsCta.title}
-        description={h.solutionsCta.description}
-        cta={h.solutionsCta.cta}
-      />
-
       {/* 4. Technologies — 4 cards (Business Applications, Cyber Security, etc.), API-driven */}
       <HomeTechnologies
         locale={lang}
@@ -112,6 +103,15 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
         demoDescription={overview.demoDescription}
         demoCtaText={overview.ctaText}
         demoCtaHref={overview.ctaHref}
+      />
+
+      {/* 3. Get in touch with our solutions team — text + CTA button "Request a demo" */}
+      <SolutionsCta
+        locale={lang}
+        eyebrow={h.solutionsCta.eyebrow}
+        title={h.solutionsCta.title}
+        description={h.solutionsCta.description}
+        cta={h.solutionsCta.cta}
       />
 
       {/* 6. Products — Sub-Item List cards from ERPNext-backed hierarchy */}
@@ -186,9 +186,11 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
 
       {/* 12. FAQ — 3 most common questions, accordion style */}
       <HomeFaqSection
+        locale={lang}
         eyebrow={h.faq.eyebrow}
         title={h.faq.title}
         description={h.faq.description}
+        viewAllLabel={h.faq.viewAll}
         faqs={faqs}
       />
 

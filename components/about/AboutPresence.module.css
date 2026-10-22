@@ -1,140 +1,445 @@
-.grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 1.5rem;
-}
+/* ==========================================================================
+   Stage: hairline ledger grid with dotted field and violet glow
+   ========================================================================== */
+.stage {
+  --line: rgb(91 63 208 / 0.16);
 
-.countryCard {
   position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 1), minmax(0, 1fr));
+  border-block-start: 1px solid var(--line);
+  border-inline-end: 1px solid var(--line);
+}
+
+.stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 60% 55% at 50% 30%,
+    rgb(91 63 208 / 0.14),
+    transparent 70%
+  );
+}
+
+.stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: radial-gradient(
+    rgb(18 16 58 / 0.14) 1px,
+    transparent 1.2px
+  );
+  background-size: 22px 22px;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 85%);
+  mask-image: linear-gradient(to bottom, #000 0%, transparent 85%);
+}
+
+/* ==========================================================================
+   Territory cell and panel
+   ========================================================================== */
+.cell {
   display: flex;
+  min-inline-size: 0;
+}
+
+.territory {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex: 1;
   flex-direction: column;
-  padding: 1.75rem 1.5rem;
-  border-radius: var(--radius-md);
-  background: #fff;
-  border: 1px solid var(--color-border);
-  box-shadow: var(--shadow-sm);
-  transition: all var(--duration) var(--ease-out);
+  min-inline-size: 0;
+  min-block-size: clamp(34rem, 78vh, 44rem);
+  border-inline-start: 1px solid var(--line);
+  border-block-end: 1px solid var(--line);
+  transform: translate3d(0, var(--lift, 0px), 0) perspective(900px)
+    rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
 }
 
-.countryCard:hover {
-  translate: 0 -4px;
-  border-color: var(--color-secondary);
-  box-shadow: var(--shadow-md);
+.territory:focus-within {
+  --lift: -6px;
 }
 
-.cardTop {
+.spotlight {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgb(91 63 208 / 0.14),
+    transparent 55%
+  );
+}
+
+.body {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 1.25rem;
+  min-block-size: 0;
+  padding: clamp(1.25rem, 1rem + 0.8vw, 1.75rem);
+}
+
+.top {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  margin-block-end: 1.25rem;
 }
 
 .flagWrap {
-  border-radius: 8px;
+  display: inline-flex;
+  border-radius: 6px;
   overflow: hidden;
   box-shadow: 0 2px 6px rgb(22 19 58 / 0.12);
-  display: inline-flex;
 }
 
-.flagSvg {
+.flag {
   display: block;
 }
 
 .badge {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  padding: 0.3rem 0.65rem;
+  gap: 0.45rem;
+  padding: 0.3rem 0.7rem;
   border-radius: var(--radius-pill);
   background: rgb(0 190 166 / 0.1);
-  color: var(--color-teal);
+  color: #00776b;
   font-size: 0.75rem;
   font-weight: 600;
 }
 
-.badgePulse {
-  inline-size: 6px;
-  block-size: 6px;
+.liveDot {
+  position: relative;
+  flex: none;
+  inline-size: 7px;
+  block-size: 7px;
   border-radius: 50%;
   background: var(--color-teal);
-  animation: pulse 2s infinite;
+  box-shadow: 0 0 8px rgb(0 190 166 / 0.8);
 }
 
-@keyframes pulse {
-  0% {
-    opacity: 0.4;
-    scale: 0.8;
-  }
-  50% {
-    opacity: 1;
-    scale: 1.2;
-  }
-  100% {
-    opacity: 0.4;
-    scale: 0.8;
-  }
+.liveDot::after {
+  content: "";
+  display: none;
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1px solid var(--color-teal);
 }
 
-.cardBody {
+.heading {
   display: flex;
   flex-direction: column;
-  flex: 1;
+  gap: 0.35rem;
 }
 
 .countryName {
-  font-size: 1.2rem;
-  font-weight: 700;
-  line-height: 1.3;
+  font-size: clamp(1.6rem, 1.25rem + 1vw, 2.4rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+html[lang="ar"] .countryName {
+  letter-spacing: 0;
+  line-height: 1.35;
 }
 
 .capitalCity {
-  font-size: 0.8125rem;
-  font-weight: 600;
+  font-size: 0.75rem;
+  font-weight: 700;
   text-transform: uppercase;
   letter-spacing: var(--tracking-eyebrow);
-  color: var(--color-secondary);
-  margin-block: 0.25rem 0.65rem;
+  color: var(--color-primary);
 }
 
 .role {
   font-size: 0.9rem;
-  color: var(--color-muted);
   line-height: 1.55;
-  margin-block-end: 1.25rem;
-  flex: 1;
+  color: var(--color-muted);
 }
 
-.contactDetails {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  padding-block-start: 1rem;
-  border-block-start: 1px solid var(--color-border);
-  font-size: 0.8125rem;
+/* Image area takes the height left after the text and contacts */
+.media {
+  position: relative;
+  isolation: isolate;
+  flex: 1 1 0;
+  min-block-size: 12rem;
+}
+
+.media::before {
+  content: "";
+  position: absolute;
+  inset: 8% 6%;
+  z-index: -1;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(
+    closest-side,
+    rgb(91 63 208 / 0.34),
+    rgb(91 63 208 / 0)
+  );
+  opacity: 0;
+}
+
+.image {
+  object-fit: contain;
+}
+
+.placeholder {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  inline-size: min(70%, 15rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px dotted rgb(91 63 208 / 0.45);
+  background-image: radial-gradient(
+    rgb(91 63 208 / 0.22) 1px,
+    transparent 1.4px
+  );
+  background-size: 12px 12px;
+  color: #3c2b8a;
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.contacts {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0.75rem 0 0;
+  list-style: none;
+  border-block-start: 1px solid var(--line);
+  font-size: 0.875rem;
+  line-height: 1.5;
   color: var(--color-body);
 }
 
-.contactRow {
+.contactItem {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: 0.5rem;
+  min-block-size: 2.75rem;
+  min-inline-size: 0;
+}
+
+.contactItem > span,
+.contactLink {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
 }
 
 .contactIcon {
-  flex-shrink: 0;
+  flex: none;
   color: var(--color-primary);
-  margin-block-start: 0.2rem;
+}
+
+.contactLink {
+  color: inherit;
+  text-decoration: none;
+}
+
+.contactLink:hover {
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.contactLink:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Focus states apply to every device */
+.territory:focus-within .media::before {
+  opacity: 1;
+}
+
+.territory:focus-within .image {
+  transform: scale(1.06);
+  filter: saturate(1.12) brightness(1.04);
+}
+
+/* Hover states: fine pointers only */
+@media (hover: hover) and (pointer: fine) {
+  .territory:hover {
+    --lift: -6px;
+  }
+
+  .territory:hover .spotlight {
+    opacity: 1;
+  }
+
+  .territory:hover .media::before {
+    opacity: 1;
+  }
+
+  .territory:hover .image {
+    transform: scale(1.06);
+    filter: saturate(1.12) brightness(1.04);
+  }
+
+  .territory:hover .contacts {
+    color: var(--color-ink);
+  }
+
+  .stage:has(.territory:hover) .territory:not(:hover) {
+    opacity: 0.55;
+  }
+}
+
+/* Hover slide for contacts: fine pointers with motion allowed */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .contacts {
+    transform: translate3d(0, 8px, 0);
+    opacity: 0.72;
+  }
+
+  .territory:is(:hover, :focus-within) .contacts {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+}
+
+/* Motion: entrance, image wipe, live pulse, transitions */
+@media (prefers-reduced-motion: no-preference) {
+  .territory {
+    transition:
+      transform 450ms var(--ease-out),
+      opacity 450ms var(--ease-out);
+  }
+
+  .spotlight {
+    transition: opacity 400ms var(--ease-out);
+  }
+
+  .media::before {
+    transform: scale(0.9);
+    transition:
+      opacity 500ms var(--ease-out),
+      transform 500ms var(--ease-out);
+  }
+
+  .territory:is(:hover, :focus-within) .media::before {
+    transform: scale(1);
+  }
+
+  .image {
+    transition:
+      transform 500ms var(--ease-out),
+      filter 500ms var(--ease-out);
+  }
+
+  .contacts {
+    transition:
+      transform 450ms var(--ease-out),
+      opacity 400ms var(--ease-out),
+      color 400ms var(--ease-out);
+  }
+
+  .liveDot::after {
+    display: block;
+    animation: presenceLive 2.4s ease-out infinite;
+  }
+
+  html.js .cell:not([data-revealed]) {
+    opacity: 0;
+  }
+
+  .cell[data-revealed] {
+    animation: presenceRise 900ms var(--ease-out) both;
+    animation-delay: calc(var(--i, 0) * 120ms);
+  }
+
+  .cell[data-revealed] .media {
+    animation: presenceWipe 1000ms var(--ease-out) both;
+    animation-delay: calc(var(--i, 0) * 120ms + 250ms);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spotlight {
+    display: none;
+  }
 }
 
 @media (max-width: 1100px) {
-  .grid {
-    grid-template-columns: repeat(2, 1fr);
+  .stage {
+    grid-template-columns: repeat(var(--cols-tablet, 1), minmax(0, 1fr));
   }
 }
 
 @media (max-width: 580px) {
-  .grid {
-    grid-template-columns: 1fr;
+  .stage {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .territory {
+    min-block-size: 0;
+  }
+
+  .body {
+    padding: 1.25rem;
+  }
+
+  .media {
+    flex: none;
+    inline-size: min(100%, 17rem);
+    min-block-size: 0;
+    aspect-ratio: 4 / 3;
+    margin-inline: auto;
+  }
+}
+
+@keyframes presenceRise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+    filter: blur(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+@keyframes presenceWipe {
+  from {
+    clip-path: inset(100% 0 0 0 round 16px);
+    transform: scale(0.96);
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 16px);
+    transform: scale(1);
+  }
+}
+
+@keyframes presenceLive {
+  0% {
+    opacity: 0.8;
+    transform: scale(0.6);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.4);
   }
 }

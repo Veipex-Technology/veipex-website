@@ -101,14 +101,14 @@ export function HomeServices({
             <Icon name="chevron" size={18} />
           </button>
         </div>
-
+        {/* 
         <DemoBanner
           locale={locale}
           title={demoTitle}
           description={demoDescription}
           ctaText={demoCtaText}
           ctaHref={demoCtaHref}
-        />
+        /> */}
       </div>
     </section>
   );

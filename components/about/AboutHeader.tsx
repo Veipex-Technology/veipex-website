@@ -58,7 +58,7 @@ export function AboutHeader({
         </div>
 
         {/* Feature Highlights bar */}
-        <div className={styles.featureBar}>
+        {/* <div className={styles.featureBar}>
           {highlights.map((highlight, index) => (
             <div key={highlight} className={styles.featureGroup}>
               {index > 0 ? (
@@ -70,7 +70,7 @@ export function AboutHeader({
               </div>
             </div>
           ))}
-        </div>
+        </div> */}
       </div>
     </section>
   );

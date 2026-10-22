@@ -18,6 +18,7 @@ import { AboutOverview } from "@/components/about/AboutOverview";
 import { AboutPresence } from "@/components/about/AboutPresence";
 import { AboutQuoteAchievements } from "@/components/about/AboutQuoteAchievements";
 import { AboutMissionVision } from "@/components/about/AboutMissionVision";
+import { CoreValues } from "@/components/about/CoreValues";
 import { AboutSolutionsPortfolio } from "@/components/about/AboutSolutionsPortfolio";
 import { AboutCtaBand } from "@/components/about/AboutCtaBand";
 import { OurTeam } from "@/components/home/OurTeam";
@@ -74,11 +75,17 @@ export default async function AboutUsPage({ params }: AboutPageProps) {
   ]);
 
   const p = dict.aboutPage;
+  const missionVisionItems = missionVisionValues.filter(
+    (item) => item.id !== "values",
+  );
+  const coreValuesItem = missionVisionValues.find(
+    (item) => item.id === "values",
+  );
 
   return (
     <>
       {/* 1. Page header/banner with prominent primary "Book A Demo" CTA */}
-      <AboutHeader
+      {/* <AboutHeader
         locale={lang}
         eyebrow={p.header.eyebrow}
         title={p.header.title}
@@ -86,25 +93,28 @@ export default async function AboutUsPage({ params }: AboutPageProps) {
         bookDemoLabel={p.header.bookDemo}
         exploreSolutionsLabel={p.header.exploreSolutions}
         highlights={p.header.highlights}
-      />
+      /> */}
 
       {/* 2. About Us (Veipex Overview) — API-driven rich text/content block + solutions portfolio + demo banner */}
       <AboutOverview locale={lang} data={overview} />
 
-      {/* 5. Mission & Vision & Values — 3 side-by-side sections with visual, title, description, API-driven */}
+      {/* 5. Mission & Vision — two-panel layout, API-driven */}
       <AboutMissionVision
         eyebrow={p.missionVision.eyebrow}
         title={p.missionVision.title}
         description={p.missionVision.description}
-        items={missionVisionValues}
+        items={missionVisionItems}
       />
 
+      {/* 5b. Core Values — standalone section, placeholder layout */}
+      {coreValuesItem ? <CoreValues item={coreValuesItem} /> : null}
+
       {/* 6. Solutions Portfolio — the enterprise technology layers supported by Veipex */}
-      <AboutSolutionsPortfolio
+      {/* <AboutSolutionsPortfolio
         title={overview.solutionsHeadline}
         description={p.solutions.description}
         solutions={overview.solutions}
-      />
+      /> */}
 
       {/* 3. Our Presence — grid of countries VEIPEX operates in (Egypt, Saudi Arabia, UAE, Kenya), API-driven */}
       <AboutPresence

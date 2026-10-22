@@ -2,3 +2,9 @@
   max-inline-size: 860px;
   margin-inline: auto;
 }
+
+.bottomAction {
+  display: flex;
+  justify-content: center;
+  margin-block-start: clamp(2rem, 1.8rem + 1.5vw, 3rem);
+}

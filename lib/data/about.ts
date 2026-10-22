@@ -1,5 +1,9 @@
 import "server-only";
-import { getLocalizedList, isErpConfigured } from "@/lib/erpnext/client";
+import {
+  erpFileUrl,
+  getLocalizedList,
+  isErpConfigured,
+} from "@/lib/erpnext/client";
 import type { Locale } from "@/lib/i18n/config";
 import type { IconName } from "@/lib/content/types";
 
@@ -29,15 +33,17 @@ export type PresenceCountry = {
   phone?: string;
   email?: string;
   code: "EG" | "SA" | "AE" | "KE";
+  countryImage?: string;
 };
 
-type ERP案Presence = {
+type ERPPresence = {
   name: string;
   country_name?: string;
   country_code?: string;
   phone?: string;
   email?: string;
   address?: string;
+  country_image?: string;
 };
 
 export type QuoteAchievementsData = {
@@ -403,20 +409,25 @@ export async function getRegionalPresence(
 ): Promise<PresenceCountry[]> {
   if (isErpConfigured()) {
     try {
-      const records = await getLocalizedList<ERP案Presence>(
+      const records = await getLocalizedList<ERPPresence>(
         "Veipex-Presence",
         locale,
-        ["name", "country_name", "country_code", "phone", "email", "address"],
+        [
+          "name",
+          "country_name",
+          "country_code",
+          "phone",
+          "email",
+          "address",
+          "country_image",
+        ],
         { limit: 100, orderBy: "modified desc" },
         { tags: ["presence"] },
       );
       const presence = records
         .map((record): PresenceCountry | null => {
           const countryName = record.country_name?.trim();
-          const code = getPresenceCountryCode(
-            record.country_code,
-            countryName,
-          );
+          const code = getPresenceCountryCode(record.country_code, countryName);
           if (!countryName || !code) return null;
 
           return {
@@ -426,6 +437,7 @@ export async function getRegionalPresence(
             address: record.address?.trim() || undefined,
             phone: record.phone?.trim() || undefined,
             email: record.email?.trim() || undefined,
+            countryImage: erpFileUrl(record.country_image) ?? undefined,
           };
         })
         .filter((record): record is PresenceCountry => record !== null)
