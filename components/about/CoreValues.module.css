@@ -1,0 +1,418 @@
+/* ==========================================================================
+   Section
+   ========================================================================== */
+.root {
+  position: relative;
+  isolation: isolate;
+  background:
+    linear-gradient(
+      160deg,
+      rgb(0 190 166 / 0.08) 0%,
+      rgb(255 255 255 / 0) 45%,
+      rgb(90 67 193 / 0.07) 100%
+    ),
+    var(--color-surface);
+}
+
+.root::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgb(22 19 58 / 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(22 19 58 / 0.04) 1px, transparent 1px);
+  background-size: 64px 64px;
+  -webkit-mask-image: linear-gradient(to bottom, #000, transparent 85%);
+  mask-image: linear-gradient(to bottom, #000, transparent 85%);
+}
+
+/* ==========================================================================
+   Layout
+   ========================================================================== */
+.inner {
+  display: grid;
+  gap: 3rem;
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.25rem;
+}
+
+.rail {
+  position: relative;
+  min-inline-size: 0;
+}
+
+/* ==========================================================================
+   Intro: chip, title, description
+   ========================================================================== */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.9rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgb(0 190 166 / 0.3);
+  background: rgb(0 190 166 / 0.1);
+  color: #00776b;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+}
+
+.chipIcon {
+  color: #00776b;
+}
+
+.title {
+  font-size: var(--fs-h2);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  color: var(--color-ink);
+}
+
+html[lang="ar"] .title {
+  letter-spacing: 0;
+  line-height: 1.4;
+}
+
+.description {
+  max-inline-size: 46ch;
+  margin: 0;
+  color: var(--color-body);
+  font-size: clamp(1rem, 0.95rem + 0.2vw, 1.125rem);
+  line-height: 1.75;
+}
+
+/* ==========================================================================
+   Anchor line and node
+   ========================================================================== */
+.anchorLine {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 6px;
+  inline-size: 2px;
+  border-radius: 2px;
+  background: linear-gradient(to bottom, #00bea6, #5a43c1);
+  opacity: 0.6;
+  transform-origin: top;
+}
+
+.node {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  inline-size: 14px;
+  block-size: 14px;
+  border-radius: 50%;
+  border: 3px solid #00bea6;
+  background: #fff;
+  box-shadow:
+    0 0 0 4px rgb(0 190 166 / 0.15),
+    0 0 16px rgb(0 190 166 / 0.7);
+  pointer-events: none;
+  transform: translate3d(0, calc(var(--node-y, 0px) - 7px), 0);
+}
+
+/* ==========================================================================
+   Rows
+   ========================================================================== */
+.list {
+  position: relative;
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1rem, 0.5rem + 2vw, 2rem);
+  min-block-size: 44px;
+  padding-block: 1.5rem;
+  padding-inline-start: 1.75rem;
+  transform-origin: left center;
+}
+
+html[dir="rtl"] .row {
+  transform-origin: right center;
+}
+
+.row:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 6px;
+  border-radius: var(--radius-md);
+}
+
+.text {
+  min-inline-size: 0;
+  color: var(--color-ink);
+  font-size: clamp(1.125rem, 1rem + 0.7vw, 1.625rem);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.rowIconWrap {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  inline-size: 44px;
+  block-size: 44px;
+  border-radius: 100%;
+  border: 1px solid rgb(0 190 166 / 0.3);
+  background: rgb(0 190 166 / 0.1);
+  color: #00776b;
+}
+
+.rowIconWrap::before {
+  content: "";
+  display: none;
+  position: absolute;
+  inset: -8px;
+  z-index: -1;
+  border-radius: 50%;
+  border: 1px solid rgb(0 190 166 / 0.35);
+}
+
+.arrow {
+  display: grid;
+  place-items: center;
+  color: var(--color-primary);
+  opacity: 0;
+  transition: opacity 400ms ease;
+}
+
+.arrowIcon {
+  inline-size: 22px;
+  block-size: 22px;
+}
+
+html[dir="rtl"] .arrowIcon {
+  transform: scaleX(-1);
+}
+
+.row:is(:hover, :focus-visible) .arrow {
+  opacity: 1;
+}
+
+.line,
+.progress {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline: 0;
+  block-size: 1px;
+  pointer-events: none;
+  transform-origin: left center;
+}
+
+html[dir="rtl"] .line,
+html[dir="rtl"] .progress {
+  transform-origin: right center;
+}
+
+.line {
+  background: rgb(22 19 58 / 0.12);
+  transition: opacity 400ms ease;
+}
+
+.progress {
+  block-size: 2px;
+  background: linear-gradient(
+    to right,
+    var(--color-primary),
+    var(--color-teal)
+  );
+  transform: scaleX(0);
+}
+
+.row:is(:hover, :focus-visible) .progress {
+  transform: scaleX(1);
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+@media (min-width: 993px) {
+  .inner {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: start;
+    gap: clamp(3rem, 2rem + 4vw, 6rem);
+  }
+
+  .intro {
+    position: sticky;
+    inset-block-start: 7rem;
+  }
+
+  /* Dims inactive dividers; text keeps full contrast for AA. */
+  .list:has(.row:is(:hover, :focus-visible))
+    .row:not(:is(:hover, :focus-visible))
+    .line {
+    opacity: 0.55;
+  }
+}
+
+@media (max-width: 992px) {
+  .row {
+    min-block-size: 3.5rem;
+    padding-block: 1.25rem;
+  }
+}
+
+/* ==========================================================================
+   Motion (only when the user has not requested reduced motion)
+   ========================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+  html.js .root:not([data-revealed]) .intro,
+  html.js .root:not([data-revealed]) .row,
+  html.js .root:not([data-revealed]) .node {
+    opacity: 0;
+  }
+
+  html.js .root:not([data-revealed]) .anchorLine {
+    transform: scaleY(0);
+  }
+
+  html.js .root:not([data-revealed]) .line {
+    transform: scaleX(0);
+  }
+
+  .root[data-revealed] .intro {
+    animation: coreValuesRise 900ms var(--ease-out) both;
+  }
+
+  .root[data-revealed] .row {
+    animation: coreValuesRise 900ms var(--ease-out) both;
+    animation-delay: calc(var(--i, 0) * 140ms + 200ms);
+  }
+
+  .root[data-revealed] .line {
+    animation: coreValuesDraw 900ms var(--ease-out) both;
+    animation-delay: calc(var(--i, 0) * 140ms + 500ms);
+  }
+
+  .root[data-revealed] .anchorLine {
+    animation: coreValuesAnchor 1000ms var(--ease-out) both;
+  }
+
+  .root[data-revealed] .node {
+    animation: coreValuesNode 600ms ease 900ms both;
+  }
+
+  .node {
+    transition: transform 600ms var(--ease-out);
+  }
+
+  .rowIconWrap::before {
+    display: block;
+    animation: coreValuesPulse 4s ease-in-out infinite;
+  }
+
+  .row {
+    transition: scale 500ms var(--ease-out);
+  }
+
+  .row:is(:hover, :focus-visible) {
+    scale: 1.02;
+  }
+
+  .arrow {
+    transform: translate3d(-10px, 0, 0);
+    transition:
+      opacity 400ms ease,
+      transform 500ms var(--ease-out);
+  }
+
+  html[dir="rtl"] .arrow {
+    transform: translate3d(10px, 0, 0);
+  }
+
+  .row:is(:hover, :focus-visible) .arrow {
+    transform: none;
+  }
+
+  .progress {
+    transition: transform 600ms var(--ease-out);
+  }
+
+  .rowIconWrap {
+    transition: transform 500ms var(--ease-out);
+  }
+
+  .row:is(:hover, :focus-visible) .rowIconWrap {
+    transform: scale(1.08);
+  }
+}
+
+/* ==========================================================================
+   Keyframes
+   ========================================================================== */
+@keyframes coreValuesRise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0);
+    filter: blur(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
+}
+
+@keyframes coreValuesDraw {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes coreValuesAnchor {
+  from {
+    transform: scaleY(0);
+  }
+
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes coreValuesNode {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes coreValuesPulse {
+  0% {
+    opacity: 0.7;
+    transform: scale(0.92);
+  }
+
+  70%,
+  100% {
+    opacity: 0;
+    transform: scale(1.2);
+  }
+}

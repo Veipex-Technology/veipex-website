@@ -34,8 +34,9 @@
 
 .ctaBand {
   padding-block: 3rem;
+  padding-bottom: 6rem;
   background: var(--color-sky);
-  margin-bottom: 6rem;
+  /* margin-bottom: 6rem; */
 }
 
 .ctaBand > div {

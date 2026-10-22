@@ -1,9 +1,12 @@
-import { Icon } from "@/components/ui/Icon";
-import { Reveal } from "@/components/ui/Reveal";
+import type { CSSProperties } from "react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import type { PresenceCountry } from "@/lib/data/about";
-import { CountryFlag } from "./CountryFlags";
+import { PresenceTerritory } from "./PresenceTerritory";
 import styles from "./AboutPresence.module.css";
+
+/** Desktop and tablet column caps; the row wraps beyond these. */
+const MAX_COLUMNS = 4;
+const MAX_TABLET_COLUMNS = 2;
 
 export type AboutPresenceProps = {
   eyebrow: string;
@@ -20,8 +23,18 @@ export function AboutPresence({
   activeBadge,
   countries,
 }: AboutPresenceProps) {
+  if (countries.length === 0) return null;
+
+  const stageStyle = {
+    "--cols": Math.min(countries.length, MAX_COLUMNS),
+    "--cols-tablet": Math.min(countries.length, MAX_TABLET_COLUMNS),
+  } as CSSProperties;
+
   return (
-    <section className="section section--alt" aria-labelledby="about-presence-title">
+    <section
+      className="section section--alt"
+      aria-labelledby="about-presence-title"
+    >
       <div className="container">
         <SectionHeading
           id="about-presence-title"
@@ -30,48 +43,14 @@ export function AboutPresence({
           description={description}
         />
 
-        <div className={styles.grid}>
-          {countries.map((country, idx) => (
-            <Reveal key={country.id} delay={idx * 80} className={styles.countryCard}>
-              <div className={styles.cardTop}>
-                <div className={styles.flagWrap}>
-                  <CountryFlag code={country.code} size={54} className={styles.flagSvg} />
-                </div>
-                <span className={styles.badge}>
-                  <span className={styles.badgePulse} />
-                  {activeBadge}
-                </span>
-              </div>
-
-              <div className={styles.cardBody}>
-                <h3 className={styles.countryName}>{country.countryName}</h3>
-                {country.capitalCity ? (
-                  <span className={styles.capitalCity}>{country.capitalCity}</span>
-                ) : null}
-                {country.role ? <p className={styles.role}>{country.role}</p> : null}
-
-                <div className={styles.contactDetails}>
-                  {country.address ? (
-                    <div className={styles.contactRow}>
-                      <Icon name="pin" size={16} className={styles.contactIcon} />
-                      <span>{country.address}</span>
-                    </div>
-                  ) : null}
-                  {country.phone ? (
-                    <div className={styles.contactRow}>
-                      <Icon name="phone" size={16} className={styles.contactIcon} />
-                      <span dir="ltr">{country.phone}</span>
-                    </div>
-                  ) : null}
-                  {country.email ? (
-                    <div className={styles.contactRow}>
-                      <Icon name="mail" size={16} className={styles.contactIcon} />
-                      <span dir="ltr">{country.email}</span>
-                    </div>
-                  ) : null}
-                </div>
-              </div>
-            </Reveal>
+        <div className={styles.stage} style={stageStyle}>
+          {countries.map((country, index) => (
+            <PresenceTerritory
+              key={country.id}
+              country={country}
+              activeBadge={activeBadge}
+              index={index}
+            />
           ))}
         </div>
       </div>

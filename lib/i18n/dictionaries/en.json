@@ -181,7 +181,8 @@
     "faq": {
       "eyebrow": "FAQ",
       "title": "Frequently Asked Questions",
-      "description": "Clear answers to the most common questions about our distribution model, partner program, and solutions."
+      "description": "Clear answers to the most common questions about our distribution model, partner program, and solutions.",
+      "viewAll": "View all FAQs"
     }
   },
   "footer": {
