@@ -2,7 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { ButtonLink } from "@/components/ui/Button";
+import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { localizedPath, type Locale } from "@/lib/i18n/config";
 import type { NavItem } from "@/lib/navigation";
@@ -75,9 +75,9 @@ export function Header({
               label={labels.switchLanguage}
               className={styles.switcher}
             />
-            <ButtonLink href={ctaHref} className={styles.cta}>
+            <Button href={ctaHref} className={styles.cta}>
               {cta.label}
-            </ButtonLink>
+            </Button>
             <button
               ref={menuButtonRef}
               type="button"
@@ -109,9 +109,9 @@ export function Header({
         footer={
           <>
             <LanguageSwitcher locale={locale} label={labels.switchLanguage} />
-            <ButtonLink href={ctaHref} size="lg" icon="arrow">
+            <Button href={ctaHref} size="lg" iconEnd="arrow">
               {cta.label}
-            </ButtonLink>
+            </Button>
           </>
         }
       />

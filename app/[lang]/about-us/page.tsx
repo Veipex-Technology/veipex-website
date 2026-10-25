@@ -133,12 +133,12 @@ export default async function AboutUsPage({ params }: AboutPageProps) {
       />
 
       {/* 6. Our Team — leadership team members from ERPNext, with localized fallback data */}
-      <OurTeam
+      {/* <OurTeam
         eyebrow={p.team.eyebrow}
         title={p.team.title}
         description={p.team.description}
         team={team}
-      />
+      /> */}
 
       {/* Prominent Closing CTA Band */}
       <AboutCtaBand

@@ -64,6 +64,70 @@
   --duration: 300ms;
 }
 
+/* ==========================================================================
+   Buttons: every button token lives here (used by components/ui/Button.module.css)
+   ========================================================================== */
+:root {
+  /* Surfaces */
+  --btn-violet-start: #5b3fd0;
+  --btn-violet-end: #3b2a9e;
+  --btn-gradient-violet: linear-gradient(
+    135deg,
+    var(--btn-violet-start) 0%,
+    var(--btn-violet-end) 100%
+  );
+  --btn-navy: #12103a;
+  --btn-glass: rgb(255 255 255 / 0.62);
+  --btn-glass-blur: 12px;
+  --btn-highlight: rgb(255 255 255 / 0.28);
+  --btn-ghost-bg: rgb(255 255 255 / 0.14);
+  --btn-ghost-bg-hover: rgb(255 255 255 / 0.24);
+  --btn-ghost-border: rgb(255 255 255 / 0.4);
+  --btn-ghost-border-hover: rgb(255 255 255 / 0.7);
+
+  /* Light beam, glow and sheen */
+  --btn-beam-violet: #b9a8ff;
+  --btn-beam-cool: #9ed8ff;
+  --btn-beam-rest: 0.85;
+  --btn-orbit-speed: 5s;
+  --btn-hairline-rest: 0.7;
+  --btn-glow-violet: rgb(91 63 208 / 0.6);
+  --btn-dark-glow: rgb(70 90 220 / 0.5);
+  --btn-glow-light: rgb(255 255 255 / 0.45);
+  --btn-glow-rest: 0.55;
+  --btn-glow-hover: 1;
+  --btn-glow-press: 0.35;
+  --btn-sheen: rgb(255 255 255 / 0.5);
+  --btn-sheen-violet: rgb(91 63 208 / 0.14);
+
+  /* Text and focus */
+  --btn-link: #5b3fd0;
+  --btn-focus: #7b61ff;
+  --btn-focus-on-dark: #ffffff;
+
+  /* Shape and size */
+  --btn-radius: var(--radius-pill);
+  --btn-h-sm: 36px;
+  --btn-h-md: 44px;
+  --btn-h-lg: 52px;
+  --btn-px-sm: 1.125rem;
+  --btn-px-md: 1.5rem;
+  --btn-px-lg: 1.875rem;
+  --btn-fs-sm: 0.875rem;
+  --btn-fs-md: 0.9375rem;
+  --btn-fs-lg: 1rem;
+  --btn-tracking: 0.02em;
+  --btn-gap: 0.625rem;
+
+  /* Motion */
+  --btn-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --btn-duration: 380ms;
+  --btn-sheen-duration: 900ms;
+  --btn-press-scale: 0.97;
+  --btn-magnet-max: 6px;
+  --btn-magnet-range: 0.18;
+}
+
 @media (max-width: 560px) {
   :root {
     --header-height: 68px;

@@ -24,7 +24,11 @@ type UiIconName =
 export type IconName = ContentIconName | UiIconName;
 
 /** Icons that point "forward" and must mirror in RTL. */
-const DIRECTIONAL: ReadonlySet<IconName> = new Set(["arrow", "chevron"]);
+const DIRECTIONAL: ReadonlySet<IconName> = new Set([
+  "arrow",
+  "chevron",
+  "send",
+]);
 
 const paths: Record<IconName, React.ReactNode> = {
   chevronDown: <path d="m6 9 6 6 6-6" />,

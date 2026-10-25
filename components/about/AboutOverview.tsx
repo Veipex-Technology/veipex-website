@@ -301,7 +301,7 @@ export function AboutOverview({ locale, data }: AboutOverviewProps) {
           ))}
         </dl>
 
-        <div className={styles.demo}>
+        {/* <div className={styles.demo}>
           <DemoBanner
             locale={locale}
             title={data.demoTitle}
@@ -309,7 +309,7 @@ export function AboutOverview({ locale, data }: AboutOverviewProps) {
             ctaText={data.ctaText}
             ctaHref={data.ctaHref}
           />
-        </div>
+        </div> */}
       </div>
     </section>
   );

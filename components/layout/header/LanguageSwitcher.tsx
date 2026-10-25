@@ -22,13 +22,16 @@ export function LanguageSwitcher({
   const pathname = usePathname() ?? `/${locale}`;
   const hrefFor = (target: Locale) =>
     pathname.replace(new RegExp(`^/${locale}(?=/|$)`), `/${target}`);
+  const activeIndex = Math.max(0, locales.indexOf(locale));
 
   return (
     <div
       role="group"
       aria-label={label}
       className={`${styles.switcher} ${className ?? ""}`}
+      data-index={activeIndex}
     >
+      <span className={styles.thumb} aria-hidden="true" />
       {locales.map((target) => {
         const current = target === locale;
         return (
