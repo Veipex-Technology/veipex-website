@@ -47,9 +47,6 @@ type ERPPresence = {
 };
 
 export type QuoteAchievementsData = {
-  quote: string;
-  author: string;
-  authorTitle: string;
   stats: {
     value: number;
     prefix?: string;
@@ -272,10 +269,6 @@ const fallbackPresence: Record<Locale, PresenceCountry[]> = {
 
 const fallbackQuoteAchievements: Record<Locale, QuoteAchievementsData> = {
   en: {
-    quote:
-      "We redefine technology distribution for a smarter future — connecting global innovators with regional enterprises. Our commitment is to ensure regional organizations receive not just cutting-edge technology, but true engineering depth, dependable local compliance, and unwavering channel trust.",
-    author: "Executive Leadership Team",
-    authorTitle: "Veipex Technologies",
     stats: [
       { value: 250, suffix: "+", label: "Active Channel Partners" },
       { value: 15, suffix: "+", label: "Global Technology Innovators" },
@@ -286,10 +279,6 @@ const fallbackQuoteAchievements: Record<Locale, QuoteAchievementsData> = {
     ],
   },
   ar: {
-    quote:
-      "نعيد تعريف توزيع التكنولوجيا من أجل مستقبل أذكى — نربط المبتكرين العالميين بالمؤسسات الإقليمية. التزامنا هو تمكين المؤسسات الإقليمية ليس فقط من أحدث التقنيات، بل بعمق هندسي حقيقي، وامتثال محلي موثوق، وشراكة راسخة مبنية على الثقة المتبادلة.",
-    author: "فريق الإدارة التنفيذية",
-    authorTitle: "فايبيكس تكنولوجيز",
     stats: [
       { value: 250, suffix: "+", label: "شريك وموزع معتمد" },
       { value: 15, suffix: "+", label: "مبتكر ومصنّع تكنولوجي عالمي" },

@@ -106,13 +106,13 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
       />
 
       {/* 3. Get in touch with our solutions team — text + CTA button "Request a demo" */}
-      {/* <SolutionsCta
+      <SolutionsCta
         locale={lang}
         eyebrow={h.solutionsCta.eyebrow}
         title={h.solutionsCta.title}
         description={h.solutionsCta.description}
         cta={h.solutionsCta.cta}
-      /> */}
+      />
 
       {/* 6. Products — Sub-Item List cards from ERPNext-backed hierarchy */}
       <HomeProducts
