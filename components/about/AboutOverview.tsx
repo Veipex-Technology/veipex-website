@@ -18,7 +18,7 @@ export type AboutOverviewProps = {
   data: AboutOverviewData;
 };
 
-// TODO: replace placeholder values and labels with verified figures before launch.
+// replace placeholder values and labels with verified figures before launch.
 const STAT_PLACEHOLDERS: { value: string; label: Record<Locale, string> }[] = [
   { value: "04", label: { en: "Countries", ar: "دولة" } },
   { value: "50", label: { en: "Vendor partners", ar: "شريك تقني" } },

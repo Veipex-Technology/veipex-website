@@ -30,6 +30,7 @@
     "blog": "المدونة",
     "events": "الفعاليات",
     "faq": "الأسئلة الشائعة",
+    "ourTeam": "فريقنا",
     "contactUs": "اتصل بنا",
     "career": "الوظائف"
   },
@@ -494,6 +495,24 @@
       "bookDemo": "احجز عرضًا توضيحيًا",
       "contactUs": "تواصل مع فريق مهندسي الحلول"
     }
+  },
+  "ourTeam": {
+    "breadcrumbLabel": "مسار التنقل",
+    "breadcrumbHome": "الرئيسية",
+    "breadcrumbCurrent": "فريقنا",
+    "eyebrow": "فريقنا",
+    "titlePrefix": "فريق",
+    "titleHighlight": "الأشخاص",
+    "description": "تعرّف على الأشخاص الذين يقفون خلف فايبيكس تكنولوجيز.",
+    "memberLabel": "أعضاء",
+    "memberCount": "{count} أعضاء",
+    "searchLabel": "البحث عن أعضاء الفريق",
+    "searchPlaceholder": "ابحث بالاسم أو الدور",
+    "noResults": "لا يوجد أعضاء يطابقون بحثك.",
+    "empty": "دليل فريقنا فارغ حاليًا.",
+    "error": "تعذر تحميل دليل الفريق. يرجى المحاولة بعد قليل.",
+    "metadataTitle": "فريقنا",
+    "metadataDescription": "تعرّف على فريق فايبيكس تكنولوجيز."
   },
   "states": {
     "loading": "جارٍ التحميل…",
