@@ -33,7 +33,13 @@
    ========================================================================== */
 .inner {
   display: grid;
-  gap: 3rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(2.5rem, 4vw, 5rem);
+  align-items: center;
+}
+
+.content {
+  min-inline-size: 0;
 }
 
 .intro {
@@ -45,7 +51,78 @@
 
 .rail {
   position: relative;
+  margin-block-start: 2.5rem;
   min-inline-size: 0;
+}
+
+.imagePlaceholder {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  min-block-size: clamp(18rem, 42vw, 31rem);
+  padding: 2rem;
+  border: 1px dashed rgb(90 67 193 / 0.4);
+  border-radius: var(--radius-lg);
+  background:
+    linear-gradient(145deg, rgb(0 190 166 / 0.12), rgb(90 67 193 / 0.12)),
+    rgb(255 255 255 / 0.65);
+  color: var(--color-primary);
+  text-align: center;
+}
+
+.placeholderFrame {
+  position: relative;
+  display: block;
+  inline-size: min(100%, 15rem);
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border: 2px solid currentColor;
+  border-radius: var(--radius-md);
+  opacity: 0.7;
+}
+
+.placeholderFrame::before,
+.placeholderFrame::after,
+.placeholderMountain,
+.placeholderSun {
+  position: absolute;
+  content: "";
+}
+
+.placeholderFrame::before {
+  inset-inline: 12%;
+  inset-block-end: 14%;
+  block-size: 42%;
+  background: currentColor;
+  clip-path: polygon(0 100%, 38% 24%, 58% 58%, 72% 38%, 100% 100%);
+  opacity: 0.35;
+}
+
+.placeholderFrame::after {
+  inset-inline: 0;
+  inset-block-end: 0;
+  block-size: 45%;
+  background: currentColor;
+  clip-path: polygon(0 100%, 30% 45%, 52% 78%, 70% 30%, 100% 100%);
+  opacity: 0.2;
+}
+
+.placeholderSun {
+  inset-block-start: 18%;
+  inset-inline-end: 18%;
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.4;
+}
+
+.placeholderLabel {
+  margin-block-start: 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
 /* ==========================================================================
@@ -247,14 +324,17 @@ html[dir="rtl"] .progress {
    ========================================================================== */
 @media (min-width: 993px) {
   .inner {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    align-items: start;
+    grid-template-columns: minmax(0, 1fr) minmax(20rem, 0.9fr);
     gap: clamp(3rem, 2rem + 4vw, 6rem);
   }
 
   .intro {
-    position: sticky;
+    /* position: sticky; */
     inset-block-start: 7rem;
+  }
+
+  .rail {
+    margin-block-start: 3rem;
   }
 
   /* Dims inactive dividers; text keeps full contrast for AA. */
