@@ -8,7 +8,7 @@ const nextConfig: NextConfig = {
         protocol: "http",
         hostname: "v16.localhost",
         port: "8001",
-        pathname: "/**",
+        pathname: "/files/**",
       },
       { protocol: "https", hostname: "**.frappe.cloud" },
       { protocol: "https", hostname: "veipex.com" },
