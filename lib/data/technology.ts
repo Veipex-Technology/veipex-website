@@ -1,5 +1,9 @@
 import "server-only";
-import { getLocalizedList, isErpConfigured } from "@/lib/erpnext/client";
+import {
+  erpFileUrl,
+  getLocalizedList,
+  isErpConfigured,
+} from "@/lib/erpnext/client";
 import type { Locale } from "@/lib/i18n/config";
 import type {
   FrappeIconField,
@@ -117,9 +121,13 @@ export async function getHomeTechnologies(
         { limit: 4 },
         cache,
       );
-      if (records.length >= 4) {
+      if (records.length > 0) {
         return records.slice(0, 4).map((tech) => {
-          const slug = tech.name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+          const slug = tech.name
+            .toLowerCase()
+            .replace(/[^a-z0-9]+/g, "-")
+            .replace(/^-|-$/g, "");
+
           return {
             slug,
             title:
@@ -133,7 +141,7 @@ export async function getHomeTechnologies(
                 ? tech.description_ar || tech.description || ""
                 : tech.description || "",
             icon: tech.custom_icon || "chip",
-            image: tech.custom_image,
+            image: erpFileUrl(tech.custom_image),
             href: `/technologies/${slug}`,
           };
         });

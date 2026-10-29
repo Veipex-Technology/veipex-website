@@ -248,38 +248,67 @@ function pick<T>(source: Record<string, unknown>, keys: string[]): T {
 type ErpAttachment = {
   file_url?: string | null;
   url?: string | null;
+  image?: string | null;
+  attachment?: string | null;
 };
 
 /** Normalizes Frappe Attach/Attachment Gallery values into file paths. */
 function attachmentPaths(value: unknown): string[] {
   if (!value) return [];
   if (Array.isArray(value)) return value.flatMap(attachmentPaths);
+
   if (typeof value === "object") {
-    const attachment = value as ErpAttachment;
-    return attachmentPaths(attachment.file_url ?? attachment.url);
+    const a = value as ErpAttachment;
+    return attachmentPaths(a.file_url ?? a.url ?? a.image ?? a.attachment);
   }
   if (typeof value !== "string") return [];
 
   const text = value.trim();
   if (!text) return [];
+
+  // JSON string: '["/files/a.png"]' or '[{"file_url":"/files/a.png"}]'
   if (text.startsWith("[") || text.startsWith("{")) {
     try {
       return attachmentPaths(JSON.parse(text));
     } catch {
-      return [text];
+      // not valid JSON, fall through
     }
   }
-  return [text];
+
+  // Newline / semicolon separated, or commas followed by a new path
+  // (avoids breaking file names that contain a comma)
+  return text
+    .split(/[\n;]+|,\s*(?=\/|https?:\/\/)/)
+    .map((p) => p.trim())
+    .filter(Boolean);
+}
+
+/** Encodes spaces/special characters without double-encoding. */
+function safeEncodePath(path: string): string {
+  try {
+    return encodeURI(decodeURI(path));
+  } catch {
+    return encodeURI(path);
+  }
 }
 
 /** Turns an ERPNext file path into an absolute URL served by the Frappe site. */
 export function erpFileUrl(path?: unknown): string | null {
   const [filePath] = attachmentPaths(path);
   if (!filePath) return null;
-  const base = process.env.ERPNEXT_IMAGE_URL?.replace(/\/$/, "");
+
+  const base = (process.env.ERPNEXT_IMAGE_URL ?? process.env.ERPNEXT_URL)
+    ?.trim()
+    .replace(/\/$/, "");
   if (!base) return null;
-  const normalizedPath = filePath.replace(/^https?:\/\/[^/]+/, "");
-  return `${base}${normalizedPath.startsWith("/") ? "" : "/"}${normalizedPath}`;
+
+  // Strip any origin so the file is always served from the configured base
+  const normalizedPath = filePath.replace(/^https?:\/\/[^/]+/i, "");
+  const withSlash = normalizedPath.startsWith("/")
+    ? normalizedPath
+    : `/${normalizedPath}`;
+
+  return `${base}${safeEncodePath(withSlash)}`;
 }
 
 /** Turns a Frappe Attachment Gallery value into all absolute image URLs. */
