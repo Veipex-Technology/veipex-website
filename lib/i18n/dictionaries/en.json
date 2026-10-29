@@ -30,6 +30,7 @@
     "blog": "Blog",
     "events": "Events",
     "faq": "FAQ",
+    "ourTeam": "Our Team",
     "contactUs": "Contact Us",
     "career": "Career"
   },
@@ -494,6 +495,24 @@
       "bookDemo": "Book A Demo",
       "contactUs": "Contact Solutions Team"
     }
+  },
+  "ourTeam": {
+    "breadcrumbLabel": "Breadcrumb",
+    "breadcrumbHome": "Home",
+    "breadcrumbCurrent": "Our Team",
+    "eyebrow": "Our Team",
+    "titlePrefix": "The",
+    "titleHighlight": "People",
+    "description": "Meet the people behind Veipex Technologies.",
+    "memberLabel": "Members",
+    "memberCount": "{count} Members",
+    "searchLabel": "Search team members",
+    "searchPlaceholder": "Search by name or role",
+    "noResults": "No team members match your search.",
+    "empty": "Our team directory is currently empty.",
+    "error": "We could not load the team directory. Please try again shortly.",
+    "metadataTitle": "Our Team",
+    "metadataDescription": "Meet the Veipex Technologies team."
   },
   "states": {
     "loading": "Loading…",

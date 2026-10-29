@@ -50,6 +50,7 @@ export function resourceLinks(dict: Dictionary): NavLinkItem[] {
     { title: dict.resources.blog, href: "/blog", icon: "newspaper" },
     { title: dict.resources.events, href: "/events", icon: "calendar" },
     { title: dict.resources.faq, href: "/faq", icon: "help" },
+    { title: dict.resources.ourTeam, href: "/our-team", icon: "users" },
     { title: dict.resources.contactUs, href: routes.contact, icon: "mail" },
     { title: dict.resources.career, href: "/career", icon: "briefcase" },
   ];

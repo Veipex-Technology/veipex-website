@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useState, type FormEvent } from "react";
-import { Icon } from "@/components/ui/Icon";
+import { Button } from "@/components/ui/Button";
 import styles from "./NewsletterForm.module.css";
 
 type Labels = {
@@ -89,16 +89,15 @@ export function NewsletterForm({ labels }: { labels: Labels }) {
           aria-hidden="true"
           className={styles.honeypot}
         />
-        <button
+        <Button
           type="submit"
-          className={styles.button}
+          size="md"
+          iconEnd="send"
+          loading={status === "loading"}
           disabled={status === "loading"}
         >
-          <span>
-            {status === "loading" ? labels.subscribing : labels.subscribe}
-          </span>
-          <Icon name="send" size={18} className="icon-directional" />
-        </button>
+          {status === "loading" ? labels.subscribing : labels.subscribe}
+        </Button>
       </div>
       <p
         id={messageId}

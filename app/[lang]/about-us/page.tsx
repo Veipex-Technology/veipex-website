@@ -19,6 +19,7 @@ import { AboutPresence } from "@/components/about/AboutPresence";
 import { AboutQuoteAchievements } from "@/components/about/AboutQuoteAchievements";
 import { AboutMissionVision } from "@/components/about/AboutMissionVision";
 import { CoreValues } from "@/components/about/CoreValues";
+import { CeoMessage } from "@/components/about/CeoMessage";
 import { AboutSolutionsPortfolio } from "@/components/about/AboutSolutionsPortfolio";
 import { AboutCtaBand } from "@/components/about/AboutCtaBand";
 import { OurTeam } from "@/components/home/OurTeam";
@@ -107,7 +108,12 @@ export default async function AboutUsPage({ params }: AboutPageProps) {
       />
 
       {/* 5b. Core Values — standalone section, placeholder layout */}
-      {coreValuesItem ? <CoreValues item={coreValuesItem} /> : null}
+      {coreValuesItem ? (
+        <CoreValues item={coreValuesItem} locale={lang} />
+      ) : null}
+
+      {/* 5c. CEO Word — static bilingual message and optional local portrait */}
+      <CeoMessage locale={lang} />
 
       {/* 6. Solutions Portfolio — the enterprise technology layers supported by Veipex */}
       {/* <AboutSolutionsPortfolio
@@ -133,12 +139,12 @@ export default async function AboutUsPage({ params }: AboutPageProps) {
       />
 
       {/* 6. Our Team — leadership team members from ERPNext, with localized fallback data */}
-      <OurTeam
+      {/* <OurTeam
         eyebrow={p.team.eyebrow}
         title={p.team.title}
         description={p.team.description}
         team={team}
-      />
+      /> */}
 
       {/* Prominent Closing CTA Band */}
       <AboutCtaBand

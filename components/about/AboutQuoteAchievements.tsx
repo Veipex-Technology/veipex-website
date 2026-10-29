@@ -1,8 +1,8 @@
-import { Reveal } from "@/components/ui/Reveal";
-import { SectionHeading } from "@/components/ui/SectionHeading";
-import { StatCounter } from "@/components/ui/StatCounter";
 import type { QuoteAchievementsData } from "@/lib/data/about";
+import { CountUp } from "./CountUp";
 import styles from "./AboutQuoteAchievements.module.css";
+
+export const SHOW_HEADING = true;
 
 export type AboutQuoteAchievementsProps = {
   eyebrow: string;
@@ -15,50 +15,39 @@ export function AboutQuoteAchievements({
   title,
   data,
 }: AboutQuoteAchievementsProps) {
+  const headingId = "about-achievements-title";
+
   return (
-    <section className="section" aria-labelledby="about-achievements-title">
+    <section
+      className={`section ${styles.section}`}
+      aria-labelledby={SHOW_HEADING ? headingId : undefined}
+    >
       <div className="container">
-        <SectionHeading
-          id="about-achievements-title"
-          eyebrow={eyebrow}
-          title={title}
-        />
+        {SHOW_HEADING ? (
+          <header className={styles.heading}>
+            <span className="eyebrow">{eyebrow}</span>
+            <h2 id={headingId}>{title}</h2>
+          </header>
+        ) : null}
 
-        <div className={styles.wrapper}>
-          {/* Highlighted Executive Quote Block */}
-          <Reveal className={styles.quoteCard}>
-            <div className={styles.quoteMark} aria-hidden="true">
-              “
-            </div>
-            <blockquote className={styles.quoteText}>
-              <p>{data.quote}</p>
-            </blockquote>
-            <div className={styles.authorInfo}>
-              <div className={styles.authorAvatar} aria-hidden="true">
-                <span className={styles.avatarInitial}>V</span>
-              </div>
-              <div>
-                <cite className={styles.authorName}>{data.author}</cite>
-                <p className={styles.authorTitle}>{data.authorTitle}</p>
-              </div>
-            </div>
-          </Reveal>
+        <div className={styles.band}>
+          <ul className={styles.statsGrid}>
+            {data.stats.map((stat, idx) => {
+              const displayValue = `${stat.prefix ?? ""}${stat.value.toLocaleString(
+                "en-US",
+              )}${stat.suffix ?? ""}`;
 
-          {/* Animated Stats Counter Block */}
-          <div className={styles.statsCard}>
-            <div className={styles.statsGrid}>
-              {data.stats.map((stat, idx) => (
-                <Reveal key={idx} delay={idx * 70} className={styles.statBox}>
-                  <StatCounter
-                    value={stat.value}
-                    prefix={stat.prefix}
-                    suffix={stat.suffix}
+              return (
+                <li key={`${stat.label}-${idx}`} className={styles.statBox}>
+                  <CountUp
+                    displayValue={displayValue}
                     label={stat.label}
+                    delay={idx * 120}
                   />
-                </Reveal>
-              ))}
-            </div>
-          </div>
+                </li>
+              );
+            })}
+          </ul>
         </div>
       </div>
     </section>

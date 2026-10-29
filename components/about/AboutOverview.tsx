@@ -18,7 +18,7 @@ export type AboutOverviewProps = {
   data: AboutOverviewData;
 };
 
-// TODO: replace placeholder values and labels with verified figures before launch.
+// replace placeholder values and labels with verified figures before launch.
 const STAT_PLACEHOLDERS: { value: string; label: Record<Locale, string> }[] = [
   { value: "04", label: { en: "Countries", ar: "دولة" } },
   { value: "50", label: { en: "Vendor partners", ar: "شريك تقني" } },
@@ -301,7 +301,7 @@ export function AboutOverview({ locale, data }: AboutOverviewProps) {
           ))}
         </dl>
 
-        <div className={styles.demo}>
+        {/* <div className={styles.demo}>
           <DemoBanner
             locale={locale}
             title={data.demoTitle}
@@ -309,7 +309,7 @@ export function AboutOverview({ locale, data }: AboutOverviewProps) {
             ctaText={data.ctaText}
             ctaHref={data.ctaHref}
           />
-        </div>
+        </div> */}
       </div>
     </section>
   );

@@ -21,10 +21,7 @@ export function AboutCtaBand({
   contactUsLabel,
 }: AboutCtaBandProps) {
   return (
-    <section
-      className={`section ${styles.section}`}
-      aria-labelledby="about-cta-title"
-    >
+    <section className={` ${styles.section}`} aria-labelledby="about-cta-title">
       <div className="container">
         <Reveal className={styles.band}>
           <div className={styles.copy}>
@@ -37,7 +34,7 @@ export function AboutCtaBand({
           <div className={styles.actions}>
             <ButtonLink
               href={localizedPath(locale, "/request-demo")}
-              variant="light"
+              variant="primary"
               size="lg"
               icon="arrow"
             >
@@ -45,7 +42,7 @@ export function AboutCtaBand({
             </ButtonLink>
             <ButtonLink
               href={localizedPath(locale, "/contact-us")}
-              variant="ghost"
+              variant="secondary"
               size="lg"
             >
               {contactUsLabel}

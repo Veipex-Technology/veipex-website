@@ -1,150 +1,468 @@
+/* Tokens live in app/globals.css under "Buttons". */
+
+@property --btn-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+/* ---------- Base ---------- */
 .button {
+  --btn-mx: 0px;
+  --btn-my: 0px;
+  --btn-scale: 1;
+  --btn-dir: 1;
+  --btn-origin: 0 50%;
+
+  position: relative;
+  isolation: isolate;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.625rem;
-  border: 1.5px solid transparent;
-  border-radius: var(--radius-pill);
+  block-size: var(--btn-h);
+  margin: 0;
+  padding-inline: var(--btn-px);
+  border: 0;
+  border-radius: var(--btn-radius);
+  background: none;
+  color: inherit;
   font-family: inherit;
+  font-size: var(--btn-fs);
   font-weight: 600;
+  letter-spacing: var(--btn-tracking);
   line-height: 1;
   white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transform: translate3d(var(--btn-mx), var(--btn-my), 0)
+    scale(var(--btn-scale));
   transition:
-    translate var(--duration) var(--ease-out),
-    box-shadow var(--duration) var(--ease-out),
-    background-color var(--duration) var(--ease-out),
-    color var(--duration) var(--ease-out),
-    border-color var(--duration) var(--ease-out),
-    opacity var(--duration) var(--ease-out);
+    transform var(--btn-duration) var(--btn-ease),
+    background-color var(--btn-duration) var(--btn-ease),
+    border-color var(--btn-duration) var(--btn-ease),
+    color var(--btn-duration) var(--btn-ease),
+    opacity var(--btn-duration) var(--btn-ease);
 }
 
+:global([dir="rtl"]) .button {
+  --btn-dir: -1;
+  --btn-origin: 100% 50%;
+}
+
+/* ---------- Sizes ---------- */
 .sm {
-  padding: 0.5625rem 1.125rem;
-  font-size: 0.875rem;
+  --btn-h: var(--btn-h-sm);
+  --btn-px: var(--btn-px-sm);
+  --btn-fs: var(--btn-fs-sm);
 }
 
 .md {
-  padding: 0.8125rem 1.5rem;
-  font-size: 0.9375rem;
+  --btn-h: var(--btn-h-md);
+  --btn-px: var(--btn-px-md);
+  --btn-fs: var(--btn-fs-md);
 }
 
 .lg {
-  padding: 1rem 1.875rem;
-  font-size: 1rem;
+  --btn-h: var(--btn-h-lg);
+  --btn-px: var(--btn-px-lg);
+  --btn-fs: var(--btn-fs-lg);
 }
 
 .fullWidth {
   inline-size: 100%;
 }
 
-.button:hover {
-  translate: 0 -2px;
-}
-
-.button:disabled,
-.button[aria-disabled="true"] {
-  cursor: not-allowed;
-  opacity: 0.6;
-  translate: none;
-}
-
-.icon {
-  flex-shrink: 0;
-  transition: translate var(--duration) var(--ease-out);
-}
-
-.trailing {
-  order: 1;
-}
-
-.button:hover:not(:disabled) .trailing {
-  translate: 4px 0;
-}
-
-:global([dir="rtl"]) .button:hover:not(:disabled) .trailing {
-  translate: -4px 0;
-}
-
-.button:hover:not(:disabled) .leading {
-  translate: -3px 0;
-}
-
-:global([dir="rtl"]) .button:hover:not(:disabled) .leading {
-  translate: 3px 0;
-}
-
-.spinner {
-  inline-size: 1em;
-  block-size: 1em;
-  border: 2px solid currentColor;
-  border-inline-end-color: transparent;
-  border-radius: 50%;
-  opacity: 0.9;
-  animation: spin 700ms linear infinite;
-}
-
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
+/* 44px minimum tap target on touch, whatever the size */
+@media (pointer: coarse) {
+  .button {
+    min-block-size: 44px;
   }
 }
 
-/* ---------- Variants ---------- */
+.button:focus-visible {
+  outline: 2px solid var(--btn-focus);
+  outline-offset: 2px;
+}
+
+/* ---------- Shared layers ---------- */
+.content {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--btn-gap);
+}
+
+.label {
+  position: relative;
+}
+
+.iconStart,
+.iconEnd {
+  flex-shrink: 0;
+  transition: translate var(--btn-duration) var(--btn-ease);
+}
+
+/* Clipped sheen layer, sits behind the label */
+.fx {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.sheen {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 30%,
+    var(--btn-sheen-color) 50%,
+    transparent 70%
+  );
+  transform: translateX(calc(var(--btn-dir) * -130%));
+}
+
+.spinner {
+  flex-shrink: 0;
+  inline-size: 18px;
+  block-size: 18px;
+  border: 2px solid currentColor;
+  border-inline-end-color: transparent;
+  border-radius: 50%;
+  animation: btn-spin 700ms linear infinite;
+}
+
+/* ---------- Primary: violet energy core ---------- */
 .primary {
-  background: var(--gradient-brand);
-  background-size: 150% 100%;
+  --btn-beam: var(--btn-beam-violet);
+  --btn-glow: var(--btn-glow-violet);
+  --btn-sheen-color: var(--btn-sheen);
+
+  background: var(--btn-gradient-violet);
   color: #fff;
-  box-shadow: var(--shadow-md);
+  box-shadow: inset 0 1px 0 var(--btn-highlight);
 }
 
-.primary:hover:not(:disabled) {
-  background-position: 100% 0;
-  box-shadow: var(--shadow-lg);
-}
+/* ---------- Dark: navy surface for light sections ---------- */
+.dark {
+  --btn-beam: var(--btn-beam-cool);
+  --btn-glow: var(--btn-dark-glow);
+  --btn-sheen-color: var(--btn-sheen);
 
-.secondary {
-  background: transparent;
-  border-color: var(--color-primary);
-  color: var(--color-primary);
-}
-
-.secondary:hover:not(:disabled) {
-  background: var(--color-primary);
+  background: var(--btn-navy);
   color: #fff;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12);
 }
 
-.text {
-  padding-inline: 0.25rem;
-  border-radius: var(--radius-sm);
-  background: transparent;
-  color: var(--color-primary);
-}
-
-.text:hover:not(:disabled) {
-  color: var(--color-primary-700);
-  translate: none;
-}
-
-.text:hover:not(:disabled) .trailing {
-  translate: 4px 0;
-}
-
-/* On brand-colored / dark surfaces (e.g. the home CTA band) */
-.ghost {
-  background: rgb(255 255 255 / 0.14);
-  border-color: rgb(255 255 255 / 0.4);
-  color: #fff;
-}
-
-.ghost:hover:not(:disabled) {
-  background: rgb(255 255 255 / 0.24);
-}
-
+/* ---------- Light: white pill for dark or brand sections ---------- */
 .light {
+  --btn-glow: var(--btn-glow-light);
+  --btn-sheen-color: var(--btn-sheen-violet);
+  --btn-focus: var(--btn-focus-on-dark);
+
   background: #fff;
-  color: var(--color-primary);
+  color: var(--btn-link);
+  box-shadow: inset 0 -1px 0 rgb(22 19 58 / 0.06);
 }
 
-.light:hover:not(:disabled) {
-  box-shadow: 0 12px 30px -10px rgb(0 0 0 / 0.3);
+/* Orbiting beam border (static gradient where @property is unsupported) */
+.primary::before,
+.dark::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1.5px;
+  border-radius: inherit;
+  background: conic-gradient(
+    from var(--btn-angle, 0deg),
+    transparent 0deg,
+    var(--btn-beam) 50deg,
+    transparent 100deg
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  opacity: var(--btn-beam-rest);
+  pointer-events: none;
+  animation: btn-orbit var(--btn-orbit-speed) linear infinite;
+  transition: opacity var(--btn-duration) var(--btn-ease);
+}
+
+/* Soft glow below the surface; opacity is animated, never box-shadow */
+.primary::after,
+.dark::after,
+.light::after {
+  content: "";
+  position: absolute;
+  inset-inline: 12%;
+  inset-block: 100% -70%;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--btn-glow), transparent);
+  opacity: var(--btn-glow-rest);
+  transform: none;
+  pointer-events: none;
+  transition:
+    opacity var(--btn-duration) var(--btn-ease),
+    transform var(--btn-duration) var(--btn-ease);
+}
+
+/* ---------- Secondary: glass with violet hairline ---------- */
+.secondary {
+  --btn-sheen-color: var(--btn-sheen-violet);
+
+  overflow: hidden;
+  background: var(--btn-glass);
+  color: var(--btn-violet-start);
+  -webkit-backdrop-filter: blur(var(--btn-glass-blur));
+  backdrop-filter: blur(var(--btn-glass-blur));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.7);
+}
+
+.secondary::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, var(--btn-violet-start), transparent 75%);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  opacity: var(--btn-hairline-rest);
+  pointer-events: none;
+  transition: opacity var(--btn-duration) var(--btn-ease);
+}
+
+/* Violet fill that rises from the bottom edge */
+.secondary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--btn-gradient-violet);
+  opacity: 0;
+  transform: scaleY(0);
+  transform-origin: 50% 100%;
+  pointer-events: none;
+  transition:
+    transform var(--btn-duration) var(--btn-ease),
+    opacity var(--btn-duration) var(--btn-ease);
+}
+
+/* ---------- Ghost: translucent glass for dark or brand surfaces ---------- */
+.ghost {
+  --btn-sheen-color: rgb(255 255 255 / 0.3);
+  --btn-focus: var(--btn-focus-on-dark);
+
+  border: 1.5px solid var(--btn-ghost-border);
+  background: var(--btn-ghost-bg);
+  color: #fff;
+}
+
+/* ---------- Link: no background, underline draws from the start edge ---------- */
+.link {
+  padding-inline: 0.125rem;
+  border-radius: 6px;
+  background: none;
+  color: var(--btn-link);
+}
+
+.link .fx {
+  display: none;
+}
+
+.link .label::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: -0.3em;
+  block-size: 1.5px;
+  border-radius: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: var(--btn-origin);
+  transition: transform var(--btn-duration) var(--btn-ease);
+}
+
+.link .iconEnd {
+  opacity: 0;
+  translate: calc(var(--btn-dir) * -6px) 0;
+}
+
+/* ---------- Hover (mouse and pen only) ---------- */
+@media (hover: hover) {
+  .button:not([data-inactive]):hover .iconEnd {
+    translate: calc(var(--btn-dir) * 4px) 0;
+  }
+
+  .primary:not([data-inactive]):hover::before,
+  .dark:not([data-inactive]):hover::before {
+    opacity: 1;
+  }
+
+  .primary:not([data-inactive]):hover::after,
+  .dark:not([data-inactive]):hover::after,
+  .light:not([data-inactive]):hover::after {
+    opacity: var(--btn-glow-hover);
+  }
+
+  .primary:not([data-inactive]):hover .sheen,
+  .dark:not([data-inactive]):hover .sheen {
+    animation: btn-sheen var(--btn-sheen-duration) var(--btn-ease) 1;
+  }
+
+  .ghost:not([data-inactive]):hover {
+    border-color: var(--btn-ghost-border-hover);
+    background: var(--btn-ghost-bg-hover);
+  }
+
+  .secondary:not([data-inactive]):hover {
+    color: #fff;
+  }
+
+  .secondary:not([data-inactive]):hover::before {
+    opacity: 1;
+  }
+
+  .secondary:not([data-inactive]):hover::after {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+
+  .link:not([data-inactive]):hover .label::after {
+    transform: scaleX(1);
+  }
+
+  .link:not([data-inactive]):hover .iconEnd {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+/* ---------- Press (touch and mouse, uses :active instead of hover) ---------- */
+.button:not([data-inactive]):active {
+  --btn-scale: var(--btn-press-scale);
+}
+
+.primary:not([data-inactive]):active::after,
+.dark:not([data-inactive]):active::after,
+.light:not([data-inactive]):active::after {
+  opacity: var(--btn-glow-press);
+  transform: scale(0.86);
+}
+
+.secondary:not([data-inactive]):active {
+  color: #fff;
+}
+
+.secondary:not([data-inactive]):active::after {
+  opacity: 1;
+  transform: scaleY(1);
+}
+
+/* ---------- Disabled and loading ---------- */
+.button:is(:disabled, [aria-disabled="true"]) {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.primary:is(:disabled, [aria-disabled="true"])::before,
+.primary:is(:disabled, [aria-disabled="true"])::after,
+.dark:is(:disabled, [aria-disabled="true"])::before,
+.dark:is(:disabled, [aria-disabled="true"])::after,
+.light:is(:disabled, [aria-disabled="true"])::after {
+  opacity: 0;
+}
+
+.button[aria-busy="true"] {
+  cursor: progress;
+}
+
+.button[aria-busy="true"] .sheen {
+  animation: btn-sheen 1.6s var(--btn-ease) infinite;
+}
+
+/* ---------- Reduced motion: keep color transitions only ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transform: none;
+  }
+
+  .primary::before,
+  .dark::before {
+    animation: none;
+  }
+
+  .primary::after,
+  .dark::after,
+  .light::after,
+  .primary:not([data-inactive]):active::after,
+  .dark:not([data-inactive]):active::after,
+  .light:not([data-inactive]):active::after {
+    transform: none !important;
+  }
+
+  .sheen {
+    animation: none !important;
+  }
+
+  .iconStart,
+  .iconEnd,
+  .link .iconEnd {
+    translate: none !important;
+  }
+
+  .link .label::after,
+  .secondary::after {
+    transition: opacity var(--btn-duration) var(--btn-ease);
+  }
+
+  .secondary::after {
+    transform: none !important;
+  }
+
+  .spinner {
+    animation: btn-spin 1.6s linear infinite !important;
+  }
+}
+
+@keyframes btn-orbit {
+  from {
+    --btn-angle: 0deg;
+  }
+
+  to {
+    --btn-angle: 360deg;
+  }
+}
+
+@keyframes btn-sheen {
+  from {
+    transform: translateX(calc(var(--btn-dir) * -130%));
+  }
+
+  to {
+    transform: translateX(calc(var(--btn-dir) * 130%));
+  }
+}
+
+@keyframes btn-spin {
+  to {
+    transform: rotate(360deg);
+  }
 }
