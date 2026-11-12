@@ -2,7 +2,6 @@ import { ButtonLink } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
 import { localizedPath, type Locale } from "@/lib/i18n/config";
 import styles from "./WhoWeAre.module.css";
-import heroImg from "@/public/images/about.jpg";
 
 export type WhoWeAreProps = {
   locale: Locale;
@@ -31,7 +30,7 @@ export function WhoWeAre({
   p2,
   cta,
   imageAlt,
-  image = "/images/about.jpg",
+  image = "/images/second-section-home.jpeg",
 }: WhoWeAreProps) {
   return (
     <section className="section" aria-labelledby="who-we-are-title">

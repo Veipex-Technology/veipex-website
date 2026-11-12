@@ -7,6 +7,7 @@ import { getTechnologyCatalog } from "@/lib/data/technology";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
 import { isLocale, localizedPath } from "@/lib/i18n/config";
 import styles from "./page.module.css";
+import { getErpImageUrl } from "@/lib/erpnext/erp-image";
 
 type TechnologiesPageProps = {
   params: Promise<{ lang: string }>;
@@ -78,7 +79,7 @@ export default async function TechnologiesPage({
                     key={technology.name}
                     title={technology.technology_category || technology.name}
                     description={technology.description || undefined}
-                    image={erpFileUrl(technology.custom_image)}
+                    image={getErpImageUrl(technology.custom_image)}
                     icon="chip"
                     unoptimizedImage
                     href={localizedPath(lang, `/technologies/${slug}`)}

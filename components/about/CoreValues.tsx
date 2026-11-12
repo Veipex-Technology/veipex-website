@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type CSSProperties } from "react";
+import Image from "next/image";
 import { Icon, type IconName } from "@/components/ui/Icon";
 import type { MissionVisionValueItem } from "@/lib/data/about";
 import type { Locale } from "@/lib/i18n/config";
@@ -125,22 +126,14 @@ export function CoreValues({ item, locale }: CoreValuesProps) {
           </div>
         </div>
 
-        <div
-          className={styles.imagePlaceholder}
-          role="img"
-          aria-label={
-            locale === "ar"
-              ? "عنصر نائب للصورة لقيمنا"
-              : "Image placeholder for our values"
-          }
-        >
-          <span className={styles.placeholderFrame} aria-hidden="true">
-            <span className={styles.placeholderMountain} />
-            <span className={styles.placeholderSun} />
-          </span>
-          <span className={styles.placeholderLabel}>
-            {locale === "ar" ? "مساحة الصورة" : "Image placeholder"}
-          </span>
+        <div className={styles.imageContainer}>
+          <Image
+            src="/images/about-us-page.jpeg"
+            alt="Veipex company values and culture"
+            fill
+            sizes="(max-width: 992px) 100vw, 45vw"
+            className={styles.image}
+          />
         </div>
       </div>
     </section>
