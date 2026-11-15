@@ -209,40 +209,97 @@ export async function getHomeSubItemLists(
 ): Promise<ProductSubItemList[]> {
   if (isErpConfigured()) {
     try {
-      const records = await getLocalizedList<SubItemList>(
-        "Sub Item List",
-        locale,
-        [
-          "name",
-          "sub_item_category",
-          "assigned_to_item",
-          "description",
-          "page_header",
-          "page_subtitle",
-          "cover_image",
-          "page_description",
-          "image",
-          "custom_icon",
-        ],
-        { limit: 6 },
-        cache,
-      );
+      const [products, items, records] = await Promise.all([
+        getLocalizedList<Product>(
+          "Products",
+          locale,
+          ["name", "product_category"],
+          {},
+          cache,
+        ),
+
+        getLocalizedList<ProductItem>(
+          "Items",
+          locale,
+          ["name", "item_category", "assigned_to_product"],
+          {},
+          cache,
+        ),
+
+        getLocalizedList<SubItemList>(
+          "Sub Item List",
+          locale,
+          [
+            "name",
+            "sub_item_category",
+            "assigned_to_item",
+            "description",
+            "page_header",
+            "page_subtitle",
+            "cover_image",
+            "page_description",
+            "image",
+            "custom_icon",
+          ],
+          { limit: 6 },
+          cache,
+        ),
+      ]);
+
       if (records.length > 0) {
-        return records.map((item) => {
-          const slug = item.name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
-          return {
-            slug,
-            title: item.page_header || item.sub_item_category || item.name,
-            category: item.assigned_to_item || item.sub_item_category,
-            description: item.description || item.page_description || "",
-            image: item.cover_image || null,
-            icon: item.custom_icon || "layers",
-            href: `/products/${slug}`,
-          };
+        const mapped = records.flatMap((subItemList) => {
+          // Find the parent Item
+          const parentItem = items.find(
+            (item) => item.name === subItemList.assigned_to_item,
+          );
+
+          if (!parentItem) return [];
+
+          // Find the parent Product
+          const parentProduct = products.find(
+            (product) => product.name === parentItem.assigned_to_product,
+          );
+
+          if (!parentProduct) return [];
+
+          // Generate all three hierarchical slugs
+          const categorySlug = slugify(parentProduct.name);
+          const itemSlug = slugify(parentItem.name);
+          const subItemSlug = slugify(subItemList.name);
+
+          return [
+            {
+              slug: subItemSlug,
+
+              title:
+                subItemList.page_header ||
+                subItemList.sub_item_category ||
+                subItemList.name,
+
+              category:
+                parentItem.item_category ||
+                parentProduct.product_category ||
+                "",
+
+              description:
+                subItemList.description || subItemList.page_description || "",
+
+              image: subItemList.cover_image || null,
+
+              icon: subItemList.custom_icon || "layers",
+
+              // Complete hierarchical URL
+              href: `/products/${categorySlug}/${itemSlug}/${subItemSlug}`,
+            },
+          ];
         });
+
+        if (mapped.length > 0) {
+          return mapped;
+        }
       }
-    } catch {
-      // Fallback
+    } catch (error) {
+      console.error("Failed to fetch homepage product lists:", error);
     }
   }
 

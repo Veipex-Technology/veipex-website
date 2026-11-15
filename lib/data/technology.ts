@@ -13,11 +13,22 @@ import type {
 
 export type Technology = FrappeIconField & {
   name: string;
+  title?: string | null;
+  label?: string | null;
   technology_category: string | null;
   description: string | null;
   description_ar: string | null;
   technology_category_ar: string | null;
+  image?: string | null;
   custom_image: string | null;
+  features?: TechnologyFeature[] | null;
+};
+
+export type TechnologyFeature = {
+  title?: string | null;
+  label?: string | null;
+  feature?: string | null;
+  description?: string | null;
 };
 
 export type TechnologyItem = FrappeIconField & {
@@ -161,11 +172,15 @@ export async function getTechnologyCatalog(locale: Locale) {
       locale,
       [
         "name",
+        "title",
+        "label",
         "technology_category",
         "description",
         "description_ar",
+        "image",
         "custom_image",
         "custom_icon",
+        "features",
       ],
       {},
       cache,
