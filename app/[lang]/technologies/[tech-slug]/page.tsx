@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import type { CSSProperties } from "react";
 import { notFound } from "next/navigation";
-import { Card } from "@/components/ui/Card";
 import { ButtonLink } from "@/components/ui/Button";
 import { getTechnologyPageData } from "@/lib/data/technology";
 import { erpFileUrl } from "@/lib/erpnext/client";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
 import { isLocale, localizedPath } from "@/lib/i18n/config";
+import { TechnologyStackCard } from "./TechnologyStackCard";
 import styles from "./page.module.css";
 
 type TechnologyPageProps = {
@@ -83,7 +83,7 @@ export default async function TechnologyPage({ params }: TechnologyPageProps) {
       </header>
 
       <section
-        className="section section--alt"
+        className={`section section--alt ${styles.itemsSection}`}
         aria-labelledby="technology-items-title"
       >
         <div className="container">
@@ -98,14 +98,14 @@ export default async function TechnologyPage({ params }: TechnologyPageProps) {
           {page.items.length > 0 ? (
             <ul role="list" className={styles.grid}>
               {page.items.map((item, index) => (
-                <Card
+                <TechnologyStackCard
                   key={item.name}
+                  index={index}
+                  isLast={index === page.items.length - 1}
+                  isRtl={lang === "ar"}
                   title={item.technology_item_name || item.name}
-                  description={item.description || undefined}
+                  description={item.description}
                   image={erpFileUrl(item.custom_image)}
-                  unoptimizedImage
-                  delay={index * 70}
-                  className={styles.technologyCard}
                 />
               ))}
             </ul>
