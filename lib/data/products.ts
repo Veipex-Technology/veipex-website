@@ -1,16 +1,23 @@
 import "server-only";
+
 import {
   erpFileUrl,
   getList,
   getLocalizedList,
   isErpConfigured,
 } from "@/lib/erpnext/client";
+
 import type { Locale } from "@/lib/i18n/config";
+
 import type {
   FrappeIconField,
   MenuNode,
   ProductSubItemList,
 } from "@/lib/content/types";
+
+// ============================================================
+// TYPES
+// ============================================================
 
 export type Product = FrappeIconField & {
   name: string;
@@ -44,6 +51,10 @@ export type SubItem = FrappeIconField & {
   name: string;
   sub_item_name: string | null;
   assigned_to_sub_item_list: string | null;
+
+  // Link to Series Sub Item DocType
+  assigned_to_series_number: string | null;
+
   description: string | null;
   summarize_features: string | null;
   key_feature: string | null;
@@ -52,9 +63,17 @@ export type SubItem = FrappeIconField & {
   paner_of_page: string | null;
 };
 
+export type SeriesSubItem = {
+  name: string;
+};
+
 type FrappeFile = {
   file_url: string | null;
 };
+
+// ============================================================
+// HELPERS
+// ============================================================
 
 const cache = { tags: ["products"] };
 
@@ -65,6 +84,10 @@ const slugify = (value: string) =>
     .replace(/^-|-$/g, "");
 
 export const productSlug = slugify;
+
+// ============================================================
+// SUB ITEM GALLERY
+// ============================================================
 
 async function getSubItemGallery(name: string): Promise<string[]> {
   if (!isErpConfigured()) return [];
@@ -83,11 +106,16 @@ async function getSubItemGallery(name: string): Promise<string[]> {
       },
       cache,
     );
+
     return files.flatMap((file) => (file.file_url ? [file.file_url] : []));
   } catch {
     return [];
   }
 }
+
+// ============================================================
+// HOMEPAGE FALLBACK DATA
+// ============================================================
 
 const fallbackHomeSubItemLists: Record<Locale, ProductSubItemList[]> = {
   en: [
@@ -146,6 +174,7 @@ const fallbackHomeSubItemLists: Record<Locale, ProductSubItemList[]> = {
       href: "/products/enterprise-custom-apps",
     },
   ],
+
   ar: [
     {
       slug: "next-gen-firewalls",
@@ -204,6 +233,12 @@ const fallbackHomeSubItemLists: Record<Locale, ProductSubItemList[]> = {
   ],
 };
 
+// ============================================================
+// HOMEPAGE SUB ITEM LISTS
+// Builds hierarchical URLs:
+// /products/category/item/sub-item-list
+// ============================================================
+
 export async function getHomeSubItemLists(
   locale: Locale,
 ): Promise<ProductSubItemList[]> {
@@ -248,21 +283,18 @@ export async function getHomeSubItemLists(
 
       if (records.length > 0) {
         const mapped = records.flatMap((subItemList) => {
-          // Find the parent Item
           const parentItem = items.find(
             (item) => item.name === subItemList.assigned_to_item,
           );
 
           if (!parentItem) return [];
 
-          // Find the parent Product
           const parentProduct = products.find(
             (product) => product.name === parentItem.assigned_to_product,
           );
 
           if (!parentProduct) return [];
 
-          // Generate all three hierarchical slugs
           const categorySlug = slugify(parentProduct.name);
           const itemSlug = slugify(parentItem.name);
           const subItemSlug = slugify(subItemList.name);
@@ -288,7 +320,6 @@ export async function getHomeSubItemLists(
 
               icon: subItemList.custom_icon || "layers",
 
-              // Complete hierarchical URL
               href: `/products/${categorySlug}/${itemSlug}/${subItemSlug}`,
             },
           ];
@@ -306,8 +337,12 @@ export async function getHomeSubItemLists(
   return fallbackHomeSubItemLists[locale];
 }
 
+// ============================================================
+// PRODUCT CATALOG
+// ============================================================
+
 export async function getProductCatalog(locale: Locale) {
-  const [products, items, subItemLists, subItems] = await Promise.all([
+  const [products, items, subItemLists, subItems, series] = await Promise.all([
     getLocalizedList<Product>(
       "Products",
       locale,
@@ -315,6 +350,7 @@ export async function getProductCatalog(locale: Locale) {
       {},
       cache,
     ),
+
     getLocalizedList<ProductItem>(
       "Items",
       locale,
@@ -329,6 +365,7 @@ export async function getProductCatalog(locale: Locale) {
       {},
       cache,
     ),
+
     getLocalizedList<SubItemList>(
       "Sub Item List",
       locale,
@@ -340,14 +377,15 @@ export async function getProductCatalog(locale: Locale) {
         "page_header",
         "page_subtitle",
         "cover_image",
-        "page_description",
         "image",
         "short_description",
+        "page_description",
         "custom_icon",
       ],
       {},
       cache,
     ),
+
     getLocalizedList<SubItem>(
       "Sub Item",
       locale,
@@ -355,6 +393,7 @@ export async function getProductCatalog(locale: Locale) {
         "name",
         "sub_item_name",
         "assigned_to_sub_item_list",
+        "assigned_to_series_number",
         "description",
         "summarize_features",
         "key_feature",
@@ -366,10 +405,33 @@ export async function getProductCatalog(locale: Locale) {
       {},
       cache,
     ),
+
+    // Series Sub Item is optional for the page: if it fails, the series
+    // filter is simply hidden instead of breaking the whole catalog.
+    getLocalizedList<SeriesSubItem>(
+      "Series Sub Item",
+      locale,
+      ["name"],
+      {},
+      cache,
+    ).catch((error): SeriesSubItem[] => {
+      console.error("Failed to fetch Series Sub Item:", error);
+      return [];
+    }),
   ]);
 
-  return { products, items, subItemLists, subItems };
+  return {
+    products,
+    items,
+    subItemLists,
+    subItems,
+    series,
+  };
 }
+
+// ============================================================
+// PRODUCT MENU
+// ============================================================
 
 /** Builds the three-level Product Category -> Item -> Sub-Item menu from ERPNext records. */
 export async function getProductMenuFromErp(
@@ -382,6 +444,7 @@ export async function getProductMenuFromErp(
     title: product.product_category || product.name,
     image: erpFileUrl(product.image),
     icon: product.custom_icon,
+
     children: items
       .filter((item) => item.assigned_to_product === product.name)
       .map((item) => ({
@@ -389,37 +452,53 @@ export async function getProductMenuFromErp(
         title: item.item_category || item.name,
         image: erpFileUrl(item.image),
         icon: item.custom_icon,
+
         children: subItemLists
           .filter((subItem) => subItem.assigned_to_item === item.name)
           .map((subItem) => ({
             slug: slugify(subItem.name),
+
             title:
               subItem.page_header || subItem.sub_item_category || subItem.name,
+
             description: subItem.short_description,
+
             image: erpFileUrl(subItem.image || subItem.cover_image),
+
             icon: subItem.custom_icon,
           })),
       })),
   }));
 }
 
+// ============================================================
+// SUB ITEM LIST PAGE DATA
+// ============================================================
+
 export async function getSubItemListPageData(
   locale: Locale,
   subItemListSlug: string,
 ) {
   const catalog = await getProductCatalog(locale);
+
   const list = catalog.subItemLists.find(
     (item) => slugify(item.name) === subItemListSlug,
   );
+
   if (!list) return null;
 
   return {
     list,
+
     items: catalog.subItems.filter(
       (item) => item.assigned_to_sub_item_list === list.name,
     ),
   };
 }
+
+// ============================================================
+// SUB ITEM PAGE DATA
+// ============================================================
 
 export async function getSubItemPageData(
   locale: Locale,
@@ -427,15 +506,24 @@ export async function getSubItemPageData(
   subItemSlug: string,
 ) {
   const page = await getSubItemListPageData(locale, subItemListSlug);
+
   if (!page) return null;
 
   const item = page.items.find(
     (subItem) => slugify(subItem.sub_item_name || subItem.name) === subItemSlug,
   );
+
   if (!item) return null;
 
-  return { ...page, item };
+  return {
+    ...page,
+    item,
+  };
 }
+
+// ============================================================
+// SUB ITEM LIST PAGE DATA BY HIERARCHICAL PATH
+// ============================================================
 
 export async function getSubItemListPageDataByPath(
   locale: Locale,
@@ -444,9 +532,11 @@ export async function getSubItemListPageDataByPath(
   subItemListSlug: string,
 ) {
   const catalog = await getProductCatalog(locale);
+
   const product = catalog.products.find(
     (record) => slugify(record.name) === categorySlug,
   );
+
   if (!product) return null;
 
   const item = catalog.items.find(
@@ -454,23 +544,48 @@ export async function getSubItemListPageDataByPath(
       record.assigned_to_product === product.name &&
       slugify(record.name) === itemSlug,
   );
+
   if (!item) return null;
 
-  const lists = catalog.subItemLists.filter(
+  const list = catalog.subItemLists.find(
+    (record) =>
+      record.assigned_to_item === item.name &&
+      slugify(record.name) === subItemListSlug,
+  );
+
+  if (!list) return null;
+
+  const subItems = catalog.subItems.filter(
+    (record) => record.assigned_to_sub_item_list === list.name,
+  );
+
+  // Sidebar "Categories": all Sub Item Lists under the same parent Item
+  const siblingLists = catalog.subItemLists.filter(
     (record) => record.assigned_to_item === item.name,
   );
-  const list = lists.find((record) => slugify(record.name) === subItemListSlug);
-  if (!list) return null;
+
+  // Sidebar "Series": only series actually used by this list's Sub Items
+  const usedSeries = new Set<string>();
+  for (const record of subItems) {
+    if (record.assigned_to_series_number) {
+      usedSeries.add(record.assigned_to_series_number);
+    }
+  }
+  const series = catalog.series.filter((record) => usedSeries.has(record.name));
 
   return {
     product,
     item,
     list,
-    items: catalog.subItems.filter(
-      (record) => record.assigned_to_sub_item_list === list.name,
-    ),
+    items: subItems,
+    siblingLists,
+    series,
   };
 }
+
+// ============================================================
+// INDIVIDUAL SUB ITEM PAGE DATA BY HIERARCHICAL PATH
+// ============================================================
 
 export async function getSubItemPageDataByPath(
   locale: Locale,
@@ -485,17 +600,27 @@ export async function getSubItemPageDataByPath(
     itemSlug,
     subItemListSlug,
   );
+
   if (!parent) return null;
 
   const item = parent.items.find(
     (record) => slugify(record.sub_item_name || record.name) === subItemSlug,
   );
+
   if (!item) return null;
 
   const gallery = await getSubItemGallery(item.name);
+
   return {
     ...parent,
+
     parentItem: parent.item,
-    item: gallery.length ? { ...item, sub_item_image: gallery } : item,
+
+    item: gallery.length
+      ? {
+          ...item,
+          sub_item_image: gallery,
+        }
+      : item,
   };
 }
