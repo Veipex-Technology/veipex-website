@@ -21,7 +21,6 @@ export function HomeProducts({
   learnMoreLabel,
   products,
 }: HomeProductsProps) {
-  console.log(products[2].description);
   return (
     <section
       className="section section--alt"
