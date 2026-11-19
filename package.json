@@ -11,6 +11,7 @@
     "@primer/octicons-react": "^19.38.0",
     "framer-motion": "^14.1.0",
     "leaflet": "^1.9.4",
+    "libphonenumber-js": "^1.13.16",
     "lucide-react": "^1.52.0",
     "next": "16.3.4",
     "server-only": "^0.0.1",

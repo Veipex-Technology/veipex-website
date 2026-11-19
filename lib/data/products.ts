@@ -610,6 +610,7 @@ export async function getSubItemPageDataByPath(
   if (!item) return null;
 
   const gallery = await getSubItemGallery(item.name);
+  console.log("[debug] sheet_url:", item.name, JSON.stringify(item.sheet_url));
 
   return {
     ...parent,
