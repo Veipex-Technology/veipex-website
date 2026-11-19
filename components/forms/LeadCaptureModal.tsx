@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/Button";
 import { TextField } from "@/components/ui/form/TextField";
 import { PhoneField } from "@/components/ui/form/PhoneField";
@@ -26,19 +26,36 @@ export type LeadCaptureLabels = {
 type LeadCaptureModalProps = {
   open: boolean;
   onClose: () => void;
-  /** Identifies the resource being requested (e.g. a product sub-item slug); sent to the API. */
   resource: string;
+  sheet_url?: string | null;
   labels: LeadCaptureLabels;
 };
 
+type LeadCaptureResponse = {
+  ok?: boolean;
+  downloadUrl?: string;
+  leadName?: string;
+  existing?: boolean;
+  error?: string;
+};
+
+type FormErrors = {
+  name?: string;
+  phone?: string;
+  email?: string;
+};
+
+// Correct email validation.
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-/** Triggers a browser download from `url` without navigating away from the page. */
+// Download the generated datasheet.
 function triggerDownload(url: string) {
   const link = document.createElement("a");
+
   link.href = url;
   link.download = "";
-  link.rel = "noopener";
+  link.rel = "noopener noreferrer";
+
   document.body.appendChild(link);
   link.click();
   link.remove();
@@ -48,54 +65,97 @@ export function LeadCaptureModal({
   open,
   onClose,
   resource,
+  sheet_url,
   labels,
 }: LeadCaptureModalProps) {
-  const [errors, setErrors] = useState<{
-    name?: string;
-    phone?: string;
-    email?: string;
-  }>({});
+  const [errors, setErrors] = useState<FormErrors>({});
   const [status, setStatus] = useState<
     "idle" | "loading" | "success" | "error"
   >("idle");
 
+  const fileUrl = sheet_url?.trim() ?? "";
+
+  useEffect(() => {
+    if (!open) {
+      setErrors({});
+      setStatus("idle");
+    }
+  }, [open]);
+
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const data = new FormData(e.currentTarget);
+
+    if (status === "loading") return;
+
+    // Ensure the datasheet URL is available.
+    if (!fileUrl) {
+      console.error("[lead-capture] Missing sheet_url for resource:", resource);
+
+      setStatus("error");
+      return;
+    }
+
+    const form = e.currentTarget;
+    const data = new FormData(form);
+
     const name = String(data.get("name") ?? "").trim();
     const dial = String(data.get("phone_code") ?? "").trim();
     const phone = String(data.get("phone") ?? "").trim();
-    const email = String(data.get("email") ?? "").trim();
+    const email = String(data.get("email") ?? "")
+      .trim()
+      .toLowerCase();
 
-    const nextErrors: typeof errors = {};
-    if (!name) nextErrors.name = labels.nameRequired;
-    if (!phone) nextErrors.phone = labels.phoneRequired;
-    if (!email || !EMAIL.test(email)) nextErrors.email = labels.emailInvalid;
+    const nextErrors: FormErrors = {};
+
+    if (!name) {
+      nextErrors.name = labels.nameRequired;
+    }
+
+    if (!phone) {
+      nextErrors.phone = labels.phoneRequired;
+    }
+
+    if (!email || !EMAIL.test(email)) {
+      nextErrors.email = labels.emailInvalid;
+    }
+
     setErrors(nextErrors);
-    if (Object.keys(nextErrors).length > 0) return;
+
+    if (Object.keys(nextErrors).length > 0) {
+      return;
+    }
+
+    // Validate the combined phone number.
+    const fullPhone = `${dial}${phone}`.replace(/\s+/g, "");
 
     setStatus("loading");
+
     try {
       const response = await fetch("/api/lead-capture", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+        },
         body: JSON.stringify({
           name,
-          phone: `${dial}${phone}`,
+          phone: fullPhone,
           email,
           resource,
+          fileUrl,
         }),
       });
-      const body = (await response.json()) as {
-        downloadUrl?: string;
-        error?: string;
-      };
-      if (!response.ok || !body.downloadUrl)
-        throw new Error(body.error ?? "request-failed");
+
+      const body = (await response.json()) as LeadCaptureResponse;
+
+      if (!response.ok || !body.ok || !body.downloadUrl) {
+        throw new Error(body.error || "Unable to generate datasheet download.");
+      }
 
       triggerDownload(body.downloadUrl);
+
       setStatus("success");
-    } catch {
+    } catch (error) {
+      console.error("[lead-capture] Submission failed:", error);
       setStatus("error");
     }
   };
@@ -122,6 +182,7 @@ export function LeadCaptureModal({
             error={errors.name}
             autoComplete="name"
           />
+
           <PhoneField
             id="lead-phone"
             name="phone"
@@ -130,6 +191,7 @@ export function LeadCaptureModal({
             error={errors.phone}
             autoComplete="tel-national"
           />
+
           <TextField
             id="lead-email"
             name="email"
@@ -140,11 +202,15 @@ export function LeadCaptureModal({
             autoComplete="email"
             dir="ltr"
           />
-          {status === "error" ? (
+
+          {status === "error" && (
             <p className={styles.formError} role="alert">
-              {labels.error}
+              {!fileUrl
+                ? "The datasheet is currently unavailable. Please contact us."
+                : labels.error}
             </p>
-          ) : null}
+          )}
+
           <Button
             type="submit"
             variant="primary"

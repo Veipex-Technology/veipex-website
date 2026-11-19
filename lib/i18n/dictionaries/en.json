@@ -228,6 +228,16 @@
     "success": "Thanks! Your download is starting.",
     "error": "We could not process your request. Please try again."
   },
+  "products": {
+    "datasheetTitle": "Get the full datasheet",
+    "datasheetDescription": "Download the complete technical overview as a PDF to share with your team.",
+    "datasheetButton": "Download PDF",
+    "datasheet": {
+      "title": "Get the full datasheet",
+      "description": "Download the complete technical overview as a PDF to share with your team.",
+      "button": "Download PDF"
+    }
+  },
   "technologiesPage": {
     "eyebrow": "Technology Portfolio",
     "title": "Technology That Moves Business Forward",

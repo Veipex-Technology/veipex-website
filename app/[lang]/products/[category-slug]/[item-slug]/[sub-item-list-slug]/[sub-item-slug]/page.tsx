@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import type { CSSProperties } from "react";
 import { notFound } from "next/navigation";
-import { ShowMoreButton } from "@/components/forms/ShowMoreButton";
-import { ButtonLink } from "@/components/ui/Button";
 import { ImageGallery } from "@/components/ui/ImageGallery";
-import { getSubItemPageDataByPath, productSlug } from "@/lib/data/products";
+import { DatasheetCard } from "@/components/products/DatasheetCard";
+import { getSubItemPageDataByPath } from "@/lib/data/products";
 import { erpFileUrl, erpFileUrls } from "@/lib/erpnext/client";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
 import { isLocale, localizedPath } from "@/lib/i18n/config";
@@ -86,19 +85,8 @@ export default async function SubItemPage({ params }: SubItemPageProps) {
     ...erpFileUrls(page.item.sub_item_image),
     bannerImage,
   ].filter((image): image is string => Boolean(image));
-  const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.replace(
-    /\D/g,
-    "",
-  );
-  const whatsappMessage = dict.subItemPage.whatsappMessage.replace(
-    "{name}",
-    subItemName,
-  );
-  const whatsappHref = whatsappNumber
-    ? `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`
-    : null;
-  const itemPath = `/products/${categorySlug}/${itemSlug}/${subItemListSlug}/${productSlug(subItemName)}`;
-  const leadLabels = {
+  const hasSheetUrl = Boolean(page.item.sheet_url?.trim());
+  const modalLabels = {
     closeMenu: dict.a11y.closeMenu,
     title: dict.leadCapture.title,
     description: dict.leadCapture.description,
@@ -113,7 +101,6 @@ export default async function SubItemPage({ params }: SubItemPageProps) {
     success: dict.leadCapture.success,
     error: dict.leadCapture.error,
   };
-
   return (
     <>
       <header
@@ -197,48 +184,38 @@ export default async function SubItemPage({ params }: SubItemPageProps) {
 
             <div className={styles.separator} />
 
-            {page.item.description ? (
-              <section
-                className={styles.description}
-                aria-labelledby="description-title"
-              >
-                {/* <h2 id="description-title">{dict.subItemPage.description}</h2> */}
-                <div
-                  className={styles.richText}
-                  dangerouslySetInnerHTML={{ __html: page.item.description }}
-                />
-              </section>
-            ) : null}
-
-            <section
-              className={styles.cta}
-              aria-labelledby="sub-item-cta-title"
+            <div
+              className={`${styles.descriptionLayout} ${
+                !hasSheetUrl ? styles.descriptionLayoutSingle : ""
+              }`}
             >
-              <div>
-                <h2 id="sub-item-cta-title">{subItemName}</h2>
-                <p>{dict.leadCapture.description}</p>
-              </div>
-              <div className={styles.actions}>
-                {whatsappHref ? (
-                  <ButtonLink
-                    href={whatsappHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    variant="primary"
-                    size="lg"
-                    icon="whatsapp"
+              <div className={styles.descriptionContent}>
+                {page.item.description ? (
+                  <section
+                    className={styles.description}
+                    aria-labelledby="description-title"
                   >
-                    {dict.subItemPage.moreDetails}
-                  </ButtonLink>
+                    {/* <h2 id="description-title">{dict.subItemPage.description}</h2> */}
+                    <div
+                      className={styles.richText}
+                      dangerouslySetInnerHTML={{
+                        __html: page.item.description,
+                      }}
+                    />
+                  </section>
                 ) : null}
-                <ShowMoreButton
-                  resource={itemPath}
-                  triggerLabel={dict.leadCapture.trigger}
-                  labels={leadLabels}
-                  variant="light"
-                />
               </div>
-            </section>
+              {hasSheetUrl ? (
+                <aside className={styles.descriptionAside}>
+                  <DatasheetCard
+                    sheetUrl={page.item.sheet_url}
+                    resource={`${categorySlug}/${itemSlug}/${subItemListSlug}/${subItemSlug}`}
+                    cardLabels={dict.products.datasheet}
+                    modalLabels={modalLabels}
+                  />
+                </aside>
+              ) : null}
+            </div>
           </div>
         </section>
       </main>

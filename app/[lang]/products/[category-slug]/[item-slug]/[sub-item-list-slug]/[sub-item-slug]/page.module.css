@@ -163,6 +163,27 @@
   margin-inline: auto;
 }
 
+.descriptionLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 330px;
+  column-gap: 48px;
+  align-items: start;
+}
+
+.descriptionLayoutSingle {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.descriptionContent {
+  min-width: 0;
+}
+
+.descriptionAside {
+  position: sticky;
+  inset-block-start: 112px;
+  align-self: start;
+}
+
 .description h2 {
   margin-block-end: 1.5rem;
 }
@@ -200,6 +221,17 @@
 @media (max-width: 860px) {
   .detailsGrid {
     grid-template-columns: 1fr;
+  }
+
+  @media (max-width: 1024px) {
+    .descriptionLayout {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: 32px;
+    }
+
+    .descriptionAside {
+      position: static;
+    }
   }
 
   .features {

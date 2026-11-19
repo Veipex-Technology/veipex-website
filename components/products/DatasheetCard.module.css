@@ -1,0 +1,59 @@
+.card {
+  display: flex;
+  width: 100%;
+  max-width: 330px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  padding-block: 32px;
+  padding-inline: 32px;
+  margin: 0;
+  border-radius: 28px;
+  background: var(--color-primary);
+  color: #fff;
+  text-align: start;
+}
+
+.icon {
+  width: 28px;
+  height: 28px;
+}
+
+.card h2 {
+  margin: 0;
+  color: #fff;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.card p {
+  margin: 0;
+  color: rgb(255 255 255 / 85%);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.downloadButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-block-start: 2px;
+  padding-block: 14px;
+  padding-inline: 28px;
+  border: 0;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--color-primary-700);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+  transition: transform 160ms ease, background-color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.downloadButton:hover,
+.downloadButton:focus-visible {
+  background: #f2efff;
+  box-shadow: 0 8px 18px rgb(26 10 92 / 25%);
+  transform: translateY(-2px);
+}
