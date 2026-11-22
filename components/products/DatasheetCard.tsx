@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   LeadCaptureModal,
   type LeadCaptureLabels,
@@ -26,11 +26,40 @@ export function DatasheetCard({
 }: DatasheetCardProps) {
   const fileUrl = sheetUrl?.trim() ?? "";
   const [open, setOpen] = useState(false);
+  const [isVisible, setIsVisible] = useState(false);
+  const cardRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const card = cardRef.current;
+    if (!card) return;
+
+    if (!("IntersectionObserver" in window)) {
+      setIsVisible(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry?.isIntersecting) return;
+        setIsVisible(true);
+        observer.disconnect();
+      },
+      { threshold: 0.25 },
+    );
+
+    observer.observe(card);
+    return () => observer.disconnect();
+  }, []);
+
   if (!fileUrl) return null;
 
   return (
     <>
-      <section className={styles.card} aria-labelledby="datasheet-card-title">
+      <section
+        ref={cardRef}
+        className={`${styles.card} ${isVisible ? styles.visible : ""}`}
+        aria-labelledby="datasheet-card-title"
+      >
       <svg
         className={styles.icon}
         viewBox="0 0 24 24"

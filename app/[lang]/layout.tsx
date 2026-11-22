@@ -3,6 +3,7 @@ import { Cairo, Poppins } from "next/font/google";
 import { notFound } from "next/navigation";
 import { Footer } from "@/components/layout/footer/Footer";
 import { Header } from "@/components/layout/header/Header";
+import { WpBakeryCtaReveal } from "@/components/ui/WpBakeryCtaReveal";
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 import {
   getProductMenu,
@@ -123,6 +124,7 @@ export default async function LocaleLayout({
           settings={settings}
           items={navItems}
         />
+        <WpBakeryCtaReveal />
         {process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ? (
           <WhatsAppButton
             phone={process.env.NEXT_PUBLIC_WHATSAPP_NUMBER}

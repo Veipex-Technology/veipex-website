@@ -4,8 +4,11 @@ import type { SiteSettings } from "@/lib/content/types";
 import { localizedPath, type Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/get-dictionary";
 import { productHref, routes, type NavItem } from "@/lib/navigation";
+import {
+  NewsletterSection,
+  type NewsletterSectionLabels,
+} from "@/src/components/NewsletterSection/NewsletterSection";
 import { Logo } from "../Logo";
-import { NewsletterForm } from "./NewsletterForm";
 import styles from "./Footer.module.css";
 
 type FooterProps = {
@@ -80,18 +83,11 @@ export function Footer({ locale, dict, settings, items }: FooterProps) {
   return (
     <footer className={styles.footer}>
       <div className="container">
-        <section
-          className={styles.newsletter}
-          aria-labelledby="newsletter-title"
-        >
-          <div className={styles.newsletterCopy}>
-            <h2 id="newsletter-title" className={styles.newsletterTitle}>
-              {dict.newsletter.title}
-            </h2>
-            <p>{dict.newsletter.description}</p>
-          </div>
-          <NewsletterForm
-            labels={{
+        <NewsletterSection
+          labels={
+            {
+              title: dict.newsletter.title,
+              description: dict.newsletter.description,
               emailLabel: dict.newsletter.emailLabel,
               placeholder: dict.newsletter.placeholder,
               subscribe: dict.newsletter.subscribe,
@@ -99,9 +95,9 @@ export function Footer({ locale, dict, settings, items }: FooterProps) {
               success: dict.newsletter.success,
               invalid: dict.newsletter.invalid,
               error: dict.newsletter.error,
-            }}
-          />
-        </section>
+            } satisfies NewsletterSectionLabels
+          }
+        />
       </div>
 
       <div className={styles.body}>

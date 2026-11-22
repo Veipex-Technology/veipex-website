@@ -1,0 +1,104 @@
+.newsletter {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: var(--gutter);
+  z-index: 1;
+  display: flex;
+  max-inline-size: var(--container);
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-inline: auto;
+  padding: clamp(2rem, 1.5rem + 2vw, 3rem) clamp(1.5rem, 1rem + 2vw, 3rem);
+  border-radius: var(--radius-lg);
+  background: var(--color-accent);
+  box-shadow: var(--shadow-lg);
+  color: var(--color-surface-alt);
+  translate: 0 -20%;
+  transition:
+    opacity 0.7s var(--ease-out),
+    transform 0.7s var(--ease-out);
+}
+
+.newsletter[data-reveal="hidden"] {
+  opacity: 0;
+  transform: translateY(28px);
+}
+
+.newsletter[data-reveal="shown"] {
+  opacity: 1;
+  transform: none;
+}
+
+.newsletterCopy {
+  max-inline-size: 520px;
+}
+
+.newsletterTitle {
+  margin-block-end: 0.5rem;
+  color: var(--color-surface);
+  font-size: clamp(1.375rem, 1.2rem + 0.8vw, 1.75rem);
+}
+
+.newsletter[data-reveal="hidden"] .newsletterCopy > *,
+.newsletter[data-reveal="hidden"] form > div:first-child {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 0.6s var(--ease-out),
+    transform 0.6s var(--ease-out);
+}
+
+.newsletter[data-reveal="shown"] .newsletterCopy > *,
+.newsletter[data-reveal="shown"] form > div:first-child {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.6s var(--ease-out),
+    transform 0.6s var(--ease-out);
+}
+
+.newsletter[data-reveal="shown"] .newsletterTitle {
+  transition-delay: 0.1s;
+}
+
+.newsletter[data-reveal="shown"] .newsletterCopy > p {
+  transition-delay: 0.2s;
+}
+
+.newsletter[data-reveal="shown"] form > div:first-child {
+  transition-delay: 0.3s;
+}
+
+@media (max-width: 860px) {
+  .newsletter {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.25rem;
+  }
+
+  .newsletterCopy {
+    max-inline-size: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .newsletter {
+    inset-inline: var(--gutter);
+    padding: 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .newsletter,
+  .newsletter[data-reveal="hidden"],
+  .newsletter[data-reveal="shown"],
+  .newsletter[data-reveal="hidden"] .newsletterCopy > *,
+  .newsletter[data-reveal="hidden"] form > div:first-child,
+  .newsletter[data-reveal="shown"] .newsletterCopy > *,
+  .newsletter[data-reveal="shown"] form > div:first-child {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
