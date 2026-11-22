@@ -1,7 +1,9 @@
+"use client";
+
+import { motion, useReducedMotion } from "framer-motion";
 import { localizedPath, type Locale } from "@/lib/i18n/config";
 import type { HomeContent } from "@/lib/content/types";
 import { ButtonLink } from "@/components/ui/Button";
-import { Reveal } from "@/components/ui/Reveal";
 import styles from "./CtaBand.module.css";
 
 export function CtaBand({
@@ -11,17 +13,74 @@ export function CtaBand({
   locale: Locale;
   cta: HomeContent["cta"];
 }) {
+  const shouldReduceMotion = useReducedMotion();
+
   return (
     <section className="section" aria-labelledby="cta-title">
       <div className="container">
-        <Reveal className={styles.band}>
+        <motion.div
+          className={styles.band}
+          initial={
+            shouldReduceMotion ? false : { opacity: 0, y: 45, scale: 0.96 }
+          }
+          whileInView={
+            shouldReduceMotion ? undefined : { opacity: 1, y: 0, scale: 1 }
+          }
+          viewport={{ once: false, amount: 0.25 }}
+          transition={{
+            duration: 0.8,
+            ease: [0.22, 1, 0.36, 1],
+          }}
+          whileHover={shouldReduceMotion ? undefined : { y: -4 }}
+        >
           <div className={styles.copy}>
-            <h2 id="cta-title" className={styles.title}>
+            <motion.h2
+              id="cta-title"
+              className={styles.title}
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
+              whileInView={
+                shouldReduceMotion ? undefined : { opacity: 1, y: 0 }
+              }
+              viewport={{ once: false, amount: 0.25 }}
+              transition={{
+                duration: 0.6,
+                delay: 0.12,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+            >
               {cta.title}
-            </h2>
-            <p className={styles.description}>{cta.description}</p>
+            </motion.h2>
+            <motion.p
+              className={styles.description}
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
+              whileInView={
+                shouldReduceMotion ? undefined : { opacity: 1, y: 0 }
+              }
+              viewport={{ once: false, amount: 0.25 }}
+              transition={{
+                duration: 0.6,
+                delay: 0.24,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+            >
+              {cta.description}
+            </motion.p>
           </div>
-          <div className={styles.actions}>
+          <motion.div
+            className={styles.actions}
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 18, scale: 0.97 }}
+            whileInView={
+              shouldReduceMotion
+                ? undefined
+                : { opacity: 1, y: 0, scale: 1 }
+            }
+            viewport={{ once: false, amount: 0.25 }}
+            transition={{
+              duration: 0.6,
+              delay: 0.36,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+          >
             <ButtonLink
               href={localizedPath(locale, cta.primary.href)}
               variant="light"
@@ -37,8 +96,8 @@ export function CtaBand({
             >
               {cta.secondary.label}
             </ButtonLink>
-          </div>
-        </Reveal>
+          </motion.div>
+        </motion.div>
       </div>
     </section>
   );

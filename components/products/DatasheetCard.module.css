@@ -1,17 +1,24 @@
 .card {
+  --veipex-primary: #7b61ff;
+  --veipex-primary-dark: #5b3fbf;
+  --veipex-navy: #12102e;
+  --veipex-white: #ffffff;
+
+  position: relative;
+  z-index: 2;
   display: flex;
   width: 100%;
   max-width: 330px;
   flex-direction: column;
   align-items: flex-start;
   gap: 14px;
-  padding-block: 32px;
-  padding-inline: 32px;
-  margin: 0;
-  border-radius: 28px;
-  background: var(--color-primary);
-  color: #fff;
-  text-align: start;
+  margin-block-start: -48px;
+  padding: 28px 30px;
+  overflow: hidden;
+  border-radius: 22px;
+  background: var(--veipex-primary);
+  color: var(--veipex-white);
+  box-shadow: 0 20px 50px rgb(123 97 255 / 0.35);
 }
 
 .icon {
@@ -21,39 +28,260 @@
 
 .card h2 {
   margin: 0;
-  color: #fff;
+  color: var(--veipex-white);
   font-size: 22px;
-  font-weight: 700;
+  font-weight: 800;
+  line-height: 1.15;
 }
 
 .card p {
   margin: 0;
-  color: rgb(255 255 255 / 85%);
+  color: rgb(255 255 255 / 0.85);
   font-size: 15px;
   line-height: 1.5;
 }
 
+.downloadButton,
+.submit {
+  border: 0;
+  border-radius: 999px;
+  background: var(--veipex-white);
+  color: var(--veipex-primary-dark);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+}
+
 .downloadButton {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  margin-block-start: 2px;
-  padding-block: 14px;
-  padding-inline: 28px;
-  border: 0;
-  border-radius: 999px;
-  background: #fff;
-  color: var(--color-primary-700);
-  cursor: pointer;
-  font: inherit;
-  font-weight: 600;
-  transition: transform 160ms ease, background-color 160ms ease,
-    box-shadow 160ms ease;
+  width: 100%;
+  min-height: 50px;
+  padding: 12px 22px;
+  overflow: hidden;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.8);
+  transition:
+    transform 250ms ease,
+    box-shadow 250ms ease;
+}
+
+.downloadButton::before {
+  position: absolute;
+  top: 0;
+  left: -80%;
+  width: 45%;
+  height: 100%;
+  background: linear-gradient(
+    110deg,
+    transparent,
+    rgb(123 97 255 / 0.2),
+    transparent
+  );
+  content: "";
+  transform: skewX(-20deg);
+  transition: left 600ms ease;
+}
+
+.downloadButton::after {
+  margin-inline-start: 9px;
+  content: "→";
+  font-size: 20px;
+  line-height: 1;
+  transition: transform 250ms ease;
 }
 
 .downloadButton:hover,
 .downloadButton:focus-visible {
-  background: #f2efff;
-  box-shadow: 0 8px 18px rgb(26 10 92 / 25%);
+  box-shadow: 0 8px 18px rgb(18 16 46 / 0.22);
   transform: translateY(-2px);
+}
+
+.downloadButton:hover::before,
+.downloadButton:focus-visible::before {
+  left: 140%;
+}
+
+.downloadButton:hover::after,
+.downloadButton:focus-visible::after {
+  transform: translateX(4px);
+}
+
+.downloadButton:active {
+  transform: scale(0.97);
+}
+
+.success {
+  color: rgb(255 255 255 / 0.85);
+  font-weight: 600;
+}
+
+.modalBackdrop {
+  position: fixed;
+  z-index: 20;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgb(25 13 65 / 0.6);
+}
+
+.modal {
+  position: relative;
+  width: min(100%, 390px);
+  padding: 28px;
+  border-radius: 22px;
+  background: #fff;
+  color: #24134f;
+  box-shadow: 0 18px 50px rgb(26 10 92 / 0.3);
+}
+
+.modal h2 {
+  margin: 0 0 20px;
+  color: #4a2fa8;
+  font-size: 22px;
+}
+
+.modal form {
+  display: grid;
+  gap: 14px;
+}
+
+.modal label {
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.modal input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #d5c9f5;
+  border-radius: 8px;
+  color: #24134f;
+  font: inherit;
+}
+
+.close {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  border: 0;
+  background: transparent;
+  color: #4a2fa8;
+  cursor: pointer;
+  font-size: 26px;
+}
+
+.submit {
+  padding: 12px 20px;
+  background: #5b3fbf;
+  color: #fff;
+}
+
+.submit:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.error {
+  color: #b42318 !important;
+  font-size: 14px !important;
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .card:not(.visible) {
+    opacity: 0;
+    transform: translateY(40px) scale(0.97);
+  }
+
+  .card.visible {
+    animation:
+      reveal 800ms cubic-bezier(0.22, 1, 0.36, 1) forwards,
+      float 5s ease-in-out 900ms infinite;
+  }
+
+  .card.visible h2,
+  .card.visible > p,
+  .card.visible .downloadButton {
+    opacity: 0;
+    transform: translateY(18px);
+    animation: contentReveal 600ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .card.visible h2 {
+    animation-delay: 120ms;
+  }
+
+  .card.visible > p {
+    animation-delay: 240ms;
+  }
+
+  .card.visible .downloadButton {
+    animation-delay: 360ms;
+  }
+
+  .card.visible:hover {
+    animation-play-state: paused;
+    box-shadow: 0 26px 62px rgb(123 97 255 / 0.5);
+    transform: translateY(-4px);
+  }
+
+  @keyframes reveal {
+    from {
+      opacity: 0;
+      box-shadow: 0 20px 50px rgb(123 97 255 / 0.18);
+      transform: translateY(40px) scale(0.97);
+    }
+
+    to {
+      opacity: 1;
+      box-shadow: 0 20px 50px rgb(123 97 255 / 0.35);
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  @keyframes contentReveal {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes float {
+    0%,
+    100% {
+      box-shadow: 0 20px 50px rgb(123 97 255 / 0.35);
+      transform: translateY(0);
+    }
+
+    50% {
+      box-shadow: 0 24px 58px rgb(123 97 255 / 0.48);
+      transform: translateY(-3px);
+    }
+  }
+}
+
+@media (max-width: 767px) {
+  .card {
+    max-width: none;
+    margin-block-start: -36px;
+    padding: 28px 22px;
+    text-align: center;
+  }
+
+  .card .icon {
+    align-self: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .downloadButton,
+  .downloadButton::before,
+  .downloadButton::after {
+    transition: none;
+  }
 }
