@@ -86,4 +86,24 @@ export const vendorLogos: VendorLogo[] = [
     name: "ZIWO",
     src: "/images/Vendor%20Logos/ZIWO%20Logo.png",
   },
+  {
+    name: "TP-Link",
+    src: "/images/Vendor%20Logos/TPLINK_Logo_2.png",
+  },
+  {
+    name: "Microsoft",
+    src: "/images/Vendor%20Logos/Microsoft-Logo.png",
+  },
+  {
+    name: "Lenovo",
+    src: "/images/Vendor%20Logos/Lenovo_Global_Corporate_Logo.png",
+  },
+  {
+    name: "Ingram Micro",
+    src: "/images/Vendor%20Logos/Ingram_micro_logo.png",
+  },
+  {
+    name: "Dell",
+    src: "/images/Vendor%20Logos/Dell_Logo.png",
+  },
 ];

@@ -297,9 +297,7 @@ export function erpFileUrl(path?: unknown): string | null {
   const [filePath] = attachmentPaths(path);
   if (!filePath) return null;
 
-  const base = (process.env.ERPNEXT_IMAGE_URL ?? process.env.ERPNEXT_URL)
-    ?.trim()
-    .replace(/\/$/, "");
+  const base = process.env.NEXT_PUBLIC_ERP_URL?.trim().replace(/\/$/, "");
   if (!base) return null;
 
   // Strip any origin so the file is always served from the configured base

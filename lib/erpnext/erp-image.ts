@@ -1,7 +1,13 @@
-const ERP_BASE_URL =
-  process.env.NEXT_PUBLIC_ERP_BASE_URL ||
-  process.env.ERPNEXT_URL ||
-  "http://test.localhost:8000";
+const ERP_IMAGE_BASE_URL =
+  process.env.NEXT_PUBLIC_ERP_URL || "http://127.0.0.1:8000";
+
+function safeEncodePath(path: string): string {
+  try {
+    return encodeURI(decodeURI(path));
+  } catch {
+    return encodeURI(path);
+  }
+}
 
 export function getErpImageUrl(image?: string | null): string | undefined {
   if (!image) return undefined;
@@ -13,7 +19,7 @@ export function getErpImageUrl(image?: string | null): string | undefined {
 
   // Convert ERPNext relative file paths to absolute URLs.
   if (image.startsWith("/files/")) {
-    return `${ERP_BASE_URL.replace(/\/$/, "")}${image}`;
+    return `${ERP_IMAGE_BASE_URL.replace(/\/$/, "")}${safeEncodePath(image)}`;
   }
 
   return image;

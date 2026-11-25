@@ -130,6 +130,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
         eyebrow={h.whyPartner.eyebrow}
         title={h.whyPartner.title}
         description={h.whyPartner.description}
+        vendorHeading={h.whyPartner.trustedTechnologies}
         cta={h.whyPartner.cta}
         reasons={
           h.whyPartner.reasons as {

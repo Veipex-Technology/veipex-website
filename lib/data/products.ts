@@ -45,6 +45,7 @@ export type SubItemList = FrappeIconField & {
   image: string | null;
   short_description: string | null;
   page_description: string | null;
+  modified?: string | null;
 };
 
 export type SubItem = FrappeIconField & {
@@ -76,6 +77,15 @@ type FrappeFile = {
 // ============================================================
 
 const cache = { tags: ["products"] };
+const homeProductsCache = { tags: ["products"], revalidate: 60 };
+const HOME_PRODUCT_ORDER = [
+  "hospitality-phones",
+  "wireless-phones",
+  "desk-phone",
+  "headsets",
+  "accessories",
+  "audio-conference-devices",
+];
 
 const slugify = (value: string) =>
   value
@@ -275,14 +285,29 @@ export async function getHomeSubItemLists(
             "page_description",
             "image",
             "custom_icon",
+            "modified",
           ],
-          { limit: 6 },
-          cache,
+          { limit: 0, orderBy: "modified desc" },
+          homeProductsCache,
         ),
       ]);
 
       if (records.length > 0) {
-        const mapped = records.flatMap((subItemList) => {
+        const orderedRecords = [...records].sort((a, b) => {
+          const aOrder = HOME_PRODUCT_ORDER.indexOf(slugify(a.name));
+          const bOrder = HOME_PRODUCT_ORDER.indexOf(slugify(b.name));
+          const aRank = aOrder === -1 ? HOME_PRODUCT_ORDER.length : aOrder;
+          const bRank = bOrder === -1 ? HOME_PRODUCT_ORDER.length : bOrder;
+
+          if (aRank !== bRank) return aRank - bRank;
+
+          return (
+            new Date(b.modified ?? 0).getTime() -
+            new Date(a.modified ?? 0).getTime()
+          );
+        });
+
+        const mapped = orderedRecords.flatMap((subItemList) => {
           const parentItem = items.find(
             (item) => item.name === subItemList.assigned_to_item,
           );
@@ -326,7 +351,7 @@ export async function getHomeSubItemLists(
         });
 
         if (mapped.length > 0) {
-          return mapped;
+          return mapped.slice(0, 6);
         }
       }
     } catch (error) {
