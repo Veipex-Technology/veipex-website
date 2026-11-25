@@ -20,6 +20,7 @@ export type WhyPartnerProps = {
   eyebrow: string;
   title: string;
   description: string;
+  vendorHeading: string;
   cta: string;
   reasons: WhyPartnerReason[];
 };
@@ -29,6 +30,7 @@ export function WhyPartner({
   eyebrow,
   title,
   description,
+  vendorHeading,
   cta,
   reasons,
 }: WhyPartnerProps) {
@@ -72,6 +74,10 @@ export function WhyPartner({
             </Reveal>
           ))}
         </div>
+
+        <Reveal as="h3" className={styles.vendorHeading} delay={120}>
+          {vendorHeading}
+        </Reveal>
 
         <div className={styles.vendorCarousel} aria-label="Technology vendors">
           <div className={styles.vendorTrack}>
