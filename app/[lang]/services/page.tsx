@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ButtonLink } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { FrappeIcon } from "@/components/FrappeIcon";
+import { Reveal } from "@/components/Reveal";
 import { getHomeServices } from "@/lib/data/services";
 import { erpFileUrl } from "@/lib/erpnext/client";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
@@ -72,7 +73,7 @@ export default async function ServicesPage({ params }: ServicesPageProps) {
             aria-labelledby={`${service.slug}-title`}
           >
             <div className="container">
-              <div className={styles.serviceLayout}>
+              <Reveal className={styles.serviceLayout}>
                 <div className={styles.serviceMedia}>
                   {erpFileUrl(service.image) ? (
                     <Image
@@ -98,7 +99,7 @@ export default async function ServicesPage({ params }: ServicesPageProps) {
                     dangerouslySetInnerHTML={{ __html: service.description }}
                   />
                 </div>
-              </div>
+              </Reveal>
             </div>
           </section>
         ))}

@@ -1,10 +1,10 @@
 "use client";
 
-import { useRef } from "react";
+// import { useRef } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
-import type { Swiper as SwiperInstance } from "swiper/types";
+// import type { Swiper as SwiperInstance } from "swiper/types";
 import { Card } from "@/components/ui/Card";
-import { Icon } from "@/components/ui/Icon";
+// import { Icon } from "@/components/ui/Icon";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { DemoBanner } from "@/components/ui/DemoBanner";
 import { localizedPath, type Locale } from "@/lib/i18n/config";
@@ -36,7 +36,7 @@ export function HomeServices({
   demoCtaText,
   demoCtaHref,
 }: HomeServicesProps) {
-  const swiperRef = useRef<SwiperInstance | null>(null);
+  // const swiperRef = useRef<SwiperInstance | null>(null);
 
   return (
     <section className="section" aria-labelledby="home-services-title">
@@ -59,9 +59,9 @@ export function HomeServices({
               960: { slidesPerView: 3 },
               1280: { slidesPerView: 4 },
             }}
-            onSwiper={(swiper) => {
+            /* onSwiper={(swiper) => {
               swiperRef.current = swiper;
-            }}
+            }} */
             aria-label={title}
           >
             {services.map((service) => (
@@ -82,7 +82,7 @@ export function HomeServices({
         </div>
 
         <div className={styles.controls}>
-          <button
+          {/* <button
             type="button"
             className={styles.arrow}
             onClick={() => swiperRef.current?.slidePrev()}
@@ -99,7 +99,7 @@ export function HomeServices({
             aria-label="Next services"
           >
             <Icon name="chevron" size={18} />
-          </button>
+          </button> */}
         </div>
         {/* 
         <DemoBanner

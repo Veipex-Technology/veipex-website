@@ -32,6 +32,7 @@ export function HomeProducts({
           eyebrow={eyebrow}
           title={title}
           description={description}
+          stagger
         />
         <ul role="list" className={styles.grid3}>
           {products.map((item, idx) => (
@@ -45,7 +46,14 @@ export function HomeProducts({
               descriptionClassName={styles.productDescription}
               href={localizedPath(locale, item.href)}
               learnMoreLabel={learnMoreLabel}
-              delay={idx * 70}
+              className={styles.productCard}
+              // Previous section-specific animation: delay={idx * 120}
+              delay={(idx % 3) * 250}
+              duration={0.6}
+              revealY={40}
+              // Previous section-specific animation: revealScale={0.97}
+              revealScale={1}
+              revealViewportAmount={0.2}
             />
           ))}
         </ul>

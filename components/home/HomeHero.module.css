@@ -2,7 +2,41 @@
   position: relative;
   overflow: hidden;
   padding-block: clamp(3.5rem, 2rem + 6vw, 6.5rem) clamp(4rem, 3rem + 5vw, 7rem);
-  background: var(--gradient-soft);
+  background: #020b2b;
+}
+
+.heroVideoFrame {
+  position: absolute;
+  inset-block-start: -3%;
+  inset-inline-end: 0;
+  inline-size: 100%;
+  block-size: 106%;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.heroVideo {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: contain;
+  object-position: right center;
+}
+
+.heroOverlay {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  z-index: 0;
+  background: linear-gradient(
+    90deg,
+    #020b2b 0%,
+    #020b2b 30%,
+    rgb(2 11 43 / 0.72) 42%,
+    transparent 64%
+  );
+  pointer-events: none;
 }
 
 .glow {
@@ -25,6 +59,7 @@
 
 .inner {
   position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: 1.15fr 0.95fr;
   align-items: center;
@@ -37,11 +72,31 @@
   gap: 1.25rem;
 }
 
+.headlineCol :global(.eyebrow) {
+  color: rgb(255 255 255 / 0.95);
+  text-shadow: 0 0 18px rgb(123 97 255 / 0.55);
+}
+
 .title {
   font-size: var(--fs-display);
   font-weight: 800;
   letter-spacing: -0.02em;
   line-height: 1.15;
+  color: #ecf5ff;
+  /* Replaced the parent-wide purple gradient so the lead text stays #ecf5ff. */
+  /* background: linear-gradient(90deg, #8f7bff 0%, #664fda 50%, #4a36b8 100%); */
+  /* -webkit-background-clip: text; */
+  /* background-clip: text; */
+  /* -webkit-text-fill-color: transparent; */
+  text-shadow: 0 0 18px rgb(102 79 218 / 0.35);
+}
+
+.title :global(.text-gradient) {
+  color: #664fda;
+  background: linear-gradient(90deg, #8f7bff 0%, #664fda 50%, #4a36b8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 :global(html[lang="ar"]) .title {
@@ -52,8 +107,9 @@
 .lead {
   max-inline-size: 52ch;
   font-size: var(--fs-lead);
-  color: var(--color-muted);
+  color: rgb(255 255 255 / 0.95);
   line-height: 1.7;
+  text-shadow: 0 0 18px rgb(123 97 255 / 0.55);
 }
 
 .ctaWrap {
@@ -302,5 +358,21 @@
   }
   .carouselCol {
     max-inline-size: 600px;
+  }
+}
+
+@media (max-width: 768px) {
+  .heroVideoFrame {
+    inset-block-start: 0;
+    block-size: 70%;
+  }
+
+  .heroOverlay {
+    background: linear-gradient(
+      180deg,
+      transparent 0%,
+      rgb(2 11 43 / 0.65) 38%,
+      #020b2b 78%
+    );
   }
 }

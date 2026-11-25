@@ -7,6 +7,7 @@ type SectionHeadingProps = {
   description?: string;
   align?: "start" | "center";
   id?: string;
+  stagger?: boolean;
 };
 
 export function SectionHeading({
@@ -15,7 +16,36 @@ export function SectionHeading({
   description,
   align = "center",
   id,
+  stagger = false,
 }: SectionHeadingProps) {
+  if (stagger) {
+    return (
+      <div
+        className={`${styles.heading} ${align === "center" ? styles.center : ""}`}
+      >
+        {eyebrow ? (
+          <Reveal as="span" duration={0.6} delay={0}>
+            <span className="eyebrow">{eyebrow}</span>
+          </Reveal>
+        ) : null}
+        <Reveal
+          as="h2"
+          id={id}
+          className={styles.title}
+          duration={0.6}
+          delay={100}
+        >
+          {title}
+        </Reveal>
+        {description ? (
+          <Reveal as="p" className={styles.description} duration={0.6} delay={200}>
+            <span dangerouslySetInnerHTML={{ __html: description }} />
+          </Reveal>
+        ) : null}
+      </div>
+    );
+  }
+
   return (
     <Reveal
       className={`${styles.heading} ${align === "center" ? styles.center : ""}`}
