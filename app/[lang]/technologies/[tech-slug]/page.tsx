@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import type { CSSProperties } from "react";
 import { notFound } from "next/navigation";
+
 import { ButtonLink } from "@/components/ui/Button";
 import { getTechnologyPageData } from "@/lib/data/technology";
-import { erpFileUrl } from "@/lib/erpnext/client";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
 import { isLocale, localizedPath } from "@/lib/i18n/config";
+
 import { TechnologyStackCard } from "./TechnologyStackCard";
 import styles from "./page.module.css";
 
@@ -17,12 +18,19 @@ export async function generateMetadata({
   params,
 }: TechnologyPageProps): Promise<Metadata> {
   const { lang, "tech-slug": techSlug } = await params;
+
   if (!isLocale(lang)) return {};
 
   const page = await getTechnologyPageData(lang, techSlug);
+
   if (!page) return {};
 
-  const title = page.technology.technology_category || page.technology.name;
+  const title =
+    (lang === "ar"
+      ? page.technology.technology_category_ar ||
+        page.technology.technology_category
+      : page.technology.technology_category) || page.technology.name;
+
   return {
     title,
     description: page.technology.description || undefined,
@@ -39,30 +47,57 @@ export async function generateMetadata({
 
 export default async function TechnologyPage({ params }: TechnologyPageProps) {
   const { lang, "tech-slug": techSlug } = await params;
+
   if (!isLocale(lang)) notFound();
 
   const [dict, page] = await Promise.all([
     getDictionary(lang),
     getTechnologyPageData(lang, techSlug),
   ]);
+
   if (!page) notFound();
 
-  const title = page.technology.technology_category || page.technology.name;
-  const heroImage = erpFileUrl(page.technology.custom_image);
+  const title =
+    (lang === "ar"
+      ? page.technology.technology_category_ar ||
+        page.technology.technology_category
+      : page.technology.technology_category) || page.technology.name;
+
+  // =====================================================
+  // HERO IMAGE PRIORITY
+  // 1. ERPNext Page Header
+  // 2. ERPNext Custom Image
+  // 3. No background image
+  // =====================================================
+
+  const heroImage = page.technology.page_header || null;
+  const heroStyle: CSSProperties | undefined = heroImage
+    ? ({
+        "--hero-image": `url("${heroImage.replace(/["\\]/g, "\\$&")}")`,
+      } as CSSProperties)
+    : undefined;
 
   return (
     <>
+      {/* TECHNOLOGY HERO HEADER */}
+
       <header
-        className={`${styles.header} ${heroImage ? styles.headerWithImage : ""}`}
+        className={`${styles.header} ${
+          heroImage ? styles.headerWithImage : ""
+        }`}
         style={
           heroImage
-            ? ({ "--hero-image": `url(${heroImage})` } as CSSProperties)
+            ? ({
+                "--hero-image": `url("${heroImage}")`,
+              } as CSSProperties)
             : undefined
         }
       >
         <div className="container">
           <p className="eyebrow">{dict.technologiesPage.eyebrow}</p>
+
           <h1 className={styles.title}>{title}</h1>
+
           {page.technology.description ? (
             <div
               className={`${styles.description} ${styles.richText}`}
@@ -71,6 +106,7 @@ export default async function TechnologyPage({ params }: TechnologyPageProps) {
               }}
             />
           ) : null}
+
           <ButtonLink
             href={localizedPath(lang, "/request-demo")}
             variant="primary"
@@ -82,6 +118,8 @@ export default async function TechnologyPage({ params }: TechnologyPageProps) {
         </div>
       </header>
 
+      {/* TECHNOLOGY ITEMS SECTION */}
+
       <section
         className={`section section--alt ${styles.itemsSection}`}
         aria-labelledby="technology-items-title"
@@ -89,9 +127,11 @@ export default async function TechnologyPage({ params }: TechnologyPageProps) {
         <div className="container">
           <div className={styles.sectionHeading}>
             <span className="eyebrow">{dict.technologyDetail.itemsTitle}</span>
+
             <h2 id="technology-items-title">
               {dict.technologyDetail.itemsTitle}
             </h2>
+
             <p>{dict.technologyDetail.itemsDescription}</p>
           </div>
 
@@ -105,7 +145,7 @@ export default async function TechnologyPage({ params }: TechnologyPageProps) {
                   isRtl={lang === "ar"}
                   title={item.technology_item_name || item.name}
                   description={item.description}
-                  image={erpFileUrl(item.custom_image)}
+                  image={item.custom_image}
                 />
               ))}
             </ul>
@@ -115,6 +155,8 @@ export default async function TechnologyPage({ params }: TechnologyPageProps) {
         </div>
       </section>
 
+      {/* TECHNOLOGY CTA SECTION */}
+
       <section
         className={styles.ctaSection}
         aria-labelledby="technology-cta-title"
@@ -123,8 +165,10 @@ export default async function TechnologyPage({ params }: TechnologyPageProps) {
           <div className={styles.cta}>
             <div>
               <h2 id="technology-cta-title">{title}</h2>
+
               <p>{dict.technologyDetail.bookDemoDescription}</p>
             </div>
+
             <ButtonLink
               href={localizedPath(lang, "/request-demo")}
               variant="light"

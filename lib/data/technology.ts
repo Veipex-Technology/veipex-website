@@ -1,10 +1,13 @@
 import "server-only";
+
 import {
   erpFileUrl,
   getLocalizedList,
   isErpConfigured,
 } from "@/lib/erpnext/client";
+
 import type { Locale } from "@/lib/i18n/config";
+
 import type {
   FrappeIconField,
   MenuNode,
@@ -15,12 +18,18 @@ export type Technology = FrappeIconField & {
   name: string;
   title?: string | null;
   label?: string | null;
+
   technology_category: string | null;
   description: string | null;
   description_ar: string | null;
   technology_category_ar: string | null;
+
   image?: string | null;
   custom_image: string | null;
+
+  // Page Header - Attach field from ERPNext
+  page_header: string | null;
+
   features?: TechnologyFeature[] | null;
 };
 
@@ -39,7 +48,9 @@ export type TechnologyItem = FrappeIconField & {
   custom_image: string | null;
 };
 
-const cache = { tags: ["technology"] };
+const cache = {
+  tags: ["technology"],
+};
 
 const fallbackHomeTechnologies: Record<Locale, TechnologyCard[]> = {
   en: [
@@ -76,6 +87,7 @@ const fallbackHomeTechnologies: Record<Locale, TechnologyCard[]> = {
       href: "/technologies/automation-ai",
     },
   ],
+
   ar: [
     {
       slug: "business-applications",
@@ -112,6 +124,10 @@ const fallbackHomeTechnologies: Record<Locale, TechnologyCard[]> = {
   ],
 };
 
+// =========================================================
+// HOME TECHNOLOGIES
+// =========================================================
+
 export async function getHomeTechnologies(
   locale: Locale,
 ): Promise<TechnologyCard[]> {
@@ -128,10 +144,12 @@ export async function getHomeTechnologies(
           "description",
           "custom_image",
           "custom_icon",
+          "page_header",
         ],
         { limit: 4 },
         cache,
       );
+
       if (records.length > 0) {
         return records.slice(0, 4).map((tech) => {
           const slug = tech.name
@@ -147,10 +165,12 @@ export async function getHomeTechnologies(
                   tech.technology_category ||
                   tech.name
                 : tech.technology_category || tech.name,
+
             description:
               locale === "ar"
                 ? tech.description_ar || tech.description || ""
                 : tech.description || "",
+
             icon: tech.custom_icon || "chip",
             image: erpFileUrl(tech.custom_image),
             href: `/technologies/${slug}`,
@@ -158,12 +178,16 @@ export async function getHomeTechnologies(
         });
       }
     } catch {
-      // Fallback
+      // Use fallback data if ERPNext is unavailable.
     }
   }
 
   return fallbackHomeTechnologies[locale];
 }
+
+// =========================================================
+// TECHNOLOGY CATALOG
+// =========================================================
 
 export async function getTechnologyCatalog(locale: Locale) {
   const [technologies, technologyItems] = await Promise.all([
@@ -177,14 +201,17 @@ export async function getTechnologyCatalog(locale: Locale) {
         "technology_category",
         "description",
         "description_ar",
+        "technology_category_ar",
         "image",
         "custom_image",
         "custom_icon",
         "features",
+        "page_header",
       ],
       {},
       cache,
     ),
+
     getLocalizedList<TechnologyItem>(
       "Technology Item",
       locale,
@@ -200,21 +227,58 @@ export async function getTechnologyCatalog(locale: Locale) {
       cache,
     ),
   ]);
-  return { technologies, technologyItems };
+
+  // DEBUG: Check the actual ERPNext response
+  console.log(
+    "[TECHNOLOGY PAGE HEADER DEBUG]",
+    technologies.map((technology) => ({
+      name: technology.name,
+      page_header: technology.page_header,
+      custom_image: technology.custom_image,
+    })),
+  );
+
+  const formattedTechnologies = technologies.map((technology) => ({
+    ...technology,
+    page_header: technology.page_header
+      ? erpFileUrl(technology.page_header)
+      : null,
+    custom_image: technology.custom_image
+      ? erpFileUrl(technology.custom_image)
+      : null,
+    image: technology.image ? erpFileUrl(technology.image) : null,
+  }));
+
+  const formattedTechnologyItems = technologyItems.map((item) => ({
+    ...item,
+    custom_image: item.custom_image ? erpFileUrl(item.custom_image) : null,
+  }));
+
+  return {
+    technologies: formattedTechnologies,
+    technologyItems: formattedTechnologyItems,
+  };
 }
+
+// =========================================================
+// TECHNOLOGY PAGE DATA
+// =========================================================
 
 export async function getTechnologyPageData(
   locale: Locale,
   technologySlug: string,
 ) {
   const catalog = await getTechnologyCatalog(locale);
-  const technology = catalog.technologies.find(
-    (record) =>
-      record.name
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, "-")
-        .replace(/^-|-$/g, "") === technologySlug,
-  );
+
+  const technology = catalog.technologies.find((record) => {
+    const slug = record.name
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-|-$/g, "");
+
+    return slug === technologySlug;
+  });
+
   if (!technology) return null;
 
   return {
@@ -225,18 +289,28 @@ export async function getTechnologyPageData(
   };
 }
 
+// =========================================================
+// TECHNOLOGY MENU
+// =========================================================
+
 export async function getTechnologyMenuFromErp(
   locale: Locale,
 ): Promise<MenuNode[]> {
   const { technologies } = await getTechnologyCatalog(locale);
+
   return technologies.map((technology) => ({
-    slug: technology.name.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
+    slug: technology.name
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-|-$/g, ""),
+
     title:
       locale === "ar"
         ? technology.technology_category_ar ||
           technology.technology_category ||
           technology.name
         : technology.technology_category || technology.name,
+
     image: technology.custom_image,
     icon: technology.custom_icon,
   }));

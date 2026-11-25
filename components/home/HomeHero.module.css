@@ -23,6 +23,10 @@
   object-position: right center;
 }
 
+.heroVideoFrameRtl .heroVideo {
+  transform: scaleX(-1);
+}
+
 .heroOverlay {
   position: absolute;
   inset: 0;
@@ -37,6 +41,16 @@
     transparent 64%
   );
   pointer-events: none;
+}
+
+.heroOverlayRtl {
+  background: linear-gradient(
+    270deg,
+    #020b2b 0%,
+    #020b2b 30%,
+    rgb(2 11 43 / 0.72) 42%,
+    transparent 64%
+  );
 }
 
 .glow {
@@ -368,6 +382,15 @@
   }
 
   .heroOverlay {
+    background: linear-gradient(
+      180deg,
+      transparent 0%,
+      rgb(2 11 43 / 0.65) 38%,
+      #020b2b 78%
+    );
+  }
+
+  .heroOverlayRtl {
     background: linear-gradient(
       180deg,
       transparent 0%,
