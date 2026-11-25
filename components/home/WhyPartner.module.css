@@ -45,6 +45,108 @@
   line-height: 1.65;
 }
 
+.vendorCarousel {
+  --vendor-marquee-duration: 36s;
+  inline-size: 100%;
+  margin-block-start: 3rem;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 10%,
+    #000 90%,
+    transparent
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 10%,
+    #000 90%,
+    transparent
+  );
+}
+
+.vendorTrack {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 48px;
+  inline-size: max-content;
+  animation: vendorMarquee var(--vendor-marquee-duration) linear infinite;
+}
+
+.vendorSet {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 48px;
+}
+
+/*
+Previous vendor slot rules retained for restoration:
+.vendorSet { gap: 15px; }
+.vendorCard { flex: 0 0 200px; block-size: 112px; padding: 1rem; }
+.vendorCard img {
+  inline-size: 100%;
+  block-size: auto;
+  max-inline-size: 180px;
+  max-block-size: 60px;
+}
+*/
+.vendorCard {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 160px;
+  inline-size: 160px;
+  block-size: 64px;
+  padding: 0;
+  border: none;
+  outline: none;
+  border-radius: var(--radius-md);
+  background: transparent;
+  box-shadow: none;
+}
+
+.vendorCard img {
+  display: block;
+  inline-size: auto;
+  block-size: auto;
+  max-inline-size: 100%;
+  max-block-size: 100%;
+  object-fit: contain;
+  object-position: center;
+  margin: 0;
+  /* Previous per-logo transform: scale(var(--vendor-logo-scale, 1)). */
+}
+
+.vendorCarousel:hover .vendorTrack {
+  animation-play-state: paused;
+}
+
+@keyframes vendorMarquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes vendorMarqueeRtl {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+:global([dir="rtl"]) .vendorTrack {
+  animation-name: vendorMarqueeRtl;
+}
+
 .actionWrap {
   display: flex;
   justify-content: center;
@@ -60,5 +162,33 @@
 @media (max-width: 580px) {
   .grid {
     grid-template-columns: 1fr;
+  }
+
+  .vendorCard {
+    flex-basis: 110px;
+    inline-size: 110px;
+    block-size: 44px;
+  }
+
+}
+
+@media (min-width: 581px) and (max-width: 1080px) {
+  .vendorCard {
+    flex-basis: 130px;
+    inline-size: 130px;
+    block-size: 52px;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vendorCarousel {
+    overflow-x: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .vendorTrack {
+    animation: none;
   }
 }

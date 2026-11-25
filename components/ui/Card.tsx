@@ -25,6 +25,9 @@ export type CardProps = {
   delay?: number;
   duration?: number;
   disableReveal?: boolean;
+  revealY?: number;
+  revealScale?: number;
+  revealViewportAmount?: number;
   className?: string;
 };
 
@@ -46,6 +49,9 @@ export function Card({
   delay,
   duration = 0.75,
   disableReveal = false,
+  revealY,
+  revealScale,
+  revealViewportAmount,
   className,
 }: CardProps) {
   const content = (
@@ -120,7 +126,14 @@ export function Card({
   return disableReveal ? (
     card
   ) : (
-    <Reveal as="li" delay={delay} duration={duration}>
+    <Reveal
+      as="li"
+      delay={delay}
+      duration={duration}
+      offsetY={revealY}
+      initialScale={revealScale}
+      viewportAmount={revealViewportAmount}
+    >
       {card}
     </Reveal>
   );

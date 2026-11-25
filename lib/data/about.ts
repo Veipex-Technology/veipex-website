@@ -208,6 +208,7 @@ const fallbackPresence: Record<Locale, PresenceCountry[]> = {
       countryName: "Egypt",
       capitalCity: "Cairo",
       role: "North Africa Operations & Technical Delivery Hub",
+      countryImage: "/images/egypt-presence.jpg",
       address: "Smart Village / New Cairo, Cairo, Egypt",
       phone: "+20 2 0000 0000",
       email: "egypt@veipex.com",
@@ -250,6 +251,7 @@ const fallbackPresence: Record<Locale, PresenceCountry[]> = {
       countryName: "جمهورية مصر العربية",
       capitalCity: "القاهرة",
       role: "مركز عمليات شمال أفريقيا والتسليم الهندسي والتقني",
+      countryImage: "/images/egypt-presence.jpg",
       address: "القرية الذكية / القاهرة الجديدة، القاهرة، مصر",
       phone: "+20 2 0000 0000",
       email: "egypt@veipex.com",
@@ -426,7 +428,9 @@ export async function getRegionalPresence(
             address: record.address?.trim() || undefined,
             phone: record.phone?.trim() || undefined,
             email: record.email?.trim() || undefined,
-            countryImage: erpFileUrl(record.country_image) ?? undefined,
+            countryImage:
+              erpFileUrl(record.country_image) ??
+              (code === "EG" ? "/images/egypt-presence.jpg" : undefined),
           };
         })
         .filter((record): record is PresenceCountry => record !== null)

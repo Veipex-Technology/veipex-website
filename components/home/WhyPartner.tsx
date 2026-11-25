@@ -1,8 +1,12 @@
+"use client";
+
+import { useState } from "react";
 import { ButtonLink } from "@/components/ui/Button";
 import { Icon, type IconName } from "@/components/ui/Icon";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { localizedPath, type Locale } from "@/lib/i18n/config";
+import { vendorLogos } from "@/lib/data/vendorLogos";
 import styles from "./WhyPartner.module.css";
 
 export type WhyPartnerReason = {
@@ -28,6 +32,25 @@ export function WhyPartner({
   cta,
   reasons,
 }: WhyPartnerProps) {
+  const [failedLogos, setFailedLogos] = useState<Set<string>>(
+    () => new Set(),
+  );
+  const availableVendorLogos = vendorLogos.filter(
+    (logo) => logo.src && logo.src.trim() !== "" && !failedLogos.has(logo.src),
+  );
+
+  const handleLogoError = (src: string) => {
+    setFailedLogos((current) => {
+      if (current.has(src)) {
+        return current;
+      }
+
+      const next = new Set(current);
+      next.add(src);
+      return next;
+    });
+  };
+
   return (
     <section className="section" aria-labelledby="why-partner-title">
       <div className="container">
@@ -48,6 +71,32 @@ export function WhyPartner({
               <p className={styles.reasonDescription}>{reason.description}</p>
             </Reveal>
           ))}
+        </div>
+
+        <div className={styles.vendorCarousel} aria-label="Technology vendors">
+          <div className={styles.vendorTrack}>
+            {[0, 1].map((set) => (
+              <div
+                className={styles.vendorSet}
+                key={set}
+                aria-hidden={set === 1}
+              >
+                {availableVendorLogos.map((logo) => (
+                  <div className={styles.vendorCard} key={`${set}-${logo.src}`}>
+                    {/* Previous per-logo scale style is disabled after asset normalization. */}
+                    <img
+                      src={logo.src}
+                      alt={logo.name}
+                      width={180}
+                      height={60}
+                      loading="lazy"
+                      onError={() => handleLogoError(logo.src)}
+                    />
+                  </div>
+                ))}
+              </div>
+            ))}
+          </div>
         </div>
 
         <div className={styles.actionWrap}>

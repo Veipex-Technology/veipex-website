@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import type { CSSProperties } from "react";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { Icon } from "@/components/ui/Icon";
@@ -178,12 +177,20 @@ export default async function SubItemListPage({
     <>
       <header
         className={`${styles.header} ${coverImage ? styles.headerWithImage : ""}`}
-        style={
-          coverImage
-            ? ({ "--cover-image": `url(${coverImage})` } as CSSProperties)
-            : undefined
-        }
       >
+        {coverImage ? (
+          <Image
+            className={styles.headerImage}
+            src={coverImage}
+            alt=""
+            fill
+            sizes="100vw"
+            priority
+          />
+        ) : null}
+        {coverImage ? (
+          <div className={styles.headerOverlay} aria-hidden="true" />
+        ) : null}
         <div className="container">
           <div className={styles.headerContent}>
             <span className="eyebrow">

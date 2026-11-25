@@ -1,11 +1,11 @@
 "use client";
 
-import { useRef, useState } from "react";
-import { Swiper, SwiperSlide } from "swiper/react";
-import { Autoplay, EffectCube } from "swiper/modules";
-import type { Swiper as SwiperInstance } from "swiper/types";
+// import { useRef, useState } from "react";
+// import { Swiper, SwiperSlide } from "swiper/react";
+// import { Autoplay, EffectCube } from "swiper/modules";
+// import type { Swiper as SwiperInstance } from "swiper/types";
 import { ButtonLink } from "@/components/ui/Button";
-import { Icon } from "@/components/ui/Icon";
+// import { Icon } from "@/components/ui/Icon";
 import { localizedPath, type Locale } from "@/lib/i18n/config";
 import styles from "./HomeHero.module.css";
 
@@ -35,14 +35,26 @@ export function HomeHero({
   headlineBody,
   ctaLabel,
   ctaHref,
-  slides,
+  // slides,
 }: HomeHeroProps) {
-  const [current, setCurrent] = useState(0);
-  const [isSwiperReady, setIsSwiperReady] = useState(false);
-  const swiperRef = useRef<SwiperInstance | null>(null);
+  // const [current, setCurrent] = useState(0);
+  // const [isSwiperReady, setIsSwiperReady] = useState(false);
+  // const swiperRef = useRef<SwiperInstance | null>(null);
 
   return (
     <section className={styles.hero} aria-labelledby="hero-headline">
+      <div className={styles.heroVideoFrame} aria-hidden="true">
+        <video
+          className={styles.heroVideo}
+          src="/hero%20sec.mp4"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+        />
+      </div>
+      <div className={styles.heroOverlay} aria-hidden="true" />
       <div className={styles.glow} aria-hidden="true" />
       <div className={`container ${styles.inner}`}>
         {/* Left column: Main headline + positioning + primary CTA */}
@@ -67,10 +79,8 @@ export function HomeHero({
 
         {/* Right column: Interactive Animated Swiper / Carousel card */}
         <div className={styles.carouselCol}>
-          <div
-            className={`${styles.carouselShell} ${isSwiperReady ? styles.carouselShellReady : ""}`}
-          >
-            <Swiper
+          <div className={styles.carouselShell}>
+            {/* <Swiper
               className={styles.swiper}
               modules={[Autoplay, EffectCube]}
               effect="cube"
@@ -122,10 +132,10 @@ export function HomeHero({
                   </div>
                 </SwiperSlide>
               ))}
-            </Swiper>
+            </Swiper> */}
 
-            <div className={styles.cardFooter}>
-              {/* Dots navigation */}
+            {/* <div className={styles.cardFooter}>
+              Dots navigation
               <div className={styles.dots} role="tablist" aria-label="Slides">
                 {slides.map((slide, idx) => (
                   <button
@@ -140,7 +150,7 @@ export function HomeHero({
                 ))}
               </div>
 
-              {/* Arrow controls */}
+              Arrow controls
               <div className={styles.arrows}>
                 <button
                   type="button"
@@ -159,7 +169,7 @@ export function HomeHero({
                   <Icon name="chevron" size={18} />
                 </button>
               </div>
-            </div>
+            </div> */}
           </div>
         </div>
       </div>

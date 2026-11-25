@@ -175,6 +175,7 @@ html[lang="ar"] .countryName {
 .media {
   position: relative;
   isolation: isolate;
+  overflow: hidden;
   flex: 1 1 0;
   min-block-size: 12rem;
 }
@@ -195,7 +196,8 @@ html[lang="ar"] .countryName {
 }
 
 .image {
-  object-fit: contain;
+  object-fit: cover;
+  object-position: center;
 }
 
 .placeholder {

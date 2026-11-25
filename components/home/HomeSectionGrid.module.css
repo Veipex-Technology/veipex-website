@@ -24,6 +24,62 @@
   line-clamp: 4;
 }
 
+.productCard {
+  transition:
+    translate var(--duration) var(--ease-out),
+    box-shadow var(--duration) var(--ease-out);
+}
+
+.productCard:hover,
+.productCard:focus-visible {
+  translate: 0 -8px;
+  box-shadow: var(--shadow-lg);
+}
+
+.productCard img {
+  transition: scale 0.6s var(--ease-out);
+}
+
+.productCard:hover img,
+.productCard:focus-visible img {
+  scale: 1.06;
+}
+
+.productCard:hover .more svg,
+.productCard:focus-visible .more svg {
+  translate: 4px 0;
+}
+
+:global([dir="rtl"]) .productCard:hover .more svg,
+:global([dir="rtl"]) .productCard:focus-visible .more svg {
+  translate: -4px 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .productCard,
+  .productCard img,
+  .productCard .more svg {
+    transition: none;
+  }
+
+  .productCard:hover,
+  .productCard:focus-visible {
+    translate: none;
+  }
+
+  .productCard:hover img,
+  .productCard:focus-visible img {
+    scale: 1;
+  }
+
+  .productCard:hover .more svg,
+  .productCard:focus-visible .more svg,
+  :global([dir="rtl"]) .productCard:hover .more svg,
+  :global([dir="rtl"]) .productCard:focus-visible .more svg {
+    translate: none;
+  }
+}
+
 .bottomAction {
   display: flex;
   justify-content: center;
