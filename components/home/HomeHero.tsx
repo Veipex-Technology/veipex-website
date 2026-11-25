@@ -43,7 +43,12 @@ export function HomeHero({
 
   return (
     <section className={styles.hero} aria-labelledby="hero-headline">
-      <div className={styles.heroVideoFrame} aria-hidden="true">
+      <div
+        className={`${styles.heroVideoFrame} ${
+          locale === "ar" ? styles.heroVideoFrameRtl : ""
+        }`}
+        aria-hidden="true"
+      >
         <video
           className={styles.heroVideo}
           src="/hero%20sec.mp4"
@@ -54,7 +59,12 @@ export function HomeHero({
           preload="auto"
         />
       </div>
-      <div className={styles.heroOverlay} aria-hidden="true" />
+      <div
+        className={`${styles.heroOverlay} ${
+          locale === "ar" ? styles.heroOverlayRtl : ""
+        }`}
+        aria-hidden="true"
+      />
       <div className={styles.glow} aria-hidden="true" />
       <div className={`container ${styles.inner}`}>
         {/* Left column: Main headline + positioning + primary CTA */}
