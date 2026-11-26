@@ -7,6 +7,7 @@ import styles from "./AboutPresence.module.css";
 /** Desktop and tablet column caps; the row wraps beyond these. */
 const MAX_COLUMNS = 4;
 const MAX_TABLET_COLUMNS = 2;
+const PRESENCE_ORDER: PresenceCountry["code"][] = ["EG", "KE", "AE", "SA"];
 
 export type AboutPresenceProps = {
   eyebrow: string;
@@ -25,9 +26,13 @@ export function AboutPresence({
 }: AboutPresenceProps) {
   if (countries.length === 0) return null;
 
+  const orderedCountries = [...countries].sort(
+    (a, b) =>
+      PRESENCE_ORDER.indexOf(a.code) - PRESENCE_ORDER.indexOf(b.code),
+  );
   const stageStyle = {
-    "--cols": Math.min(countries.length, MAX_COLUMNS),
-    "--cols-tablet": Math.min(countries.length, MAX_TABLET_COLUMNS),
+    "--cols": Math.min(orderedCountries.length, MAX_COLUMNS),
+    "--cols-tablet": Math.min(orderedCountries.length, MAX_TABLET_COLUMNS),
   } as CSSProperties;
 
   return (
@@ -44,7 +49,7 @@ export function AboutPresence({
         />
 
         <div className={styles.stage} style={stageStyle}>
-          {countries.map((country, index) => (
+          {orderedCountries.map((country, index) => (
             <PresenceTerritory
               key={country.id}
               country={country}
