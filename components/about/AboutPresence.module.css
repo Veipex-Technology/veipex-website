@@ -55,7 +55,9 @@
   flex: 1;
   flex-direction: column;
   min-inline-size: 0;
-  min-block-size: clamp(34rem, 78vh, 44rem);
+  min-block-size: 28rem;
+  overflow: hidden;
+  background: #0a0a23;
   border-inline-start: 1px solid var(--line);
   border-block-end: 1px solid var(--line);
   transform: translate3d(0, var(--lift, 0px), 0) perspective(900px)
@@ -81,13 +83,13 @@
 
 .body {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: 1.25rem;
+  gap: 1rem;
   min-block-size: 0;
-  padding: clamp(1.25rem, 1rem + 0.8vw, 1.75rem);
+  padding: clamp(1.125rem, 0.9rem + 0.5vw, 1.25rem);
 }
 
 .top {
@@ -114,8 +116,8 @@
   gap: 0.45rem;
   padding: 0.3rem 0.7rem;
   border-radius: var(--radius-pill);
-  background: rgb(0 190 166 / 0.1);
-  color: #00776b;
+  background: rgb(0 190 166 / 0.25);
+  color: rgb(255 255 255 / 0.92);
   font-size: 0.75rem;
   font-weight: 600;
 }
@@ -146,7 +148,8 @@
 }
 
 .countryName {
-  font-size: clamp(1.6rem, 1.25rem + 1vw, 2.4rem);
+  color: #fff;
+  font-size: clamp(1.35rem, 1.1rem + 0.75vw, 2rem);
   font-weight: 800;
   line-height: 1.05;
   letter-spacing: -0.02em;
@@ -162,22 +165,39 @@ html[lang="ar"] .countryName {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: var(--tracking-eyebrow);
-  color: var(--color-primary);
+  color: rgb(255 255 255 / 0.85);
 }
 
 .role {
   font-size: 0.9rem;
   line-height: 1.55;
-  color: var(--color-muted);
+  color: rgb(255 255 255 / 0.85);
 }
 
-/* Image area takes the height left after the text and contacts */
 .media {
-  position: relative;
   isolation: isolate;
   overflow: hidden;
-  flex: 1 1 0;
-  min-block-size: 12rem;
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  min-block-size: 0;
+  pointer-events: none;
+}
+
+.media::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    to top,
+    rgb(10 10 35 / 0.85) 0%,
+    rgb(10 10 35 / 0.35) 50%,
+    rgb(10 10 35 / 0.15) 100%
+  );
 }
 
 .media::before {
@@ -196,42 +216,32 @@ html[lang="ar"] .countryName {
 }
 
 .image {
+  position: relative;
+  z-index: 0;
+  inline-size: 100%;
+  block-size: 100%;
   object-fit: cover;
   object-position: center;
 }
 
-.placeholder {
-  position: absolute;
-  inset-block-start: 50%;
-  inset-inline-start: 50%;
-  transform: translate(-50%, -50%);
-  display: grid;
-  place-items: center;
-  inline-size: min(70%, 15rem);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  border: 1px dotted rgb(91 63 208 / 0.45);
-  background-image: radial-gradient(
-    rgb(91 63 208 / 0.22) 1px,
-    transparent 1.4px
-  );
-  background-size: 12px 12px;
-  color: #3c2b8a;
-  font-size: 1.5rem;
-  font-weight: 800;
-  letter-spacing: 0.12em;
+.top,
+.heading,
+.contacts {
+  position: relative;
+  z-index: 2;
 }
 
 .contacts {
   display: grid;
   gap: 0.25rem;
   margin: 0;
-  padding: 0.75rem 0 0;
+  margin-block-start: auto;
+  padding: 0.65rem 0 0;
   list-style: none;
   border-block-start: 1px solid var(--line);
   font-size: 0.875rem;
   line-height: 1.5;
-  color: var(--color-body);
+  color: rgb(255 255 255 / 0.85);
 }
 
 .contactItem {
@@ -250,16 +260,16 @@ html[lang="ar"] .countryName {
 
 .contactIcon {
   flex: none;
-  color: var(--color-primary);
+  color: rgb(221 217 255 / 0.95);
 }
 
 .contactLink {
-  color: inherit;
+  color: rgb(255 255 255 / 0.85);
   text-decoration: none;
 }
 
 .contactLink:hover {
-  color: var(--color-primary);
+  color: #fff;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -300,7 +310,7 @@ html[lang="ar"] .countryName {
   }
 
   .territory:hover .contacts {
-    color: var(--color-ink);
+    color: rgb(255 255 255 / 0.85);
   }
 
   .stage:has(.territory:hover) .territory:not(:hover) {
@@ -399,15 +409,11 @@ html[lang="ar"] .countryName {
   }
 
   .body {
-    padding: 1.25rem;
+    padding: 1.125rem;
   }
 
   .media {
-    flex: none;
-    inline-size: min(100%, 17rem);
-    min-block-size: 0;
-    aspect-ratio: 4 / 3;
-    margin-inline: auto;
+    inline-size: 100%;
   }
 }
 

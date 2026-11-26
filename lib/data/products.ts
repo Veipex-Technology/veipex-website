@@ -341,7 +341,7 @@ export async function getHomeSubItemLists(
               description:
                 subItemList.description || subItemList.page_description || "",
 
-              image: subItemList.cover_image || null,
+              image: subItemList.image || null,
 
               icon: subItemList.custom_icon || "layers",
 
