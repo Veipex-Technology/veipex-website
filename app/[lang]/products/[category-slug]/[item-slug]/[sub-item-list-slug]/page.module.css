@@ -18,7 +18,7 @@
   inline-size: 100%;
   block-size: 100%;
   object-fit: cover;
-  object-position: center top;
+  object-position: center;
 }
 
 .headerOverlay {
@@ -68,13 +68,18 @@
   max-inline-size: 760px;
   margin-block-start: 1.25rem;
   font-size: var(--fs-lead);
-  color: var(--color-body);
+  color: #1d1e23;
+}
+
+.headerDescription :global(.ql-editor),
+.headerDescription :global(.ql-editor) p {
+  color: #1d1e23;
 }
 
 .headerSubtitle {
   max-inline-size: 900px;
   margin-block-start: 0.75rem;
-  color: var(--color-body);
+  color: #1d1e23;
   font-size: var(--fs-lead);
 }
 
@@ -309,7 +314,7 @@
   }
 
   .headerImage {
-    object-position: center top;
+    object-position: center;
   }
 
   .filterToggle {

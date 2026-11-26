@@ -13,12 +13,12 @@
   z-index: -1; /* image always behind the text */
   background: var(--hero-image) center / cover;
   content: "";
-  opacity: 0;
+  opacity: 0.55;
   pointer-events: none;
 }
 
 .headerWithImage::before {
-  opacity: 0.45; /* unchanged */
+  opacity: 0.55; /* unchanged */
 }
 
 .header .container {

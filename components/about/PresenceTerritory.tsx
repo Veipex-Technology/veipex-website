@@ -22,6 +22,13 @@ export type PresenceTerritoryProps = {
 
 const TILT_LIMIT_DEG = 4;
 
+const fallbackCountryImages: Record<PresenceCountry["code"], string> = {
+  EG: "https://images.unsplash.com/photo-1539650116574-75c0c6d73f6e?auto=format&fit=crop&w=1200&q=80",
+  SA: "https://images.unsplash.com/photo-1539650116574-75c0c6d73f6e?auto=format&fit=crop&w=1200&q=80",
+  AE: "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1200&q=80",
+  KE: "https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=1200&q=80",
+};
+
 const clamp01 = (value: number) => Math.min(1, Math.max(0, value));
 
 const prefersReducedMotion = () =>
@@ -37,7 +44,9 @@ export function PresenceTerritory({
   const frameRef = useRef(0);
   const pointerRef = useRef<{ x: number; y: number } | null>(null);
   const headingId = useId();
-  const [imageFailed, setImageFailed] = useState(false);
+  const [imageFailed, setImageFailed] = useState<
+    "primary" | "fallback" | "none"
+  >("primary");
 
   // Reveal the panel once it enters the viewport.
   useEffect(() => {
@@ -109,7 +118,12 @@ export function PresenceTerritory({
     article.style.setProperty("--ry", "0deg");
   };
 
-  const imageSrc = imageFailed ? undefined : country.countryImage;
+  const imageSrc =
+    imageFailed === "none"
+      ? undefined
+      : imageFailed === "fallback"
+        ? fallbackCountryImages[country.code]
+        : country.countryImage || fallbackCountryImages[country.code];
   const phoneHref = country.phone
     ? `tel:${country.phone.replace(/[^\d+]/g, "")}`
     : null;
@@ -169,13 +183,15 @@ export function PresenceTerritory({
                 unoptimized
                 sizes="(max-width: 580px) 80vw, (max-width: 1100px) 50vw, 25vw"
                 className={styles.image}
-                onError={() => setImageFailed(true)}
+                onError={() =>
+                  setImageFailed((state) =>
+                    state === "primary" && country.countryImage
+                      ? "fallback"
+                      : "none",
+                  )
+                }
               />
-            ) : (
-              <span className={styles.placeholder} aria-hidden="true">
-                {country.code}
-              </span>
-            )}
+            ) : null}
           </div>
 
           {hasContacts ? (

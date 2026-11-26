@@ -207,7 +207,7 @@ export default async function SubItemListPage({
             ) : null}
           </div>
           {pageDescription ? (
-            <p
+            <div
               className={styles.headerDescription}
               dangerouslySetInnerHTML={{ __html: pageDescription }}
             />
