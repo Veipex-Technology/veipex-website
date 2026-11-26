@@ -24,7 +24,7 @@ const TILT_LIMIT_DEG = 4;
 
 const fallbackCountryImages: Record<PresenceCountry["code"], string> = {
   EG: "https://images.unsplash.com/photo-1539650116574-75c0c6d73f6e?auto=format&fit=crop&w=1200&q=80",
-  SA: "https://images.unsplash.com/photo-1539650116574-75c0c6d73f6e?auto=format&fit=crop&w=1200&q=80",
+  SA: "https://images.unsplash.com/photo-1586724237569-f3d0c1dee8c6?auto=format&fit=crop&w=1200&q=80",
   AE: "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1200&q=80",
   KE: "https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=1200&q=80",
 };
@@ -128,7 +128,8 @@ export function PresenceTerritory({
     ? `tel:${country.phone.replace(/[^\d+]/g, "")}`
     : null;
   const hasContacts = Boolean(
-    country.address || country.phone || country.email,
+    country.address ||
+    (country.code === "EG" && (country.phone || country.email)),
   );
 
   return (
@@ -140,6 +141,7 @@ export function PresenceTerritory({
       <article
         ref={articleRef}
         className={styles.territory}
+        data-country={country.code}
         aria-labelledby={headingId}
         onPointerMove={handlePointerMove}
         onPointerLeave={handlePointerLeave}
@@ -202,7 +204,7 @@ export function PresenceTerritory({
                   <span>{country.address}</span>
                 </li>
               ) : null}
-              {country.phone && phoneHref ? (
+              {country.code === "EG" && country.phone && phoneHref ? (
                 <li className={styles.contactItem}>
                   <Icon name="phone" size={16} className={styles.contactIcon} />
                   <a className={styles.contactLink} href={phoneHref} dir="ltr">
@@ -210,7 +212,7 @@ export function PresenceTerritory({
                   </a>
                 </li>
               ) : null}
-              {country.email ? (
+              {country.code === "EG" && country.email ? (
                 <li className={styles.contactItem}>
                   <Icon name="mail" size={16} className={styles.contactIcon} />
                   <a
