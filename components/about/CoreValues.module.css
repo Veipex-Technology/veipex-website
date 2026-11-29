@@ -299,17 +299,17 @@ html[dir="rtl"] .progress {
    Motion (only when the user has not requested reduced motion)
    ========================================================================== */
 @media (prefers-reduced-motion: no-preference) {
-  html.js .root:not([data-revealed]) .intro,
-  html.js .root:not([data-revealed]) .row,
-  html.js .root:not([data-revealed]) .node {
+  :global(html.js) .root:not([data-revealed]) .intro,
+  :global(html.js) .root:not([data-revealed]) .row,
+  :global(html.js) .root:not([data-revealed]) .node {
     opacity: 0;
   }
 
-  html.js .root:not([data-revealed]) .anchorLine {
+  :global(html.js) .root:not([data-revealed]) .anchorLine {
     transform: scaleY(0);
   }
 
-  html.js .root:not([data-revealed]) .line {
+  :global(html.js) .root:not([data-revealed]) .line {
     transform: scaleX(0);
   }
 

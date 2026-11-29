@@ -31,9 +31,8 @@ export function CoreValues({ item, locale }: CoreValuesProps) {
 
     const observer = new IntersectionObserver(
       (entries) => {
-        if (!entries.some((entry) => entry.isIntersecting)) return;
-        root.setAttribute("data-revealed", "");
-        observer.disconnect();
+        const isVisible = entries.some((entry) => entry.isIntersecting);
+        root.toggleAttribute("data-revealed", isVisible);
       },
       { threshold: 0.15, rootMargin: "0px 0px -8% 0px" },
     );

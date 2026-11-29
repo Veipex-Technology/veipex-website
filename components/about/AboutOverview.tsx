@@ -88,9 +88,7 @@ export function AboutOverview({ locale, data }: AboutOverviewProps) {
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          if (!entry.isIntersecting) continue;
-          entry.target.setAttribute("data-revealed", "");
-          observer.unobserve(entry.target);
+          entry.target.toggleAttribute("data-revealed", entry.isIntersecting);
         }
       },
       { threshold: 0.12, rootMargin: "0px 0px -8% 0px" },
