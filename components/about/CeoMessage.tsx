@@ -179,12 +179,17 @@ export function CeoMessage({ locale }: CeoMessageProps) {
                     src="/images/Ceo-image.jpeg"
                     alt="Mona Abdelfatah, CEO of Veipex"
                     fill
-                    sizes="(max-width: 768px) 60vw, 280px"
+                    sizes="(max-width: 1000px) 100vw, 400px"
                     className={styles.bustPhoto}
                   />
                 </span>
                 <span className={styles.placeholderLabel}>
-                  {locale === "ar" ? "الصورة قريباً" : "Photo coming soon"}
+                  <span className={styles.placeholderTitle}>
+                    {locale === "ar" ? "رئيس مجلس الإدارة" : "Chairman & CEO"}
+                  </span>
+                  <span className={styles.placeholderName}>
+                    {locale === "ar" ? "منى عبد الفتاح" : "Mona Abdelfatah"}
+                  </span>
                 </span>
               </span>
             </div>
