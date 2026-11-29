@@ -407,7 +407,73 @@
     "title": "Technology Partners That Move Business Forward",
     "description": "Explore the global technology partners we work with to deliver trusted solutions and dependable outcomes.",
     "becomePartner": "Become A Partner",
-    "empty": "Partner information is currently unavailable."
+    "empty": "Partner information is currently unavailable.",
+    "hero": {
+      "eyebrow": "OUR TECHNOLOGY ECOSYSTEM",
+      "titleLines": ["Powering Business Growth", "Through Global Technology", "Partnerships"],
+      "descriptionLines": ["We connect businesses with leading technology", "providers and integrated solutions that address complex business challenges,", "strengthen operational capabilities, and create new opportunities for growth."],
+      "imageAlt": "Veipex technology ecosystem",
+      "callUs": "Call us",
+      "phoneNumber": "+20 2 2746 9517",
+      "phoneHref": "+20227469517"
+    },
+    "approach": {
+      "eyebrow": "Our approach",
+      "title": "Partnership models built for shared growth",
+      "description": "Choose the collaboration model that matches your market, capabilities, and ambitions.",
+      "explore": "Explore more",
+      "models": [
+        { "title": "Reseller Partner", "description": "Extend your portfolio with enterprise technology and a team that supports every opportunity.", "icon": "store" },
+        { "title": "Technology Partner", "description": "Connect your products with a regional distribution and solutions ecosystem.", "icon": "handshake" },
+        { "title": "Referral Partner", "description": "Create value for your network by connecting organizations with the right specialists.", "icon": "users" }
+      ]
+    },
+    "story": {
+      "imageAlt": "Reserved Veipex partnership image spaces",
+      "eyebrow": "Why Veipex",
+      "title": "A partner platform designed around your success",
+      "description": "Veipex combines a curated technology portfolio with architecture, enablement, logistics, and support for partners across the Middle East and Africa.",
+      "partnerStatLabel": "Listed partner organizations",
+      "moreAbout": "More about us",
+      "ceoName": "Mona Abdelfatah",
+      "ceoTitle": "Chairman & CEO",
+      "satisfaction": "24/7",
+      "satisfactionLabel": "Technical support",
+      "skillsTitle": "Premium capabilities",
+      "skills": ["VoIP", "PBX", "Cybersecurity", "Software"]
+    },
+    "services": {
+      "eyebrow": "Partner services",
+      "title": "Grow Faster With the Right Backing",
+      "description": "Access a proven portfolio, expert onboarding and transparent performance tracking designed to turn new partners into long-term success stories.",
+      "items": [
+        { "title": "Access to exclusive product portfolio", "description": "", "icon": "layers" },
+        { "title": "High-margin opportunities & flexible pricing", "description": "", "icon": "chart" },
+        { "title": "Technical onboarding and demo support", "description": "", "icon": "graduation" },
+        { "title": "Co-branded marketing materials & regional exposure", "description": "", "icon": "globe" },
+        { "title": "CRM-based reporting and partner performance tracking", "description": "", "icon": "server" },
+        { "title": "Dedicated channel success team", "description": "", "icon": "support" }
+      ]
+    },
+    "onboarding": {
+      "eyebrow": "Reseller enablement",
+      "title": "Veipex Reseller Onboarding Program",
+      "description": "A clear path from first conversation to a capable, supported market launch.",
+      "steps": [
+        { "label": "Step 1: Connect", "title": "Start the Conversation", "bullets": ["Submit inquiry via portal or direct outreach", "Join discovery call to explore goals", "NDA issued if needed"] },
+        { "label": "Step 2: Qualify", "title": "Profile Evaluation", "bullets": ["Review of industries, regions, technical capacity", "Analyze revenue scale & branch footprint", "Strategic fit confirmed"] },
+        { "label": "Step 3: Partner", "title": "Agreement & Access", "bullets": ["Commercial terms finalized", "Reseller contract signed", "Portal & CRM login shared"] },
+        { "label": "Step 4: Enable", "title": "Training & Activation", "bullets": ["Product training for VoIP, PBX, Cybersecurity, Software", "Toolkits: pricing, brochures, onboarding guides", "Sales enablement portal activated"] },
+        { "label": "Step 5: Launch", "title": "Market Entry", "bullets": ["Co-marketing materials shared", "Optional joint campaign planning", "Channel Manager assigned"] },
+        { "label": "Step 6: Grow", "title": "Performance & Expansion", "bullets": ["Monthly KPI reviews and feedback", "Portfolio updates and support", "New verticals and territory growth"] }
+      ]
+    },
+    "cta": {
+      "eyebrow": "Build together",
+      "title": "Ready to grow with Veipex?",
+      "description": "Tell us about your organization and let us explore the right partnership model together.",
+      "contactTeam": "Contact our team"
+    }
   },
   "technologyDetail": {
     "itemsTitle": "Related Technology Items",
