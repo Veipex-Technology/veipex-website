@@ -228,8 +228,9 @@
 .placeholder {
   position: absolute;
   inset: 0;
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   overflow: hidden;
   background:
     linear-gradient(rgb(255 255 255 / 0.04) 1px, transparent 1px),
@@ -255,9 +256,11 @@
 }
 
 .bust {
+  --bust-grow: 100px;
   position: relative;
-  inline-size: 58%;
+  inline-size: min(calc(58% + var(--bust-grow)), 90%);
   aspect-ratio: 1 / 1.15;
+  transform: translateX(12px);
   border-radius: 48% 48% 24% 24%;
   background: linear-gradient(
     145deg,
@@ -316,14 +319,40 @@
 
 .placeholderLabel {
   position: absolute;
-  inset-block-end: 1.25rem;
+  inset-block-end: 0.75rem;
+  inset-inline-start: 50%;
+  z-index: 2;
+  inline-size: max-content;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.1rem;
   padding: 0.45rem 0.8rem;
   border: 1px solid rgb(255 255 255 / 0.2);
   border-radius: var(--radius-pill);
   background: rgb(18 16 58 / 0.55);
   color: #fff;
   font-size: 0.75rem;
-  font-weight: 700;
+  font-weight: 400;
+  line-height: 1.35;
+  text-align: center;
+  white-space: nowrap;
+  transform: translateX(calc(-50% + 12px));
+}
+
+:global(html[dir="rtl"]) .placeholderLabel {
+  transform: translateX(calc(50% + 12px));
+}
+
+.placeholderTitle {
+  font-size: 0.68rem;
+  font-weight: 500;
+}
+
+.placeholderName {
+  font-size: 0.75rem;
+  font-weight: 800;
 }
 
 .badge {
@@ -454,6 +483,10 @@ html[dir="rtl"] .badge {
 }
 
 @media (max-width: 760px) {
+  .bust {
+    --bust-grow: 40px;
+  }
+
   .inner {
     grid-template-columns: minmax(0, 1fr);
     gap: 3rem;
