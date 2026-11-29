@@ -2,7 +2,6 @@
   position: relative;
   overflow: hidden;
   background: #070b1d;
-  border-block-end: 1px solid rgb(123 97 255 / 0.25);
 }
 
 .layout {
@@ -62,60 +61,6 @@
   flex-wrap: wrap;
   gap: 1rem;
   margin-block-start: 0.75rem;
-}
-
-.visual {
-  position: relative;
-  inline-size: 100%;
-}
-
-.imageFrame {
-  position: relative;
-  aspect-ratio: 473 / 95;
-  min-block-size: clamp(8rem, 20vw, 18rem);
-  overflow: hidden;
-  border: 0;
-  border-radius: 0;
-  background: var(--color-primary);
-  box-shadow: 0 28px 70px -32px rgb(22 18 64 / 0.6);
-  isolation: isolate;
-}
-
-.imageFrame::after {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background: linear-gradient(
-    145deg,
-    rgb(22 18 64 / 0.04),
-    transparent 48%,
-    rgb(22 18 64 / 0.35)
-  );
-  content: "";
-  pointer-events: none;
-}
-
-.image {
-  object-fit: cover;
-  object-position: center 58%;
-  transition: transform 900ms var(--ease-out);
-}
-
-.imageFrame:hover .image {
-  transform: scale(1.04);
-}
-
-.imageGlow {
-  position: absolute;
-  inset-inline-end: -12%;
-  inset-block-start: -8%;
-  z-index: 2;
-  inline-size: 12rem;
-  block-size: 12rem;
-  border-radius: 50%;
-  background: rgb(123 97 255 / 0.3);
-  filter: blur(35px);
-  pointer-events: none;
 }
 
 .imageLabel {
@@ -179,16 +124,6 @@
 @media (max-width: 768px) {
   .layout {
     grid-template-columns: 1fr;
-  }
-
-  .visual {
-    max-inline-size: 42rem;
-    inline-size: 100%;
-  }
-
-  .imageFrame {
-    min-block-size: 8rem;
-    transform: none;
   }
 
   .featureDivider {
