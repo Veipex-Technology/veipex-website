@@ -46,6 +46,12 @@ export type TechnologyItem = FrappeIconField & {
   assigned_to_technology_category: string | null;
   description: string | null;
   custom_image: string | null;
+
+  // Original ERPNext field (misspelled in ERPNext)
+  image_of_teechnology_item: string | null;
+
+  // Correct frontend property
+  image_of_technology_item?: string | null;
 };
 
 const cache = {
@@ -222,6 +228,7 @@ export async function getTechnologyCatalog(locale: Locale) {
         "description",
         "custom_image",
         "custom_icon",
+        "image_of_teechnology_item",
       ],
       {},
       cache,
@@ -251,7 +258,12 @@ export async function getTechnologyCatalog(locale: Locale) {
 
   const formattedTechnologyItems = technologyItems.map((item) => ({
     ...item,
+
     custom_image: item.custom_image ? erpFileUrl(item.custom_image) : null,
+
+    image_of_technology_item: item.image_of_teechnology_item
+      ? erpFileUrl(item.image_of_teechnology_item)
+      : null,
   }));
 
   return {

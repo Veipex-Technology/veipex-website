@@ -85,16 +85,7 @@ export default async function AboutUsPage({ params }: AboutPageProps) {
 
   return (
     <>
-      {/* 1. Page header/banner with prominent primary "Book A Demo" CTA */}
-      {/* <AboutHeader
-        locale={lang}
-        eyebrow={p.header.eyebrow}
-        title={p.header.title}
-        description={p.header.description}
-        bookDemoLabel={p.header.bookDemo}
-        exploreSolutionsLabel={p.header.exploreSolutions}
-        highlights={p.header.highlights}
-      /> */}
+      <AboutHeader />
 
       {/* 2. About Us (Veipex Overview) — API-driven rich text/content block + solutions portfolio + demo banner */}
       <AboutOverview locale={lang} data={overview} />

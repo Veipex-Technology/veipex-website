@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
+import { useEffect, useRef, type CSSProperties, type PointerEvent } from "react";
 import type { Locale } from "@/lib/i18n/config";
 import { CEO_MESSAGE } from "./ceo-message.config";
 import styles from "./CeoMessage.module.css";
@@ -12,26 +12,13 @@ export type CeoMessageProps = {
   locale: Locale;
 };
 
-const isTodo = (value: string) => value.trim().toUpperCase() === "TODO";
-
 export function CeoMessage({ locale }: CeoMessageProps) {
   const copy = CEO_MESSAGE[locale];
   const rootRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const frameRef = useRef(0);
   const pointerRef = useRef<{ x: number; y: number } | null>(null);
-  const [imageFailed, setImageFailed] = useState(false);
-  const hasImage = Boolean(CEO_MESSAGE.image) && !imageFailed;
   const hasBadge = Boolean(copy.name || copy.title);
-  const initials = !isTodo(copy.name)
-    ? copy.name
-        .split(/\s+/)
-        .filter(Boolean)
-        .map((part) => part[0])
-        .join("")
-        .slice(0, 2)
-        .toUpperCase()
-    : "";
 
   useEffect(() => {
     const root = rootRef.current;
@@ -51,9 +38,7 @@ export function CeoMessage({ locale }: CeoMessageProps) {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          entry.target.setAttribute("data-revealed", "");
-          observer.unobserve(entry.target);
+          entry.target.toggleAttribute("data-revealed", entry.isIntersecting);
         });
       },
       { threshold: 0.15, rootMargin: "0px 0px -8% 0px" },
@@ -146,27 +131,14 @@ export function CeoMessage({ locale }: CeoMessageProps) {
             <span className={styles.grid} aria-hidden="true" />
             <span className={styles.ring} aria-hidden="true" />
             <div className={styles.frame}>
-              {hasImage ? (
-                <Image
-                  src={CEO_MESSAGE.image}
-                  alt={copy.name}
-                  fill
-                  sizes="(max-width: 760px) 80vw, 40vw"
-                  className={styles.image}
-                  onError={() => setImageFailed(true)}
-                />
-              ) : (
-                <span className={styles.placeholder} aria-hidden="true">
-                  {initials ? (
-                    <span className={styles.initials}>{initials}</span>
-                  ) : (
-                    <span className={styles.bust} />
-                  )}
-                  <span className={styles.placeholderLabel}>
-                    {locale === "ar" ? "الصورة قريباً" : "Photo coming soon"}
-                  </span>
-                </span>
-              )}
+              <Image
+                src="/images/Ceo-image.jpeg"
+                alt="Mona Abdelfatah, CEO of Veipex"
+                fill
+                sizes="(max-width: 768px) 100vw, 480px"
+                priority
+                className={styles.photo}
+              />
             </div>
             {hasBadge ? (
               <span className={styles.badge}>

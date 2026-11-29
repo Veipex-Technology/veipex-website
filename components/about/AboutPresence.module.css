@@ -418,7 +418,7 @@ html[lang="ar"] .countryName {
     animation: presenceLive 2.4s ease-out infinite;
   }
 
-  html.js .cell:not([data-revealed]) {
+  :global(html.js) .cell:not([data-revealed]) {
     opacity: 0;
   }
 

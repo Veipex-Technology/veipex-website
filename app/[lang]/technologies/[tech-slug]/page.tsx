@@ -145,7 +145,9 @@ export default async function TechnologyPage({ params }: TechnologyPageProps) {
                   isRtl={lang === "ar"}
                   title={item.technology_item_name || item.name}
                   description={item.description}
-                  image={item.custom_image}
+                  image={
+                    item.image_of_technology_item || item.custom_image || null
+                  }
                 />
               ))}
             </ul>

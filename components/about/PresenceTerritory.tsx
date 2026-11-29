@@ -48,7 +48,7 @@ export function PresenceTerritory({
     "primary" | "fallback" | "none"
   >("primary");
 
-  // Reveal the panel once it enters the viewport.
+  // Toggle the panel reveal state as it enters and leaves the viewport.
   useEffect(() => {
     const cell = cellRef.current;
     if (!cell) return;
@@ -60,9 +60,8 @@ export function PresenceTerritory({
 
     const observer = new IntersectionObserver(
       (entries) => {
-        if (!entries.some((entry) => entry.isIntersecting)) return;
-        cell.setAttribute("data-revealed", "");
-        observer.disconnect();
+        const isVisible = entries.some((entry) => entry.isIntersecting);
+        cell.toggleAttribute("data-revealed", isVisible);
       },
       { threshold: 0.15, rootMargin: "0px 0px -8% 0px" },
     );

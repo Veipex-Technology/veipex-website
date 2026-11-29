@@ -16,16 +16,16 @@ type RevealProps = {
   viewportAmount?: number;
 };
 
-/** Fades and slides children in once when they enter the viewport. */
+/** Fades and slides children whenever they enter the viewport. */
 export function Reveal({
   children,
   as: Tag = "div",
   delay = 0,
-  duration = 0.9,
-  once = true,
+  duration = 0.85,
+  once = false,
   className,
   id,
-  offsetY = 34,
+  offsetY = 35,
   initialScale = 1,
   viewportAmount = 0.1,
 }: RevealProps) {

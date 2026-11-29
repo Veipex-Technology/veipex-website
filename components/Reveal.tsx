@@ -23,10 +23,7 @@ export function Reveal({ children, className }: RevealProps) {
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (!entry?.isIntersecting) return;
-
-        element.dataset.reveal = "visible";
-        observer.disconnect();
+        element.dataset.reveal = entry?.isIntersecting ? "visible" : "hidden";
       },
       { threshold: 0.15 },
     );

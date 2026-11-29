@@ -56,9 +56,11 @@ function Panel({ item, variant }: PanelProps) {
     >
       <span className={styles.mesh} aria-hidden="true" />
       <span className={styles.hairlines} aria-hidden="true" />
-      <span className={styles.ghost} aria-hidden="true">
-        {PANEL_NUMBERS[variant]}
-      </span>
+      {isMission ? (
+        <span className={styles.ghost} aria-hidden="true">
+          {PANEL_NUMBERS[variant]}
+        </span>
+      ) : null}
       <span className={styles.spot} data-spot aria-hidden="true" />
 
       <div className={styles.inner}>
@@ -66,11 +68,14 @@ function Panel({ item, variant }: PanelProps) {
           <span className={styles.chip}>{item.tag}</span>
           <div className={styles.ring}>
             <Icon name={item.icon} size={36} className={styles.icon} />
-            {isMission ? null : (
-              <span className={styles.orbit} aria-hidden="true">
-                <span className={styles.orbitDot} />
-              </span>
-            )}
+            <span
+              className={`${styles.orbit} ${
+                isMission ? styles.orbitMission : styles.orbitVision
+              }`}
+              aria-hidden="true"
+            >
+              <span className={styles.orbitDot} />
+            </span>
           </div>
         </div>
 
@@ -108,14 +113,18 @@ export function AboutMissionVision({
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, "");
   const [mission, vision] = items;
 
-  // Marks [data-reveal] elements once they enter the viewport.
+  // Reveals the two content columns once they enter the viewport.
   useEffect(() => {
     const root = rootRef.current;
     if (!root) return;
     const targets = root.querySelectorAll("[data-reveal]");
+    const timelines = root.querySelectorAll<HTMLOListElement>(
+      `.${styles.timeline}`,
+    );
 
     if (!("IntersectionObserver" in window)) {
       targets.forEach((el) => el.setAttribute("data-revealed", ""));
+      timelines.forEach((timeline) => timeline.classList.add("is-visible"));
       return;
     }
 
@@ -131,7 +140,20 @@ export function AboutMissionVision({
     );
 
     targets.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+    const timelineObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          entry.target.classList.toggle("is-visible", entry.isIntersecting);
+        }
+      },
+      { threshold: 0.3 },
+    );
+
+    timelines.forEach((timeline) => timelineObserver.observe(timeline));
+    return () => {
+      observer.disconnect();
+      timelineObserver.disconnect();
+    };
   }, []);
 
   if (!mission || !vision) return null;
@@ -139,7 +161,7 @@ export function AboutMissionVision({
   return (
     <section
       ref={rootRef}
-      className="section section--alt"
+      className={`section section--alt ${styles.section}`}
       aria-labelledby="about-mvv-title"
     >
       <div className="container">

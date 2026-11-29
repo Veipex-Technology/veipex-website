@@ -1,6 +1,11 @@
 /* ==========================================================================
-   Layout: two panels, offset and overlapping on desktop
+   Layout: unified white Mission & Vision section
    ========================================================================== */
+.section {
+  background: #F2F0FA;
+  overflow-x: hidden;
+}
+
 .panels {
   --overlap: 0px;
   --offset: 0px;
@@ -17,14 +22,14 @@
 }
 
 .frameMission {
-  z-index: 2;
-  margin-inline-end: calc(var(--overlap) * -1);
+  z-index: 1;
+  margin-inline-end: 0;
 }
 
 .frameVision {
   z-index: 1;
-  margin-inline-start: calc(var(--overlap) * -1);
-  margin-block-start: var(--offset);
+  margin-inline-start: 0;
+  margin-block-start: 0;
 }
 
 .axis,
@@ -36,40 +41,21 @@
    Panels
    ========================================================================== */
 .panel {
-  --pad: clamp(1.75rem, 1.25rem + 2vw, 3.25rem);
   position: relative;
   isolation: isolate;
   display: flex;
   flex: 1;
   min-inline-size: 0;
-  overflow: hidden;
-  padding: var(--pad);
-  transition:
-    transform 400ms var(--ease-out),
-    box-shadow 400ms var(--ease-out);
+  overflow: visible;
+  padding: 0;
 }
 
 .panelMission {
-  padding-inline-end: calc(var(--pad) + var(--overlap));
-  background: var(--color-ink);
-  color: rgb(255 255 255 / 0.82);
-  border-start-start-radius: 4px;
-  border-start-end-radius: 56px;
-  border-end-end-radius: 4px;
-  border-end-start-radius: 56px;
-  box-shadow: 0 40px 80px -40px rgb(22 19 58 / 0.55);
+  color: var(--color-ink);
 }
 
 .panelVision {
-  padding-inline-start: calc(var(--pad) + var(--overlap));
-  background: linear-gradient(160deg, #eef6ff 0%, #f1edff 100%);
-  border: 1px solid rgb(90 67 193 / 0.14);
   color: var(--color-body);
-  border-start-start-radius: 56px;
-  border-start-end-radius: 4px;
-  border-end-end-radius: 56px;
-  border-end-start-radius: 4px;
-  box-shadow: 0 30px 60px -36px rgb(90 67 193 / 0.35);
 }
 
 /* Decorative layers */
@@ -109,11 +95,12 @@
 
 .panelMission .mesh,
 .panelMission .hairlines {
-  display: block;
+  display: none;
 }
 
 /* Physical top/left: JS sets a physical transform on the glow. */
 .spot {
+  display: none;
   z-index: 1;
   top: 0;
   left: 0;
@@ -189,9 +176,9 @@
 }
 
 .panelMission .chip {
-  background: rgb(255 255 255 / 0.1);
-  border: 1px solid rgb(255 255 255 / 0.22);
-  color: #fff;
+  background: #fff;
+  border: 1px solid rgb(90 67 193 / 0.18);
+  color: var(--color-primary);
 }
 
 .panelVision .chip {
@@ -202,6 +189,7 @@
 
 .ring {
   position: relative;
+  isolation: isolate;
   display: grid;
   place-items: center;
   flex-shrink: 0;
@@ -210,24 +198,21 @@
   border-radius: 50%;
 }
 
-.panelMission .ring {
-  background: radial-gradient(
-    circle,
-    rgb(123 97 255 / 0.4),
-    rgb(123 97 255 / 0.05) 70%
-  );
-  border: 1px solid rgb(255 255 255 / 0.25);
-  box-shadow:
-    0 0 32px rgb(123 97 255 / 0.55),
-    inset 0 0 18px rgb(255 255 255 / 0.12);
-  color: #fff;
-}
-
+.panelMission .ring,
 .panelVision .ring {
   background: #fff;
   border: 1px solid rgb(90 67 193 / 0.2);
-  box-shadow: 0 14px 30px -14px rgb(90 67 193 / 0.5);
   color: var(--color-primary);
+}
+
+.ring::before {
+  position: absolute;
+  inset: -18px;
+  z-index: -1;
+  border: 1px solid rgb(90 67 193 / 0.14);
+  border-radius: 50%;
+  box-shadow: 0 0 26px rgb(90 67 193 / 0.18);
+  content: "";
 }
 
 .icon {
@@ -242,6 +227,14 @@
   border: 1px dashed rgb(90 67 193 / 0.35);
 }
 
+.orbitMission {
+  inset: -15px;
+}
+
+.orbitVision {
+  inset: -12px;
+}
+
 .orbitDot {
   position: absolute;
   inset-block-start: -4px;
@@ -249,8 +242,8 @@
   inline-size: 8px;
   block-size: 8px;
   border-radius: 50%;
-  background: var(--color-secondary);
-  box-shadow: 0 0 10px var(--color-secondary);
+  background: var(--color-primary);
+  box-shadow: 0 0 10px rgb(90 67 193 / 0.75);
 }
 
 /* ==========================================================================
@@ -265,7 +258,7 @@
 }
 
 .panelMission .title {
-  color: #fff;
+  color: var(--color-ink);
 }
 
 .panelVision .title {
@@ -300,6 +293,11 @@ html[lang="ar"] .title {
   padding-block-end: 0.9rem;
   font-size: 0.95rem;
   line-height: 1.5;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.timelineItem:hover {
+  transform: translateX(4px);
 }
 
 .timelineItem:last-child {
@@ -332,21 +330,21 @@ html[lang="ar"] .title {
 }
 
 .panelMission .timelineItem {
-  color: rgb(255 255 255 / 0.88);
+  color: var(--color-body);
 }
 
 .panelMission .timelineItem::before {
   background: #fff;
+  border: 2px solid var(--color-primary);
   box-shadow:
-    0 0 0 4px rgb(123 97 255 / 0.25),
-    0 0 14px rgb(123 97 255 / 0.9);
+    0 0 0 4px rgb(90 67 193 / 0.12);
 }
 
 .panelMission .timelineItem::after {
   background: linear-gradient(
     to bottom,
-    rgb(255 255 255 / 0.6),
-    rgb(123 97 255 / 0.6)
+    var(--color-primary),
+    var(--color-secondary)
   );
 }
 
@@ -400,37 +398,40 @@ html[lang="ar"] .title {
    ========================================================================== */
 @media (min-width: 993px) {
   .panels {
-    --overlap: 56px;
-    --offset: 64px;
     gap: 2.5rem;
-    padding-block-end: 88px;
+    padding-block-end: 0;
   }
 
   .axis {
     position: absolute;
-    inset-block: 0 88px;
+    inset-block: 0.5rem;
     inset-inline-start: 50%;
-    z-index: 3;
+    z-index: 0;
+    display: block;
     inline-size: 1px;
+    background: rgb(90 67 193 / 0.18);
+    transform: translateX(-50%);
     pointer-events: none;
-    background: linear-gradient(
-      to bottom,
-      transparent,
-      rgb(90 67 193 / 0.45) 18%,
-      rgb(90 67 193 / 0.45) 82%,
-      transparent
-    );
+  }
+
+  .panelMission .ring {
+    margin-inline-end: 1.5rem;
+  }
+
+  .panelVision .ring {
+    margin-inline-start: 1.5rem;
+  }
+
+  html[dir="ltr"] .panelVision {
+    padding-inline-start: 2rem;
+  }
+
+  html[dir="rtl"] .panelVision {
+    padding-inline-end: 2rem;
   }
 
   .arc {
-    display: block;
-    position: absolute;
-    inset-inline: 0;
-    inset-block-end: 0;
-    inline-size: 100%;
-    block-size: 88px;
-    overflow: visible;
-    pointer-events: none;
+    display: none;
   }
 
   html[dir="rtl"] .arc {
@@ -453,42 +454,57 @@ html[lang="ar"] .title {
    Motion (only when the user has not requested reduced motion)
    ========================================================================== */
 @media (prefers-reduced-motion: no-preference) {
-  html.js .frame {
+  :global(html.js) .frame {
     transition:
-      opacity 900ms var(--ease-out),
-      transform 900ms var(--ease-out),
-      filter 900ms var(--ease-out);
+      opacity 900ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
     transition-delay: var(--delay, 0ms);
   }
 
-  html.js .frame:not([data-revealed]) {
+  :global(html.js) .frame:not([data-revealed]) {
     opacity: 0;
-    transform: translate3d(0, 34px, 0);
-    filter: blur(6px);
   }
 
-  html.js .timelineItem::before {
+  :global(html.js) .frameMission:not([data-revealed]) {
+    transform: translate3d(120px, 0, 0);
+  }
+
+  :global(html.js) .frameVision:not([data-revealed]) {
+    transform: translate3d(-120px, 0, 0);
+  }
+
+  :global(html.js) .timelineItem::before {
     opacity: 0;
     transform: scale(0.4);
-    transition:
-      opacity 500ms var(--ease-out),
-      transform 500ms var(--ease-out);
-    transition-delay: calc(var(--i, 0) * 260ms + 400ms);
   }
 
-  html.js .frame[data-revealed] .timelineItem::before {
-    opacity: 1;
-    transform: scale(1);
+  :global(html.js) .timelineItem {
+    opacity: 0;
+    transform: translateY(16px);
   }
 
-  html.js .timelineItem::after {
+  :global(html.js) .timelineItem::after {
     transform: scaleY(0);
-    transition: transform 700ms var(--ease-out);
-    transition-delay: calc(var(--i, 0) * 260ms + 600ms);
   }
 
-  html.js .frame[data-revealed] .timelineItem::after {
+  :global(html.js) .timeline:global(.is-visible) .timelineItem {
+    animation: timelineItemEnter 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: calc(var(--i) * 0.15s);
+  }
+
+  :global(html.js) .timeline:global(.is-visible) .timelineItem::before {
+    animation:
+      timelineDotEnter 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both,
+      timelineDotPulse 3s ease-in-out infinite;
+    animation-delay:
+      calc(var(--i) * 0.15s),
+      calc(var(--i) * 0.15s + 0.6s);
+  }
+
+  :global(html.js) .timeline:global(.is-visible) .timelineItem::after {
     transform: scaleY(1);
+    transition: transform 0.8s ease-out;
+    transition-delay: calc(var(--i) * 0.15s);
   }
 
   .arcPath {
@@ -517,21 +533,45 @@ html[lang="ar"] .title {
   .orbit {
     animation: mvv-spin 18s linear infinite;
   }
-}
 
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .panel:hover {
-    transform: translate3d(0, -4px, 0);
+  .orbitMission {
+    animation-duration: 15s;
   }
 
-  .panel:hover .spot {
-    opacity: 1;
+  .orbitVision {
+    animation-duration: 19s;
+  }
+
+  .ring {
+    animation:
+      ringFloat 6s ease-in-out infinite,
+      ringPulse 4.8s ease-in-out infinite;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .arcDot {
     display: none;
+  }
+
+  .timelineItem,
+  .timelineItem:hover {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+
+  .timelineItem::before,
+  .timelineItem::after {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+
+  .ring,
+  .orbit,
+  .orbitDot {
+    animation: none;
   }
 }
 
@@ -551,5 +591,65 @@ html[lang="ar"] .title {
 @keyframes mvv-spin {
   to {
     transform: rotate(360deg);
+  }
+}
+
+@keyframes ringFloat {
+  from {
+    transform: translateY(-2px);
+  }
+
+  50% {
+    transform: translateY(3px);
+  }
+
+  to {
+    transform: translateY(-2px);
+  }
+}
+
+@keyframes ringPulse {
+  from,
+  to {
+    box-shadow: 0 12px 30px -18px rgb(90 67 193 / 0.36);
+  }
+
+  50% {
+    box-shadow: 0 16px 34px -14px rgb(90 67 193 / 0.58);
+  }
+}
+
+@keyframes timelineItemEnter {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes timelineDotEnter {
+  from {
+    opacity: 0;
+    transform: scale(0);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes timelineDotPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 4px rgb(90 67 193 / 0.12);
+  }
+
+  50% {
+    box-shadow: 0 0 0 8px rgb(90 67 193 / 0.12);
   }
 }
