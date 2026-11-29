@@ -1,7 +1,12 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, type CSSProperties, type PointerEvent } from "react";
+import {
+  useEffect,
+  useRef,
+  type CSSProperties,
+  type PointerEvent,
+} from "react";
 import type { Locale } from "@/lib/i18n/config";
 import { CEO_MESSAGE } from "./ceo-message.config";
 import styles from "./CeoMessage.module.css";
@@ -38,7 +43,9 @@ export function CeoMessage({ locale }: CeoMessageProps) {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          entry.target.toggleAttribute("data-revealed", entry.isIntersecting);
+          if (!entry.isIntersecting) return;
+          entry.target.setAttribute("data-revealed", "");
+          observer.unobserve(entry.target);
         });
       },
       { threshold: 0.15, rootMargin: "0px 0px -8% 0px" },
@@ -68,8 +75,14 @@ export function CeoMessage({ locale }: CeoMessageProps) {
     if (!stage) return;
     const rect = stage.getBoundingClientRect();
     pointerRef.current = {
-      x: Math.max(-1, Math.min(1, (event.clientX - rect.left) / rect.width * 2 - 1)),
-      y: Math.max(-1, Math.min(1, (event.clientY - rect.top) / rect.height * 2 - 1)),
+      x: Math.max(
+        -1,
+        Math.min(1, ((event.clientX - rect.left) / rect.width) * 2 - 1),
+      ),
+      y: Math.max(
+        -1,
+        Math.min(1, ((event.clientY - rect.top) / rect.height) * 2 - 1),
+      ),
     };
     if (frameRef.current) return;
     frameRef.current = requestAnimationFrame(() => {
@@ -90,11 +103,22 @@ export function CeoMessage({ locale }: CeoMessageProps) {
       <div className={`container ${styles.inner}`}>
         <div className={styles.content}>
           <div className={styles.copy}>
-            <span className={styles.chip} data-reveal style={{ "--delay": "0ms" } as CSSProperties}>
+            <span
+              className={styles.chip}
+              data-reveal
+              style={{ "--delay": "0ms" } as CSSProperties}
+            >
               {copy.eyebrow}
             </span>
-            <span className={styles.quote} aria-hidden="true">“</span>
-            <h2 id="about-ceo-message-title" className={styles.title} data-reveal style={{ "--delay": "100ms" } as CSSProperties}>
+            <span className={styles.quote} aria-hidden="true">
+              “
+            </span>
+            <h2
+              id="about-ceo-message-title"
+              className={styles.title}
+              data-reveal
+              style={{ "--delay": "100ms" } as CSSProperties}
+            >
               {copy.heading}
             </h2>
             <div className={styles.paragraphs}>
@@ -103,17 +127,35 @@ export function CeoMessage({ locale }: CeoMessageProps) {
                   key={`${paragraph}-${index}`}
                   className={styles.paragraph}
                   data-reveal
-                  style={{ "--delay": `${180 + index * 90}ms` } as CSSProperties}
+                  style={
+                    { "--delay": `${180 + index * 90}ms` } as CSSProperties
+                  }
                 >
                   {paragraph}
                 </p>
               ))}
             </div>
             {copy.name || copy.title ? (
-              <div className={styles.signature} data-reveal style={{ "--delay": `${180 + copy.paragraphs.length * 90}ms` } as CSSProperties}>
-                <span className={styles.accent} data-reveal="accent" aria-hidden="true" />
-                {copy.name ? <span className={styles.name}>{copy.name}</span> : null}
-                {copy.title ? <span className={styles.titleText}>{copy.title}</span> : null}
+              <div
+                className={styles.signature}
+                data-reveal
+                style={
+                  {
+                    "--delay": `${180 + copy.paragraphs.length * 90}ms`,
+                  } as CSSProperties
+                }
+              >
+                <span
+                  className={styles.accent}
+                  data-reveal="accent"
+                  aria-hidden="true"
+                />
+                {copy.name ? (
+                  <span className={styles.name}>{copy.name}</span>
+                ) : null}
+                {copy.title ? (
+                  <span className={styles.titleText}>{copy.title}</span>
+                ) : null}
               </div>
             ) : null}
           </div>
@@ -131,21 +173,31 @@ export function CeoMessage({ locale }: CeoMessageProps) {
             <span className={styles.grid} aria-hidden="true" />
             <span className={styles.ring} aria-hidden="true" />
             <div className={styles.frame}>
-              <Image
-                src="/images/Ceo-image.jpeg"
-                alt="Mona Abdelfatah, CEO of Veipex"
-                fill
-                sizes="(max-width: 768px) 100vw, 480px"
-                priority
-                className={styles.photo}
-              />
+              <span className={styles.placeholder}>
+                <span className={styles.bust}>
+                  <Image
+                    src="/images/Ceo-image.jpeg"
+                    alt="Mona Abdelfatah, CEO of Veipex"
+                    fill
+                    sizes="(max-width: 768px) 60vw, 280px"
+                    className={styles.bustPhoto}
+                  />
+                </span>
+                <span className={styles.placeholderLabel}>
+                  {locale === "ar" ? "الصورة قريباً" : "Photo coming soon"}
+                </span>
+              </span>
             </div>
             {hasBadge ? (
               <span className={styles.badge}>
                 <span className={styles.badgeDot} aria-hidden="true" />
                 <span className={styles.badgeText}>
-                  {copy.name ? <span className={styles.badgeName}>{copy.name}</span> : null}
-                  {copy.title ? <span className={styles.badgeTitle}>{copy.title}</span> : null}
+                  {copy.name ? (
+                    <span className={styles.badgeName}>{copy.name}</span>
+                  ) : null}
+                  {copy.title ? (
+                    <span className={styles.badgeTitle}>{copy.title}</span>
+                  ) : null}
                 </span>
               </span>
             ) : null}

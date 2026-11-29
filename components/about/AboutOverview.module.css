@@ -7,16 +7,40 @@
 
 .about {
   position: relative;
-  /* clip, not hidden: overflow hidden would break position: sticky */
-  overflow: clip;
+  overflow: hidden;
   isolation: isolate;
+}
+
+.bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
+}
+
+.bg::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--color-surface-alt) 92%, transparent) 0%,
+    color-mix(in srgb, var(--color-surface-alt) 82%, transparent) 100%
+  );
+  content: "";
+}
+
+.bgImage {
+  object-fit: cover;
+  object-position: center;
 }
 
 /* Hairline grid, faded toward the edges */
 .grid {
   position: absolute;
   inset: 0;
-  z-index: -3;
+  z-index: 1;
   pointer-events: none;
   background-image:
     linear-gradient(to right, rgb(90 67 193 / 0.06) 1px, transparent 1px),
@@ -37,7 +61,7 @@
 /* Drifting violet and blue mesh glows */
 .glow {
   position: absolute;
-  z-index: -2;
+  z-index: 1;
   inline-size: min(56vw, 720px);
   aspect-ratio: 1;
   border-radius: 50%;
@@ -68,7 +92,7 @@
    coordinates from client rects. */
 .spot {
   position: absolute;
-  z-index: -1;
+  z-index: 1;
   left: 0;
   top: 0;
   inline-size: 640px;
@@ -99,7 +123,7 @@
 
 .content {
   position: relative;
-  z-index: 1;
+  z-index: 2;
 }
 
 /* Two-column editorial layout on desktop: sticky aside, chapters on the right */

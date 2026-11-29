@@ -8,6 +8,7 @@ import {
   useState,
   type CSSProperties,
 } from "react";
+import Image from "next/image";
 import { DemoBanner } from "@/components/ui/DemoBanner";
 import type { Locale } from "@/lib/i18n/config";
 import type { AboutOverviewData } from "@/lib/data/about";
@@ -144,6 +145,15 @@ export function AboutOverview({ locale, data }: AboutOverviewProps) {
       className={`section ${styles.about}`}
       aria-labelledby="about-overview-title"
     >
+      <div className={styles.bg} aria-hidden="true">
+        <Image
+          src="/images/about-us.jpg"
+          alt=""
+          fill
+          sizes="100vw"
+          className={styles.bgImage}
+        />
+      </div>
       <div className={styles.grid} aria-hidden="true" />
       <div className={`${styles.glow} ${styles.glowA}`} aria-hidden="true" />
       <div className={`${styles.glow} ${styles.glowB}`} aria-hidden="true" />
