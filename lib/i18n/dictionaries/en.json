@@ -408,6 +408,9 @@
     "description": "Explore the global technology partners we work with to deliver trusted solutions and dependable outcomes.",
     "becomePartner": "Become A Partner",
     "empty": "Partner information is currently unavailable.",
+    "allLabel": "All",
+    "filterAriaLabel": "Filter partners by category",
+    "emptyLabel": "Partner information is currently unavailable.",
     "hero": {
       "eyebrow": "OUR TECHNOLOGY ECOSYSTEM",
       "titleLines": ["Powering Business Growth", "Through Global Technology", "Partnerships"],

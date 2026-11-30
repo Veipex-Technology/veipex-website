@@ -127,7 +127,6 @@
 }
 
 .phoneIcon,
-.modelIcon,
 .serviceIcon {
   display: grid;
   flex: 0 0 auto;
@@ -178,14 +177,12 @@
   color: var(--color-muted);
 }
 
-.modelGrid,
 .servicesGrid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1rem;
 }
 
-.modelCard,
 .serviceCard {
   position: relative;
   min-block-size: 18rem;
@@ -195,39 +192,12 @@
   box-shadow: var(--shadow-sm);
 }
 
-.modelCard h3,
 .serviceCard h3 {
   margin-block: 1.5rem 0.75rem;
 }
 
-.modelCard p,
 .serviceCard p {
   color: var(--color-muted);
-}
-
-.modelCard2 {
-  background: var(--color-lavender);
-}
-
-.modelCard3 {
-  background: var(--color-primary-700);
-  color: var(--color-surface);
-}
-
-.modelCard3 p {
-  color: rgb(255 255 255 / 0.72);
-}
-
-.explore {
-  position: absolute;
-  inset-block-end: 1.5rem;
-  inset-inline-end: 1.5rem;
-  padding: 0.5rem 0.8rem;
-  border-radius: var(--radius-pill);
-  background: rgb(255 255 255 / 0.7);
-  color: var(--color-ink);
-  font-size: 0.78rem;
-  font-weight: 700;
 }
 
 .story {
@@ -428,7 +398,6 @@
     min-block-size: 14rem;
   }
 
-  .modelGrid,
   .servicesGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -460,7 +429,6 @@
 
   .approachHeader,
   .servicesHeader,
-  .modelGrid,
   .servicesGrid,
   .storyCards {
     grid-template-columns: 1fr;
