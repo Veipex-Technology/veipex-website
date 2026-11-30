@@ -461,7 +461,7 @@
     "onboarding": {
       "eyebrow": "Reseller enablement",
       "title": "Veipex Reseller Onboarding Program",
-      "description": "A clear path from first conversation to a capable, supported market launch.",
+      "description": "The Veipex Reseller Onboarding Program is designed to help new partners launch, grow, and succeed. Through a clear, step-by-step journey, your team gains access to our exclusive product portfolio, hands-on technical training, and demo and presales support. You also receive co-branded marketing materials to build regional visibility, along with CRM-based reporting to track your performance. A dedicated channel success team stays beside you throughout, so you can shorten your time to first deal and build a lasting, profitable partnership.",
       "steps": [
         { "label": "Step 1: Connect", "title": "Start the Conversation", "bullets": ["Submit inquiry via portal or direct outreach", "Join discovery call to explore goals", "NDA issued if needed"] },
         { "label": "Step 2: Qualify", "title": "Profile Evaluation", "bullets": ["Review of industries, regions, technical capacity", "Analyze revenue scale & branch footprint", "Strategic fit confirmed"] },

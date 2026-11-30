@@ -1,7 +1,7 @@
 .hero {
   position: relative;
   overflow: hidden;
-  background: transparent;
+  background: #050a1e;
   color: var(--color-surface);
   font-family: var(--font-body);
 }
@@ -15,16 +15,25 @@
 }
 
 .hero::before {
+  z-index: 0;
   background: url("/images/partner.jpg") center / cover no-repeat;
+  opacity: 1;
 }
 
 .hero::after {
-  display: none;
+  z-index: 1;
+  display: block;
+  background: linear-gradient(
+    90deg,
+    rgba(5, 10, 30, 0.82) 0%,
+    rgba(5, 10, 30, 0.58) 45%,
+    rgba(5, 10, 30, 0.08) 100%
+  );
 }
 
 .heroInner {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   display: grid;
   grid-template-columns: minmax(0, 0.9fr) minmax(22rem, 1.1fr);
   align-items: stretch;
@@ -32,6 +41,8 @@
 }
 
 .heroCopy {
+  position: relative;
+  z-index: 2;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -55,16 +66,17 @@
 
 .eyebrow,
 .ctaEyebrow {
-  color: var(--color-surface);
+  color: #ffffff;
 }
 
 .heroTitle {
   max-inline-size: 100%;
   margin-block: 0.75rem 1.5rem;
-  color: var(--color-surface);
+  color: #ffffff;
   font-size: var(--fs-display);
   line-height: 1.2;
   letter-spacing: normal;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
   text-wrap: balance;
 }
 
@@ -76,9 +88,10 @@
 .heroDescription {
   max-inline-size: 36rem;
   margin-block-end: 2rem;
-  color: rgb(255 255 255 / 0.72);
+  color: rgba(255, 255, 255, 0.92);
   font-size: var(--fs-lead);
   line-height: 1.7;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.35);
 }
 
 .heroDescription > span {
@@ -163,6 +176,21 @@
 .onboarding h2 {
   max-inline-size: 13ch;
   margin-block-start: 0.75rem;
+}
+
+.approachHeader h2 {
+  max-inline-size: none;
+  white-space: nowrap;
+}
+
+.onboarding h2 {
+  max-inline-size: none;
+  white-space: nowrap;
+}
+
+.story h2 {
+  max-inline-size: none;
+  white-space: nowrap;
 }
 
 .servicesHeader h2 {
@@ -536,7 +564,24 @@
   }
 }
 
+:global(html[dir="rtl"]) .hero::after {
+  background: linear-gradient(
+    270deg,
+    rgba(5, 10, 30, 0.82) 0%,
+    rgba(5, 10, 30, 0.58) 45%,
+    rgba(5, 10, 30, 0.08) 100%
+  );
+}
+
 @media (max-width: 600px) {
+  .hero::after {
+    background: rgba(5, 10, 30, 0.72);
+  }
+
+  :global(html[dir="rtl"]) .hero::after {
+    background: rgba(5, 10, 30, 0.72);
+  }
+
   .heroTitle {
     font-size: clamp(2.75rem, 15vw, 4.5rem);
   }
@@ -559,6 +604,18 @@
   }
 
   .servicesHeader h2 {
+    white-space: normal;
+  }
+
+  .approachHeader h2 {
+    white-space: normal;
+  }
+
+  .onboarding h2 {
+    white-space: normal;
+  }
+
+  .story h2 {
     white-space: normal;
   }
 
