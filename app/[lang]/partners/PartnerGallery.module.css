@@ -1,0 +1,178 @@
+.gallery {
+  display: grid;
+  min-inline-size: 0;
+  gap: 2rem;
+  inline-size: min(100%, 1300px);
+  margin-inline: auto;
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.65rem;
+  max-inline-size: 100%;
+  padding: 0.25rem;
+}
+
+.tabs button {
+  flex: 0 0 auto;
+  min-block-size: 2.75rem;
+  padding-inline: 1.15rem;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-muted);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  white-space: nowrap;
+  transition:
+    background var(--duration) var(--ease-out),
+    color var(--duration) var(--ease-out);
+}
+
+.tabs button:hover {
+  background: var(--color-lavender);
+  color: var(--color-primary);
+}
+
+.tabs button:focus-visible,
+.card:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.tabs .activeTab {
+  background: var(--color-primary);
+  color: var(--color-surface);
+}
+
+.grid {
+  position: relative;
+  display: block;
+  inline-size: min(100%, 1200px);
+  min-block-size: 1px;
+  margin-inline: auto;
+}
+
+.card {
+  position: absolute;
+  inset-block-start: calc(var(--row) * (var(--item-h) + var(--gap)));
+  inset-inline-start: calc(
+    var(--column) * (var(--item-w) + var(--gap)) + var(--row-offset)
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--item-w);
+  block-size: var(--item-h);
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.001);
+  transition:
+    inset-inline-start 350ms var(--ease-out),
+    inset-block-start 350ms var(--ease-out),
+    transform 350ms var(--ease-out),
+    opacity 350ms var(--ease-out);
+  will-change: inset-inline-start, inset-block-start, transform, opacity;
+  visibility: visible;
+}
+
+.card.visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: scale(1);
+}
+
+.card.exiting {
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.001);
+}
+
+.card.hidden {
+  display: none;
+  visibility: hidden;
+}
+
+.card.returning {
+  opacity: 0;
+  transform: scale(0.001);
+}
+
+.inView .card {
+  transition:
+    inset-inline-start 350ms var(--ease-out),
+    inset-block-start 350ms var(--ease-out),
+    transform 350ms var(--ease-out),
+    opacity 350ms var(--ease-out);
+}
+
+.logoArea {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 100%;
+  block-size: 100%;
+  min-block-size: 0;
+  padding: 1rem;
+  box-sizing: border-box;
+  transition: transform var(--duration) var(--ease-out);
+}
+
+.card:hover .logoArea,
+.card:focus-visible .logoArea {
+  transform: translateY(-4px);
+}
+
+.logoArea img {
+  display: block;
+  max-block-size: 65px;
+  max-inline-size: 85%;
+  inline-size: auto;
+  block-size: auto;
+  margin: auto;
+  object-fit: contain;
+  object-position: center;
+  filter: drop-shadow(0 0 1px var(--color-muted));
+  transition: opacity var(--duration) var(--ease-out);
+}
+
+.card:hover img,
+.card:focus-visible img {
+  opacity: 1;
+}
+
+.empty {
+  margin: 0;
+  color: var(--color-muted);
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .tabs {
+    justify-content: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grid,
+  .card,
+  .logoArea,
+  .tabs button,
+  .logoArea img {
+    transition: none;
+  }
+
+  .card,
+  .card.visible,
+  .card.exiting,
+  .card.returning {
+    transform: none;
+  }
+}
+

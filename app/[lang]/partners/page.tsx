@@ -3,9 +3,10 @@ import { notFound } from "next/navigation";
 import { ButtonLink } from "@/components/ui/Button";
 import { Icon, type IconName } from "@/components/ui/Icon";
 import { OnboardingAccordion } from "@/components/partners/OnboardingAccordion";
-import { getPartners } from "@/lib/data/partners";
+import { getPartnerCategories, getPartners } from "@/lib/data/partners";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
 import { isLocale, localizedPath } from "@/lib/i18n/config";
+import PartnerGallery from "./PartnerGallery";
 import styles from "./page.module.css";
 
 type PartnersPageProps = {
@@ -36,8 +37,9 @@ export default async function PartnersPage({ params }: PartnersPageProps) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
 
-  const [dict, partners] = await Promise.all([
+  const [dict, categories, partners] = await Promise.all([
     getDictionary(lang),
+    getPartnerCategories(lang),
     getPartners(lang),
   ]);
   const page = dict.partnersPage;
@@ -87,21 +89,14 @@ export default async function PartnersPage({ params }: PartnersPageProps) {
             </div>
             <p>{page.approach.description}</p>
           </div>
-          <div className={`container ${styles.modelGrid}`}>
-            {page.approach.models.map((model, index) => (
-              <article
-                key={model.title}
-                className={`${styles.modelCard} ${styles[`modelCard${index + 1}`]}`}
-              >
-                <span className={styles.modelIcon} aria-hidden="true">
-                  <Icon name={model.icon as IconName} size={24} />
-                </span>
-                <h3>{model.title}</h3>
-                <p>{model.description}</p>
-                <span className={styles.explore}>{page.approach.explore}</span>
-              </article>
-            ))}
-          </div>
+          <PartnerGallery
+            categories={categories}
+            partners={partners}
+            allLabel={page.allLabel}
+            emptyLabel={page.emptyLabel}
+            filterAriaLabel={page.filterAriaLabel}
+            isRtl={lang === "ar"}
+          />
         </section>
 
         <section className={`section ${styles.story}`} aria-labelledby="story-title">
