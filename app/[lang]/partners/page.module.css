@@ -185,11 +185,130 @@
 
 .serviceCard {
   position: relative;
+  overflow: hidden;
   min-block-size: 18rem;
   padding: 2rem;
   border-radius: var(--radius-lg);
   background: var(--color-surface);
   box-shadow: var(--shadow-sm);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .servicesGridReady .serviceCard {
+    opacity: 0;
+    filter: blur(6px);
+    transform: translateY(28px) scale(0.98);
+    transition:
+      opacity 700ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 700ms cubic-bezier(0.22, 1, 0.36, 1),
+      filter 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .servicesGridRevealed .serviceCard {
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
+
+  .servicesGridRevealed .serviceCard {
+    transition-delay: calc(var(--i) * 90ms);
+  }
+
+  .servicesGridAnimating .serviceCard {
+    will-change: transform, opacity;
+  }
+
+  .servicesGridReady .serviceIcon {
+    opacity: 0;
+    transform: scale(0.8);
+    transition:
+      opacity 500ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 700ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    transition-delay: calc(var(--i) * 90ms + 140ms);
+  }
+
+  .servicesGridRevealed .serviceIcon {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .servicesGridRevealed .serviceIcon svg path,
+  .servicesGridRevealed .serviceIcon svg rect,
+  .servicesGridRevealed .serviceIcon svg circle {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: serviceIconDraw 900ms cubic-bezier(0.22, 1, 0.36, 1)
+      calc(var(--i) * 90ms + 220ms) forwards;
+  }
+
+  .serviceCard::before {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background: radial-gradient(
+      circle at var(--mx, 50%) var(--my, 50%),
+      rgb(123 97 255 / 0.12),
+      transparent 42%
+    );
+    content: "";
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 300ms ease;
+  }
+
+  .serviceCard > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  @media (hover: hover) {
+    .serviceCard:hover {
+      transform: translateY(-6px);
+      transition: transform 300ms ease;
+    }
+
+    .serviceCard:hover::before {
+      opacity: 1;
+    }
+
+    .serviceCard:hover .serviceIcon {
+      transform: scale(1.08) rotate(-4deg);
+    }
+  }
+}
+
+@keyframes serviceIconDraw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .servicesGridReady .serviceCard,
+  .servicesGridRevealed .serviceCard {
+    opacity: 1;
+    filter: none;
+    transform: none;
+    transition: none;
+  }
+
+  .servicesGridReady .serviceIcon,
+  .servicesGridRevealed .serviceIcon {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .servicesGridReady .serviceIcon svg path,
+  .servicesGridReady .serviceIcon svg rect,
+  .servicesGridReady .serviceIcon svg circle,
+  .servicesGridRevealed .serviceIcon svg path,
+  .servicesGridRevealed .serviceIcon svg rect,
+  .servicesGridRevealed .serviceIcon svg circle {
+    animation: none;
+    stroke-dasharray: none;
+    stroke-dashoffset: 0;
+  }
 }
 
 .serviceCard h3 {
