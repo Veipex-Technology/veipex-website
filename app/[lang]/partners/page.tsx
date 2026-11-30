@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { ButtonLink } from "@/components/ui/Button";
 import { Icon, type IconName } from "@/components/ui/Icon";
 import { OnboardingAccordion } from "@/components/partners/OnboardingAccordion";
+import { ServicesGridReveal } from "@/components/partners/ServicesGridReveal";
 import { getPartnerCategories, getPartners } from "@/lib/data/partners";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
 import { isLocale, localizedPath } from "@/lib/i18n/config";
@@ -152,17 +153,18 @@ export default async function PartnersPage({ params }: PartnersPageProps) {
             </div>
             <p>{page.services.description}</p>
           </div>
-          <div className={`container ${styles.servicesGrid}`}>
-            {page.services.items.map((service) => (
-              <article className={styles.serviceCard} key={service.title}>
-                <span className={styles.serviceIcon} aria-hidden="true">
-                  <Icon name={service.icon as IconName} size={24} />
-                </span>
-                <h3>{service.title}</h3>
-                <p>{service.description}</p>
-              </article>
-            ))}
-          </div>
+          <ServicesGridReveal
+            services={page.services.items.map((service) => ({
+              ...service,
+              icon: service.icon as IconName,
+            }))}
+            gridClassName={`container ${styles.servicesGrid}`}
+            cardClassName={styles.serviceCard}
+            iconClassName={styles.serviceIcon}
+            readyClassName={styles.servicesGridReady}
+            revealedClassName={styles.servicesGridRevealed}
+            animatingClassName={styles.servicesGridAnimating}
+          />
         </section>
 
         <section className={`section ${styles.onboarding}`} aria-labelledby="onboarding-title">

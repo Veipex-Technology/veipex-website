@@ -10,17 +10,20 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 0.65rem;
+  align-items: center;
+  gap: 12px;
   max-inline-size: 100%;
-  padding: 0.25rem;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  box-shadow: none;
 }
 
 .tabs button {
   flex: 0 0 auto;
-  min-block-size: 2.75rem;
-  padding-inline: 1.15rem;
-  border: 0;
-  border-radius: var(--radius-pill);
+  padding: 12px 28px;
+  border: 1px solid #e5e5e5;
+  border-radius: 999px;
   background: transparent;
   color: var(--color-muted);
   cursor: pointer;
@@ -28,25 +31,42 @@
   font-size: 0.9rem;
   font-weight: 700;
   white-space: nowrap;
+  box-shadow: none;
   transition:
-    background var(--duration) var(--ease-out),
-    color var(--duration) var(--ease-out);
+    color 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease;
 }
 
-.tabs button:hover {
-  background: var(--color-lavender);
-  color: var(--color-primary);
+.tabs button[aria-selected="false"]:hover {
+  border-color: #cfcfcf;
+  box-shadow: none;
 }
 
-.tabs button:focus-visible,
+.tabs .activeTab,
+.tabs button[aria-selected="true"] {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-surface);
+}
+
+.tabs .activeTab:hover,
+.tabs button[aria-selected="true"]:hover {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-surface);
+  box-shadow: none;
+}
+
+.tabs button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
 .card:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 3px;
-}
-
-.tabs .activeTab {
-  background: var(--color-primary);
-  color: var(--color-surface);
 }
 
 .grid {
