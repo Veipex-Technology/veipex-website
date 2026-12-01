@@ -1,53 +1,110 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import type { ERPTeamMember } from "@/lib/data/our-team";
+import {
+  DEPARTMENT_IDS,
+  normalizeDepartment,
+  type DepartmentId,
+} from "./departments";
 import styles from "./OurTeam.module.css";
 import { TeamTile } from "./TeamTile";
 
+type Filter = "all" | DepartmentId;
+
 type TeamGridProps = {
   members: ERPTeamMember[];
-  searchLabel: string;
-  searchPlaceholder: string;
+  filterLabel: string;
+  allLabel: string;
+  departmentLabels: Record<DepartmentId, string>;
+  memberCountTemplate: string; // e.g. "{count} members"
   noResults: string;
 };
 
 export function TeamGrid({
   members,
-  searchLabel,
-  searchPlaceholder,
+  filterLabel,
+  allLabel,
+  departmentLabels,
+  memberCountTemplate,
   noResults,
 }: TeamGridProps) {
-  const [query, setQuery] = useState("");
-  const filtered = useMemo(() => {
-    const normalized = query.trim().toLocaleLowerCase();
-    if (!normalized) return members;
-    return members.filter((member) =>
-      [member.member_name, member.role_of_member]
-        .filter(Boolean)
-        .some((value) => value!.toLocaleLowerCase().includes(normalized)),
-    );
-  }, [members, query]);
+  const [active, setActive] = useState<Filter>("all");
+
+  const withDepartment = useMemo(
+    () =>
+      members.map((member) => ({
+        member,
+        department: normalizeDepartment(member.department),
+      })),
+    [members],
+  );
+
+  const counts = useMemo(() => {
+    const result: Record<Filter, number> = {
+      all: members.length,
+      technical: 0,
+      marketing: 0,
+      "pre-sales": 0,
+      sales: 0,
+      management: 0,
+    };
+    for (const { department } of withDepartment) {
+      if (department) result[department] += 1;
+    }
+    return result;
+  }, [withDepartment, members.length]);
+
+  const filtered = useMemo(
+    () =>
+      active === "all"
+        ? withDepartment
+        : withDepartment.filter(({ department }) => department === active),
+    [withDepartment, active],
+  );
+
+  const tabs: { id: Filter; label: string }[] = [
+    { id: "all", label: allLabel },
+    ...DEPARTMENT_IDS.filter((id) => counts[id] > 0).map((id) => ({
+      id,
+      label: departmentLabels[id],
+    })),
+  ];
 
   return (
     <div>
-      {/* <div className={styles.toolbar}>
-        <label className={styles.searchLabel} htmlFor="team-search">
-          {searchLabel}
-        </label>
-        <input
-          id="team-search"
-          className={styles.search}
-          type="search"
-          value={query}
-          onChange={(event) => setQuery(event.target.value)}
-          placeholder={searchPlaceholder}
-        />
-      </div> */}
+      <div className={styles.filters} role="group" aria-label={filterLabel}>
+        {tabs.map((tab) => (
+          <button
+            key={tab.id}
+            type="button"
+            className={`${styles.filter} ${
+              active === tab.id ? styles.filterActive : ""
+            }`}
+            aria-pressed={active === tab.id}
+            onClick={() => setActive(tab.id)}
+          >
+            <span>{tab.label}</span>
+            <span className={styles.filterCount}>{counts[tab.id]}</span>
+          </button>
+        ))}
+      </div>
+
+      <p className={styles.srOnly} aria-live="polite">
+        {memberCountTemplate.replace("{count}", String(filtered.length))}
+      </p>
+
       {filtered.length > 0 ? (
-        <ul className={styles.grid} role="list">
-          {filtered.map((member, index) => (
-            <TeamTile key={member.name} member={member} index={index} />
+        <ul key={active} className={styles.grid} role="list">
+          {filtered.map(({ member, department }, index) => (
+            <TeamTile
+              key={member.member_name}
+              member={member}
+              index={index}
+              departmentLabel={
+                department ? departmentLabels[department] : undefined
+              }
+            />
           ))}
         </ul>
       ) : (
@@ -55,26 +112,4 @@ export function TeamGrid({
       )}
     </div>
   );
-}
-
-export function CountUp({ count }: { count: number }) {
-  const [value, setValue] = useState(0);
-  useEffect(() => {
-    const reduce = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-    if (reduce || count === 0) {
-      setValue(count);
-      return;
-    }
-    let current = 0;
-    const step = Math.max(1, Math.ceil(count / 20));
-    const timer = window.setInterval(() => {
-      current = Math.min(count, current + step);
-      setValue(current);
-      if (current === count) window.clearInterval(timer);
-    }, 35);
-    return () => window.clearInterval(timer);
-  }, [count]);
-  return <>{value}</>;
 }

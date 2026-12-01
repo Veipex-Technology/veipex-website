@@ -413,8 +413,16 @@
     "emptyLabel": "Partner information is currently unavailable.",
     "hero": {
       "eyebrow": "OUR TECHNOLOGY ECOSYSTEM",
-      "titleLines": ["Powering Business Growth", "Through Global Technology", "Partnerships"],
-      "descriptionLines": ["We connect businesses with leading technology", "providers and integrated solutions that address complex business challenges,", "strengthen operational capabilities, and create new opportunities for growth."],
+      "titleLines": [
+        "Powering Business Growth",
+        "Through Global Technology",
+        "Partnerships"
+      ],
+      "descriptionLines": [
+        "We connect businesses with leading technology",
+        "providers and integrated solutions that address complex business challenges,",
+        "strengthen operational capabilities, and create new opportunities for growth."
+      ],
       "imageAlt": "Veipex technology ecosystem",
       "callUs": "Call us",
       "phoneNumber": "+20 2 2746 9517",
@@ -426,9 +434,21 @@
       "description": "Choose the collaboration model that matches your market, capabilities, and ambitions.",
       "explore": "Explore more",
       "models": [
-        { "title": "Reseller Partner", "description": "Extend your portfolio with enterprise technology and a team that supports every opportunity.", "icon": "store" },
-        { "title": "Technology Partner", "description": "Connect your products with a regional distribution and solutions ecosystem.", "icon": "handshake" },
-        { "title": "Referral Partner", "description": "Create value for your network by connecting organizations with the right specialists.", "icon": "users" }
+        {
+          "title": "Reseller Partner",
+          "description": "Extend your portfolio with enterprise technology and a team that supports every opportunity.",
+          "icon": "store"
+        },
+        {
+          "title": "Technology Partner",
+          "description": "Connect your products with a regional distribution and solutions ecosystem.",
+          "icon": "handshake"
+        },
+        {
+          "title": "Referral Partner",
+          "description": "Create value for your network by connecting organizations with the right specialists.",
+          "icon": "users"
+        }
       ]
     },
     "story": {
@@ -450,12 +470,36 @@
       "title": "Grow Faster With the Right Backing",
       "description": "Access a proven portfolio, expert onboarding and transparent performance tracking designed to turn new partners into long-term success stories.",
       "items": [
-        { "title": "Access to exclusive product portfolio", "description": "", "icon": "layers" },
-        { "title": "High-margin opportunities & flexible pricing", "description": "", "icon": "chart" },
-        { "title": "Technical onboarding and demo support", "description": "", "icon": "graduation" },
-        { "title": "Co-branded marketing materials & regional exposure", "description": "", "icon": "globe" },
-        { "title": "CRM-based reporting and partner performance tracking", "description": "", "icon": "server" },
-        { "title": "Dedicated channel success team", "description": "", "icon": "support" }
+        {
+          "title": "Access to exclusive product portfolio",
+          "description": "",
+          "icon": "layers"
+        },
+        {
+          "title": "High-margin opportunities & flexible pricing",
+          "description": "",
+          "icon": "chart"
+        },
+        {
+          "title": "Technical onboarding and demo support",
+          "description": "",
+          "icon": "graduation"
+        },
+        {
+          "title": "Co-branded marketing materials & regional exposure",
+          "description": "",
+          "icon": "globe"
+        },
+        {
+          "title": "CRM-based reporting and partner performance tracking",
+          "description": "",
+          "icon": "server"
+        },
+        {
+          "title": "Dedicated channel success team",
+          "description": "",
+          "icon": "support"
+        }
       ]
     },
     "onboarding": {
@@ -463,12 +507,60 @@
       "title": "Veipex Reseller Onboarding Program",
       "description": "The Veipex Reseller Onboarding Program is designed to help new partners launch, grow, and succeed. Through a clear, step-by-step journey, your team gains access to our exclusive product portfolio, hands-on technical training, and demo and presales support. You also receive co-branded marketing materials to build regional visibility, along with CRM-based reporting to track your performance. A dedicated channel success team stays beside you throughout, so you can shorten your time to first deal and build a lasting, profitable partnership.",
       "steps": [
-        { "label": "Step 1: Connect", "title": "Start the Conversation", "bullets": ["Submit inquiry via portal or direct outreach", "Join discovery call to explore goals", "NDA issued if needed"] },
-        { "label": "Step 2: Qualify", "title": "Profile Evaluation", "bullets": ["Review of industries, regions, technical capacity", "Analyze revenue scale & branch footprint", "Strategic fit confirmed"] },
-        { "label": "Step 3: Partner", "title": "Agreement & Access", "bullets": ["Commercial terms finalized", "Reseller contract signed", "Portal & CRM login shared"] },
-        { "label": "Step 4: Enable", "title": "Training & Activation", "bullets": ["Product training for VoIP, PBX, Cybersecurity, Software", "Toolkits: pricing, brochures, onboarding guides", "Sales enablement portal activated"] },
-        { "label": "Step 5: Launch", "title": "Market Entry", "bullets": ["Co-marketing materials shared", "Optional joint campaign planning", "Channel Manager assigned"] },
-        { "label": "Step 6: Grow", "title": "Performance & Expansion", "bullets": ["Monthly KPI reviews and feedback", "Portfolio updates and support", "New verticals and territory growth"] }
+        {
+          "label": "Step 1: Connect",
+          "title": "Start the Conversation",
+          "bullets": [
+            "Submit inquiry via portal or direct outreach",
+            "Join discovery call to explore goals",
+            "NDA issued if needed"
+          ]
+        },
+        {
+          "label": "Step 2: Qualify",
+          "title": "Profile Evaluation",
+          "bullets": [
+            "Review of industries, regions, technical capacity",
+            "Analyze revenue scale & branch footprint",
+            "Strategic fit confirmed"
+          ]
+        },
+        {
+          "label": "Step 3: Partner",
+          "title": "Agreement & Access",
+          "bullets": [
+            "Commercial terms finalized",
+            "Reseller contract signed",
+            "Portal & CRM login shared"
+          ]
+        },
+        {
+          "label": "Step 4: Enable",
+          "title": "Training & Activation",
+          "bullets": [
+            "Product training for VoIP, PBX, Cybersecurity, Software",
+            "Toolkits: pricing, brochures, onboarding guides",
+            "Sales enablement portal activated"
+          ]
+        },
+        {
+          "label": "Step 5: Launch",
+          "title": "Market Entry",
+          "bullets": [
+            "Co-marketing materials shared",
+            "Optional joint campaign planning",
+            "Channel Manager assigned"
+          ]
+        },
+        {
+          "label": "Step 6: Grow",
+          "title": "Performance & Expansion",
+          "bullets": [
+            "Monthly KPI reviews and feedback",
+            "Portfolio updates and support",
+            "New verticals and territory growth"
+          ]
+        }
       ]
     },
     "cta": {
@@ -579,8 +671,8 @@
   "ourTeam": {
     "breadcrumbLabel": "Breadcrumb",
     "breadcrumbHome": "Home",
-    "breadcrumbCurrent": "Our Team",
-    "eyebrow": "Our Team",
+    "breadcrumbCurrent": "Meet Our Team",
+    "eyebrow": "Meet Our Team",
     "titlePrefix": "The",
     "titleHighlight": "People",
     "description": "Meet the people behind Veipex Technologies.",
@@ -592,7 +684,14 @@
     "empty": "Our team directory is currently empty.",
     "error": "We could not load the team directory. Please try again shortly.",
     "metadataTitle": "Our Team",
-    "metadataDescription": "Meet the Veipex Technologies team."
+    "metadataDescription": "Meet the Veipex Technologies team.",
+    "filterLabel": "Filter team by department",
+    "filterAll": "All",
+    "filterTechnical": "Technical",
+    "filterMarketing": "Marketing",
+    "filterPreSales": "Pre-Sales",
+    "filterSales": "Sales",
+    "filterManagement": "Management"
   },
   "states": {
     "loading": "Loading…",

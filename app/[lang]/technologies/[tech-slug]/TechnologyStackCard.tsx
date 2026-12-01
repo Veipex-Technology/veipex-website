@@ -151,7 +151,7 @@ function TechnologyStackPanel({
                 src={image}
                 alt=""
                 fill
-                sizes="(min-width: 900px) 50vw, 100vw"
+                sizes="(min-width: 900px) 566px, 100vw"
                 unoptimized
               />
             ) : (

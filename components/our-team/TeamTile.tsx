@@ -18,7 +18,6 @@ export function TeamTile({
   index: number;
 }) {
   const tileRef = useRef<HTMLElement>(null);
-  const frameRef = useRef<number | null>(null);
   const [visible, setVisible] = useState(false);
   const [imageFailed, setImageFailed] = useState(false);
 
@@ -32,40 +31,11 @@ export function TeamTile({
           observer.disconnect();
         }
       },
-      { threshold: 0.12 },
+      { threshold: 0.1 },
     );
     observer.observe(tile);
     return () => observer.disconnect();
   }, []);
-
-  function handlePointerMove(event: React.PointerEvent<HTMLElement>) {
-    if (event.pointerType !== "mouse") return;
-    if (frameRef.current !== null) cancelAnimationFrame(frameRef.current);
-    frameRef.current = requestAnimationFrame(() => {
-      const rect = event.currentTarget.getBoundingClientRect();
-      const x = event.clientX - rect.left;
-      const y = event.clientY - rect.top;
-      const rotateY = (x / rect.width - 0.5) * 8;
-      const rotateX = (y / rect.height - 0.5) * -8;
-      event.currentTarget.style.setProperty("--rx", `${rotateX}deg`);
-      event.currentTarget.style.setProperty("--ry", `${rotateY}deg`);
-      event.currentTarget.style.setProperty(
-        "--spot-x",
-        `${(x / rect.width) * 100}%`,
-      );
-      event.currentTarget.style.setProperty(
-        "--spot-y",
-        `${(y / rect.height) * 100}%`,
-      );
-    });
-  }
-
-  function resetPointer() {
-    if (frameRef.current !== null) cancelAnimationFrame(frameRef.current);
-    const tile = tileRef.current;
-    tile?.style.setProperty("--rx", "0deg");
-    tile?.style.setProperty("--ry", "0deg");
-  }
 
   const image = member.member_image;
   const showImage = Boolean(image) && !imageFailed;
@@ -73,48 +43,41 @@ export function TeamTile({
   return (
     <li
       style={
-        { "--delay": `${Math.min(index * 70, 700)}ms` } as React.CSSProperties
+        { "--delay": `${Math.min(index * 60, 600)}ms` } as React.CSSProperties
       }
     >
       <article
         ref={tileRef}
         className={`${styles.tile} ${visible ? styles.tileVisible : ""}`}
-        tabIndex={0}
-        onPointerMove={handlePointerMove}
-        onPointerLeave={resetPointer}
         aria-label={member.member_name}
       >
-        <span className={styles.frame} aria-hidden="true" />
-        <div className={styles.media}>
+        <div className={styles.avatar}>
           {showImage ? (
             <img
               className={styles.photo}
               src={image}
               alt={member.member_name}
-              width={800}
-              height={1000}
+              width={400}
+              height={400}
               loading={index < 4 ? "eager" : "lazy"}
               fetchPriority={index < 4 ? "high" : "auto"}
               onError={() => setImageFailed(true)}
             />
           ) : (
-            <div
-              className={styles.placeholder}
-              aria-label={member.member_name}
+            <span
+              className={styles.initials}
               role="img"
+              aria-label={member.member_name}
             >
-              <span className={styles.initials}>
-                {initials(member.member_name)}
-              </span>
-            </div>
+              {initials(member.member_name)}
+            </span>
           )}
-          <div className={styles.nameplate}>
-            <p className={styles.name}>{member.member_name}</p>
-            {member.role_of_member?.trim() ? (
-              <p className={styles.role}>{member.role_of_member}</p>
-            ) : null}
-          </div>
         </div>
+
+        <p className={styles.name}>{member.member_name}</p>
+        {member.role_of_member?.trim() ? (
+          <p className={styles.role}>{member.role_of_member}</p>
+        ) : null}
       </article>
     </li>
   );

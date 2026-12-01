@@ -127,7 +127,7 @@ export function CoreValues({ item, locale }: CoreValuesProps) {
 
         <div className={styles.imageContainer}>
           <Image
-            src="/images/about-us-page.jpeg"
+            src="/images/valeu.jpg"
             alt="Veipex company values and culture"
             fill
             sizes="(max-width: 992px) 100vw, 45vw"

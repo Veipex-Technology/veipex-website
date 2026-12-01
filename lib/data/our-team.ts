@@ -8,6 +8,7 @@ export interface ERPTeamMember {
   role_of_member?: string;
   member_image?: string;
   display_order?: number;
+  department?: string; // <-- add
 }
 
 export type OurTeamResult = {
@@ -29,6 +30,7 @@ export async function getOurTeamMembers(
         "member_name",
         "role_of_member",
         "member_image",
+        "department",
         "display_order",
       ],
       { limit: 200, orderBy: "display_order asc, creation asc" },
@@ -46,7 +48,11 @@ export function resolveMemberImageUrl(path?: string): string | null {
   if (!value) return null;
   if (/^https?:\/\//i.test(value)) return value;
 
-  const base = process.env.ERPNEXT_IMAGE_URL?.replace(/\/$/, "");
+  const base = (
+    process.env.ERPNEXT_IMAGE_URL ||
+    process.env.ERPNEXT_URL ||
+    ""
+  ).replace(/\/$/, "");
   if (!base) return null;
   return `${base}${value.startsWith("/") ? "" : "/"}${value}`;
 }
