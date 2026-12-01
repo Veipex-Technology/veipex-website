@@ -3,13 +3,16 @@ import { getLocalizedList, isErpConfigured } from "@/lib/erpnext/client";
 import type { Locale } from "@/lib/i18n/config";
 import type { TeamMember } from "@/lib/content/types";
 
-type ERPEmployee = {
+// Change this to the exact name of your DocType in ERPNext
+const TEAM_DOCTYPE = "Team Member";
+
+type ERPTeamMember = {
   name: string;
-  employee_name?: string;
-  designation?: string;
+  member_name?: string;
+  role_of_member?: string;
   department?: string;
-  bio?: string;
-  image?: string;
+  member_image?: string;
+  display_order?: number;
 };
 
 const fallbackTeam: Record<Locale, TeamMember[]> = {
@@ -70,21 +73,35 @@ const fallbackTeam: Record<Locale, TeamMember[]> = {
 export async function getTeamMembers(locale: Locale): Promise<TeamMember[]> {
   if (isErpConfigured()) {
     try {
-      const records = await getLocalizedList<ERPEmployee>(
-        "Employee",
+      const records = await getLocalizedList<ERPTeamMember>(
+        TEAM_DOCTYPE,
         locale,
-        ["name", "employee_name", "designation", "bio", "image"],
-        { limit: 4, filters: [["status", "=", "Active"]] },
+        [
+          "name",
+          "member_name",
+          "role_of_member",
+          "department",
+          "member_image",
+          "display_order",
+        ],
+        { limit: 50 },
         { tags: ["team"] },
       );
+
       if (records.length > 0) {
-        return records.map((rec) => ({
-          name: rec.employee_name || rec.name,
-          role: rec.designation || "Technology Specialist",
-          bio: rec.bio || "",
-          image: rec.image || null,
-          icon: "user",
-        }));
+        return [...records]
+          .sort(
+            (a, b) =>
+              (a.display_order ?? Number.MAX_SAFE_INTEGER) -
+              (b.display_order ?? Number.MAX_SAFE_INTEGER),
+          )
+          .map((rec) => ({
+            name: rec.member_name || rec.name,
+            role: rec.role_of_member || "Technology Specialist",
+            bio: rec.department || "",
+            image: rec.member_image || null,
+            icon: "user",
+          }));
       }
     } catch {
       // Fallback
