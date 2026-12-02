@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { ButtonLink } from "@/components/ui/Button";
 import { Icon, type IconName } from "@/components/ui/Icon";
@@ -66,7 +67,10 @@ export default async function PartnersPage({ params }: PartnersPageProps) {
               <ButtonLink href={partnerHref} size="lg" icon="arrow">
                 {page.becomePartner}
               </ButtonLink>
-              <a className={styles.phoneLink} href={`tel:${page.hero.phoneHref}`}>
+              <a
+                className={styles.phoneLink}
+                href={`tel:${page.hero.phoneHref}`}
+              >
                 <span className={styles.phoneIcon} aria-hidden="true">
                   <Icon name="phone" size={18} />
                 </span>
@@ -77,12 +81,19 @@ export default async function PartnersPage({ params }: PartnersPageProps) {
               </a>
             </div>
           </div>
-          <div className={styles.heroPlaceholder} role="img" aria-label={page.hero.imageAlt} />
+          <div
+            className={styles.heroPlaceholder}
+            role="img"
+            aria-label={page.hero.imageAlt}
+          />
         </div>
       </header>
 
       <main>
-        <section className={`section ${styles.approach}`} aria-labelledby="approach-title">
+        <section
+          className={`section ${styles.approach}`}
+          aria-labelledby="approach-title"
+        >
           <div className={`container ${styles.approachHeader}`}>
             <div>
               <p className="eyebrow">{page.approach.eyebrow}</p>
@@ -100,25 +111,58 @@ export default async function PartnersPage({ params }: PartnersPageProps) {
           />
         </section>
 
-        <section className={`section ${styles.story}`} aria-labelledby="story-title">
+        <section
+          className={`section ${styles.story}`}
+          aria-labelledby="story-title"
+        >
           <div className={`container ${styles.storyGrid}`}>
             <div className={styles.collage} aria-label={page.story.imageAlt}>
-              <div className={`${styles.imagePlaceholder} ${styles.collageMain}`} aria-hidden="true" />
+              <div
+                className={`${styles.imagePlaceholder} ${styles.collageMain}`}
+                aria-hidden="true"
+              >
+                <Image
+                  src="/images/partnership 1 black.jpg"
+                  alt=""
+                  fill
+                  sizes="(max-width: 900px) 100vw, 560px"
+                  quality={85}
+                  className={styles.collagePhoto}
+                />
+              </div>
               <div className={styles.collageBottom}>
                 <div className={styles.statTile}>
                   <strong>{partners.length}</strong>
                   <span>{page.story.partnerStatLabel}</span>
                 </div>
-                <div className={`${styles.imagePlaceholder} ${styles.collageSmall}`} aria-hidden="true" />
+                <div
+                  className={`${styles.imagePlaceholder} ${styles.collageSmall}`}
+                  aria-hidden="true"
+                >
+                  <Image
+                    src="/images/PARTNER.jpg"
+                    alt=""
+                    fill
+                    sizes="(max-width: 900px) 100vw, 360px"
+                    quality={85}
+                    className={styles.collagePhoto}
+                  />
+                </div>
               </div>
             </div>
 
             <div className={styles.storyCopy}>
               <p className="eyebrow">{page.story.eyebrow}</p>
               <h2 id="story-title">{page.story.title}</h2>
-              <p className={styles.storyDescription}>{page.story.description}</p>
+              <p className={styles.storyDescription}>
+                {page.story.description}
+              </p>
               <div className={styles.storyActions}>
-                <ButtonLink href={localizedPath(lang, "/about-us")} variant="secondary" icon="arrow">
+                <ButtonLink
+                  href={localizedPath(lang, "/about-us")}
+                  variant="secondary"
+                  icon="arrow"
+                >
                   {page.story.moreAbout}
                 </ButtonLink>
                 <div className={styles.ceo}>
@@ -137,7 +181,9 @@ export default async function PartnersPage({ params }: PartnersPageProps) {
                 <div className={styles.skillsCard}>
                   <strong>{page.story.skillsTitle}</strong>
                   <div className={styles.skillTags}>
-                    {page.story.skills.map((skill) => <span key={skill}>{skill}</span>)}
+                    {page.story.skills.map((skill) => (
+                      <span key={skill}>{skill}</span>
+                    ))}
                   </div>
                 </div>
               </div>
@@ -145,7 +191,10 @@ export default async function PartnersPage({ params }: PartnersPageProps) {
           </div>
         </section>
 
-        <section className={`section ${styles.services}`} aria-labelledby="services-title">
+        <section
+          className={`section ${styles.services}`}
+          aria-labelledby="services-title"
+        >
           <div className={`container ${styles.servicesHeader}`}>
             <div>
               <p className="eyebrow">{page.services.eyebrow}</p>
@@ -167,7 +216,10 @@ export default async function PartnersPage({ params }: PartnersPageProps) {
           />
         </section>
 
-        <section className={`section ${styles.onboarding}`} aria-labelledby="onboarding-title">
+        <section
+          className={`section ${styles.onboarding}`}
+          aria-labelledby="onboarding-title"
+        >
           <div className={`container ${styles.onboardingGrid}`}>
             <div className={styles.onboardingIntro}>
               <p className="eyebrow">{page.onboarding.eyebrow}</p>
@@ -179,7 +231,10 @@ export default async function PartnersPage({ params }: PartnersPageProps) {
         </section>
       </main>
 
-      <section className={styles.ctaSection} aria-labelledby="partners-cta-title">
+      <section
+        className={styles.ctaSection}
+        aria-labelledby="partners-cta-title"
+      >
         <div className={`container ${styles.cta}`}>
           <div>
             <p className={styles.ctaEyebrow}>{page.cta.eyebrow}</p>
@@ -187,10 +242,19 @@ export default async function PartnersPage({ params }: PartnersPageProps) {
             <p>{page.cta.description}</p>
           </div>
           <div className={styles.ctaActions}>
-            <ButtonLink href={partnerHref} variant="light" size="lg" icon="arrow">
+            <ButtonLink
+              href={partnerHref}
+              variant="light"
+              size="lg"
+              icon="arrow"
+            >
               {page.becomePartner}
             </ButtonLink>
-            <ButtonLink href={localizedPath(lang, "/contact-us")} variant="ghost" size="lg">
+            <ButtonLink
+              href={localizedPath(lang, "/contact-us")}
+              variant="ghost"
+              size="lg"
+            >
               {page.cta.contactTeam}
             </ButtonLink>
           </div>

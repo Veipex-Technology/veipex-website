@@ -1,15 +1,18 @@
 import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Card } from "@/components/ui/Card";
 import { Pagination } from "@/components/ui/Pagination";
-import { BlogFilterBar } from "@/components/blog/BlogFilterBar";
+import { BlogSlider, type BlogSlide } from "@/components/blog/BlogSlider";
+import styles from "@/components/blog/BlogShowcase.module.css";
 import { getBlogs } from "@/lib/data/blogs";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
 import { isLocale, localizedPath } from "@/lib/i18n/config";
 import { canRegister } from "@/lib/events";
-import styles from "./page.module.css";
 
 const PAGE_SIZE = 9;
+// How many of the fetched posts rotate in the slider (set to PAGE_SIZE to include all)
+const SLIDER_SIZE = 5;
 
 type BlogPageProps = {
   params: Promise<{ lang: string }>;
@@ -45,9 +48,7 @@ export default async function BlogPage({
 
   const [{ page: requestedPage, category, q = "" }, dict, blogs] =
     await Promise.all([searchParams, getDictionary(lang), getBlogs(lang)]);
-  const categories = [
-    ...new Set(blogs.map((blog) => blog.category).filter(Boolean)),
-  ];
+
   const selectedCategories = category
     ? Array.isArray(category)
       ? category
@@ -69,90 +70,93 @@ export default async function BlogPage({
     currentPage * PAGE_SIZE,
   );
   const copy = dict.blogPage;
-  const featured = currentPage === 1 ? visibleBlogs[0] : null;
-  const gridBlogs = currentPage === 1 ? visibleBlogs.slice(1) : visibleBlogs;
+
+  type Blog = (typeof blogs)[number];
+  const badgeFor = (blog: Blog) =>
+    blog.isEvent
+      ? `${copy.event}${canRegister(blog) ? ` · ${copy.register}` : ""}`
+      : blog.category;
+
+  // Slider and grid both come from the same ERP posts
+  const slides: BlogSlide[] = visibleBlogs
+    .slice(0, SLIDER_SIZE)
+    .map((blog) => ({
+      key: blog.slug,
+      title: blog.title,
+      excerpt: blog.excerpt,
+      image: blog.image,
+      href: localizedPath(lang, blog.href),
+      badge: badgeFor(blog),
+    }));
+  const gridBlogs = visibleBlogs;
+
+  const titleWords = copy.title.split(" ").filter(Boolean);
+  const titleLead = titleWords.slice(0, -1).join(" ");
+  const titleLast = titleWords[titleWords.length - 1] ?? "";
 
   return (
     <>
-      <header className={styles.header}>
-        <div className={`container ${styles.headerContent}`}>
-          <p className="eyebrow">{copy.eyebrow}</p>
-          <h1>{copy.title}</h1>
-          <p>{copy.description}</p>
-          <BlogFilterBar
-            locale={lang}
-            search={q}
-            categories={categories}
-            selectedCategories={selectedCategories}
-            searchLabel={copy.search}
-            categoryLabel={copy.category}
-          />
-        </div>
-      </header>
+      <h1 className={styles.srOnly}>{copy.title}</h1>
 
-      <main className="section">
+      <BlogSlider
+        slides={slides}
+        label={copy.title}
+        readMoreLabel={copy.readMore}
+        previousLabel={copy.previous}
+        nextLabel={copy.next}
+      />
+
+      <main className={styles.listing}>
         <div className="container">
-          {featured ? (
-            <>
-              <Card
-                title={featured.title}
-                description={featured.excerpt}
-                image={featured.image}
-                icon={featured.icon}
-                href={localizedPath(lang, featured.href)}
-                learnMoreLabel={copy.readMore}
-                meta={`${featured.author || featured.category} · ${featured.eventDate || featured.date}`}
-                badge={
-                  featured.isEvent
-                    ? `${copy.event}${canRegister(featured) ? ` · ${copy.register}` : ""}`
-                    : featured.category
-                }
-                imageAspect="wide"
-                unoptimizedImage
-                className={styles.featured}
-              />
-              <ul className={styles.grid} role="list">
-                {gridBlogs.map((blog, index) => (
-                  <Card
-                    key={blog.slug}
-                    title={blog.title}
-                    description={blog.excerpt}
-                    image={blog.image}
-                    icon={blog.icon}
-                    unoptimizedImage
-                    href={localizedPath(lang, blog.href)}
-                    learnMoreLabel={copy.viewBlog}
-                    meta={`${blog.author || blog.category} · ${blog.isEvent ? blog.eventDate || blog.date : blog.date}`}
-                    badge={
-                      blog.isEvent
-                        ? `${copy.event}${canRegister(blog) ? ` · ${copy.register}` : ""}`
-                        : blog.category
-                    }
-                    delay={index * 60}
-                  />
-                ))}
-              </ul>
-            </>
-          ) : filteredBlogs.length ? (
+          <h2 className={styles.sectionTitle}>
+            {titleLead ? `${titleLead} ` : ""}
+            <span className={styles.highlight}>{titleLast}</span>
+          </h2>
+
+          {gridBlogs.length ? (
             <ul className={styles.grid} role="list">
-              {visibleBlogs.map((blog, index) => (
-                <Card
-                  key={blog.slug}
-                  title={blog.title}
-                  description={blog.excerpt}
-                  image={blog.image}
-                  icon={blog.icon}
-                  unoptimizedImage
-                  href={localizedPath(lang, blog.href)}
-                  learnMoreLabel={copy.readMore}
-                  meta={`${blog.author || blog.category} · ${blog.isEvent ? blog.eventDate || blog.date : blog.date}`}
-                  badge={
-                    blog.isEvent
-                      ? `${copy.event}${canRegister(blog) ? ` · ${copy.register}` : ""}`
-                      : blog.category
-                  }
-                  delay={index * 60}
-                />
+              {gridBlogs.map((blog) => (
+                <li key={blog.slug}>
+                  <Link
+                    className={styles.card}
+                    href={localizedPath(lang, blog.href)}
+                  >
+                    <div className={styles.cardMedia}>
+                      {blog.image ? (
+                        <Image
+                          src={blog.image}
+                          alt=""
+                          fill
+                          unoptimized
+                          sizes="(max-width: 560px) 100vw, (max-width: 1000px) 50vw, 400px"
+                          className={styles.cover}
+                        />
+                      ) : (
+                        <span
+                          className={styles.mediaFallback}
+                          aria-hidden="true"
+                        />
+                      )}
+                      {badgeFor(blog) ? (
+                        <span className={styles.cardBadge}>
+                          {badgeFor(blog)}
+                        </span>
+                      ) : null}
+                    </div>
+                    <div className={styles.cardBody}>
+                      <p className={styles.cardMeta}>
+                        {`${blog.author || blog.category} · ${
+                          blog.isEvent ? blog.eventDate || blog.date : blog.date
+                        }`}
+                      </p>
+                      <h3 className={styles.cardTitle}>{blog.title}</h3>
+                      {blog.excerpt ? (
+                        <p className={styles.cardExcerpt}>{blog.excerpt}</p>
+                      ) : null}
+                      <span className={styles.cardLink}>{copy.readMore}</span>
+                    </div>
+                  </Link>
+                </li>
               ))}
             </ul>
           ) : (
@@ -160,6 +164,7 @@ export default async function BlogPage({
               {category ? copy.noCategory : copy.empty}
             </p>
           )}
+
           <Pagination
             currentPage={currentPage}
             totalPages={pageCount}
