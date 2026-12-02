@@ -16,7 +16,7 @@
 
 .hero::before {
   z-index: 0;
-  background: url("/images/partner.jpg") center / cover no-repeat;
+  background: url("/images/partnerR.jpg") center / cover no-repeat;
   opacity: 1;
 }
 
@@ -375,7 +375,14 @@
 }
 
 .collageMain {
+  position: relative;
+  overflow: hidden;
   min-block-size: 25rem;
+}
+
+.collagePhoto {
+  object-fit: cover;
+  object-position: center;
 }
 
 .collageBottom {
@@ -385,6 +392,8 @@
 }
 
 .collageSmall {
+  position: relative;
+  overflow: hidden;
   min-block-size: 11rem;
 }
 
