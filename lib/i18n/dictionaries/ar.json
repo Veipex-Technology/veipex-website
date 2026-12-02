@@ -673,8 +673,8 @@
     "breadcrumbHome": "الرئيسية",
     "breadcrumbCurrent": "تعرّف على فريقنا",
     "eyebrow": "تعرّف على فريقنا",
-    "titlePrefix": "فريق",
-    "titleHighlight": "الأشخاص",
+    "titlePrefix": "تعرّف على",
+    "titleHighlight": "فريقنا",
     "description": "تعرّف على الأشخاص الذين يقفون خلف فايبيكس تكنولوجيز.",
     "memberLabel": "أعضاء",
     "memberCount": "{count} أعضاء",
@@ -691,7 +691,7 @@
     "filterMarketing": "التسويق",
     "filterPreSales": "ما قبل البيع",
     "filterSales": "المبيعات",
-    "filterManagement": "الإدارة"
+    "filterManagerial": "الإدارة"
   },
   "states": {
     "loading": "جارٍ التحميل…",

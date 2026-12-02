@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { TeamGrid } from "@/components/our-team/TeamGrid";
 import styles from "@/components/our-team/OurTeam.module.css";
@@ -42,12 +42,52 @@ export default async function OurTeamPage({ params }: OurTeamPageProps) {
     member_image: resolveMemberImageUrl(member.member_image) ?? undefined,
   }));
 
+  const titleWords = [
+    ...copy.titlePrefix
+      .split(" ")
+      .filter(Boolean)
+      .map((text) => ({ text, highlight: false })),
+    ...copy.titleHighlight
+      .split(" ")
+      .filter(Boolean)
+      .map((text) => ({ text, highlight: true })),
+  ];
+
   return (
     <div className={styles.page}>
       <header className={styles.hero}>
+        <Image
+          className={styles.heroImage}
+          src="/images/our%20team-header.jpg"
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+        />
         <div className={styles.heroInner}>
-          <h1 className={styles.title}>{copy.breadcrumbCurrent}</h1>
-          <p className={styles.description}>{copy.description}</p>
+          <h1
+            className={styles.title}
+            aria-label={`${copy.titlePrefix} ${copy.titleHighlight}`}
+          >
+            {titleWords.map((word, i) => (
+              <span
+                key={`${word.text}-${i}`}
+                aria-hidden="true"
+                className={`${styles.word} ${
+                  word.highlight ? styles.wordHighlight : ""
+                }`}
+                style={{ "--i": i } as React.CSSProperties}
+              >
+                {word.text}
+              </span>
+            ))}
+          </h1>
+          <p
+            className={styles.description}
+            style={{ "--i": titleWords.length } as React.CSSProperties}
+          >
+            {copy.description}
+          </p>
         </div>
       </header>
 
@@ -67,9 +107,9 @@ export default async function OurTeamPage({ params }: OurTeamPageProps) {
             departmentLabels={{
               technical: copy.filterTechnical,
               marketing: copy.filterMarketing,
-              "pre-sales": copy.filterPreSales,
+              "pre-sales": copy.filterSales === "" ? "" : copy.filterPreSales,
               sales: copy.filterSales,
-              management: copy.filterManagement,
+              managerial: copy.filterManagerial,
             }}
             memberCountTemplate={copy.memberCount}
             noResults={copy.noResults}

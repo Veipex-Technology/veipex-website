@@ -18,8 +18,8 @@
 
 .inner {
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(16rem, 0.95fr);
-  gap: clamp(3rem, 8vw, 8rem);
+  grid-template-columns: minmax(0, 1.6fr) minmax(16rem, 0.7fr);
+  gap: clamp(2rem, 5vw, 4rem);
   align-items: center;
 }
 
@@ -31,7 +31,7 @@
 
 .copy {
   position: relative;
-  max-inline-size: 60ch;
+  max-inline-size: none;
 }
 
 .chip {
@@ -50,23 +50,23 @@
 
 .title {
   position: relative;
-  max-inline-size: 18ch;
-  margin-block-start: 1.5rem;
-  font-size: clamp(2.25rem, 1.5rem + 3vw, 4.5rem);
-  font-weight: 800;
-  line-height: 1.06;
-  letter-spacing: -0.045em;
+  max-inline-size: none;
+  margin-block-start: 1.25rem;
+  font-size: clamp(1.1rem, 0.7rem + 1vw, 1.4rem);
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
   text-wrap: balance;
 }
 
 .quote {
   position: absolute;
-  inset-block-start: -2.5rem;
-  inset-inline-start: -1.5rem;
+  inset-block-start: -1.5rem;
+  inset-inline-start: -1rem;
   z-index: -1;
   color: transparent;
   font-family: Georgia, serif;
-  font-size: clamp(12rem, 18vw, 19rem);
+  font-size: clamp(7rem, 11vw, 11rem);
   font-weight: 700;
   line-height: 0.8;
   background: linear-gradient(
@@ -84,24 +84,25 @@
 
 .paragraphs {
   display: grid;
-  gap: 1.15rem;
-  margin-block-start: clamp(2rem, 4vw, 3.5rem);
+  gap: 1rem;
+  max-inline-size: 62ch;
+  margin-block-start: clamp(1.5rem, 3vw, 2.25rem);
   color: var(--color-body);
-  font-size: clamp(1.1rem, 1rem + 0.45vw, 1.35rem);
-  line-height: 1.85;
+  font-size: clamp(0.95rem, 0.9rem + 0.25vw, 1.1rem);
+  line-height: 1.8;
 }
 
 .paragraph:first-child {
   color: var(--color-ink);
-  font-size: clamp(1.25rem, 1.1rem + 0.65vw, 1.65rem);
-  line-height: 1.65;
+  font-size: clamp(1rem, 0.95rem + 0.3vw, 1.2rem);
+  line-height: 1.7;
 }
 
 .signature {
   display: grid;
   justify-items: start;
   gap: 0.2rem;
-  margin-block-start: 2.5rem;
+  margin-block-start: 2rem;
 }
 
 .accent {
@@ -117,13 +118,13 @@
 
 .name {
   color: var(--color-ink);
-  font-size: 1.1rem;
+  font-size: 1rem;
   font-weight: 800;
 }
 
 .titleText {
   color: var(--color-muted);
-  font-size: 0.95rem;
+  font-size: 0.88rem;
 }
 
 .photoColumn {

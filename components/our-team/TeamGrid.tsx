@@ -40,20 +40,14 @@ export function TeamGrid({
     [members],
   );
 
-  const counts = useMemo(() => {
-    const result: Record<Filter, number> = {
-      all: members.length,
-      technical: 0,
-      marketing: 0,
-      "pre-sales": 0,
-      sales: 0,
-      management: 0,
-    };
+  // Which departments actually have members (used only to decide which tabs to show)
+  const availableDepartments = useMemo(() => {
+    const present = new Set<DepartmentId>();
     for (const { department } of withDepartment) {
-      if (department) result[department] += 1;
+      if (department) present.add(department);
     }
-    return result;
-  }, [withDepartment, members.length]);
+    return present;
+  }, [withDepartment]);
 
   const filtered = useMemo(
     () =>
@@ -65,10 +59,12 @@ export function TeamGrid({
 
   const tabs: { id: Filter; label: string }[] = [
     { id: "all", label: allLabel },
-    ...DEPARTMENT_IDS.filter((id) => counts[id] > 0).map((id) => ({
-      id,
-      label: departmentLabels[id],
-    })),
+    ...DEPARTMENT_IDS.filter((id) => availableDepartments.has(id)).map(
+      (id) => ({
+        id,
+        label: departmentLabels[id],
+      }),
+    ),
   ];
 
   return (
@@ -84,8 +80,7 @@ export function TeamGrid({
             aria-pressed={active === tab.id}
             onClick={() => setActive(tab.id)}
           >
-            <span>{tab.label}</span>
-            <span className={styles.filterCount}>{counts[tab.id]}</span>
+            {tab.label}
           </button>
         ))}
       </div>
@@ -96,15 +91,8 @@ export function TeamGrid({
 
       {filtered.length > 0 ? (
         <ul key={active} className={styles.grid} role="list">
-          {filtered.map(({ member, department }, index) => (
-            <TeamTile
-              key={member.member_name}
-              member={member}
-              index={index}
-              departmentLabel={
-                department ? departmentLabels[department] : undefined
-              }
-            />
+          {filtered.map(({ member }, index) => (
+            <TeamTile key={member.member_name} member={member} index={index} />
           ))}
         </ul>
       ) : (
