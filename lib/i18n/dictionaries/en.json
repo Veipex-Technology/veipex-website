@@ -673,8 +673,8 @@
     "breadcrumbHome": "Home",
     "breadcrumbCurrent": "Meet Our Team",
     "eyebrow": "Meet Our Team",
-    "titlePrefix": "The",
-    "titleHighlight": "People",
+    "titlePrefix": "Meet",
+    "titleHighlight": "Our Team",
     "description": "Meet the people behind Veipex Technologies.",
     "memberLabel": "Members",
     "memberCount": "{count} Members",
@@ -691,7 +691,7 @@
     "filterMarketing": "Marketing",
     "filterPreSales": "Pre-Sales",
     "filterSales": "Sales",
-    "filterManagement": "Management"
+    "filterManagerial": "Managerial"
   },
   "states": {
     "loading": "Loading…",

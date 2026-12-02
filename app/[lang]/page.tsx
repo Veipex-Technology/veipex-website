@@ -25,8 +25,6 @@ import { LatestEvents } from "@/components/home/LatestEvents";
 import { LatestBlogs } from "@/components/home/LatestBlogs";
 import { OurTeam } from "@/components/home/OurTeam";
 import { HomeFaqSection } from "@/components/home/HomeFaqSection";
-import { PartnerGallery } from "@/components/PartnerGallery/PartnerGallery";
-import { partners } from "@/components/PartnerGallery/partners";
 
 export default async function HomePage({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
@@ -142,8 +140,6 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
           }[]
         }
       />
-
-      <PartnerGallery partners={partners} />
 
       {/* 8. Our Values — content block (values grid) */}
       {/* <OurValues

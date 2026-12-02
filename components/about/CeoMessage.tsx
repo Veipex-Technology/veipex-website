@@ -23,7 +23,6 @@ export function CeoMessage({ locale }: CeoMessageProps) {
   const stageRef = useRef<HTMLDivElement>(null);
   const frameRef = useRef(0);
   const pointerRef = useRef<{ x: number; y: number } | null>(null);
-  const hasBadge = Boolean(copy.name || copy.title);
 
   useEffect(() => {
     const root = rootRef.current;
@@ -193,19 +192,6 @@ export function CeoMessage({ locale }: CeoMessageProps) {
                 </span>
               </span>
             </div>
-            {hasBadge ? (
-              <span className={styles.badge}>
-                <span className={styles.badgeDot} aria-hidden="true" />
-                <span className={styles.badgeText}>
-                  {copy.name ? (
-                    <span className={styles.badgeName}>{copy.name}</span>
-                  ) : null}
-                  {copy.title ? (
-                    <span className={styles.badgeTitle}>{copy.title}</span>
-                  ) : null}
-                </span>
-              </span>
-            ) : null}
           </div>
         </div>
       </div>
