@@ -1,24 +1,30 @@
+/* ---------- Header ---------- */
 .header {
-  padding-block: clamp(3.5rem, 8vw, 7rem);
-  background: linear-gradient(
-    135deg,
-    var(--color-primary),
-    var(--color-accent)
-  );
-  color: #fff;
+  padding-block: 2rem;
+  background: #f3f2ff;
 }
 .headerContent {
-  max-width: 900px;
+  max-width: 1100px;
+}
+.headerWithImage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 3rem);
+}
+.headerText {
+  min-width: 0;
 }
 .breadcrumb {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.55rem;
-  margin-block-end: 1.5rem;
-  color: rgb(255 255 255 / 0.62);
+  margin-block-end: 1rem;
+  color: var(--color-muted);
   font-size: 0.85rem;
 }
 .breadcrumb a {
-  color: var(--color-sky);
+  color: var(--color-primary);
 }
 .category {
   display: inline-flex;
@@ -29,25 +35,25 @@
   font-size: 0.8rem;
   font-weight: 700;
 }
-.header h1 {
-  max-width: 16ch;
-  margin-block: 1rem;
-  color: #fff;
-  font-size: var(--fs-display);
-  line-height: 1.15;
+.headerText h1 {
+  margin-block: 0.75rem;
+  color: var(--color-ink);
+  font-size: clamp(1.6rem, 3vw, 2.5rem);
+  line-height: 1.2;
+  overflow-wrap: break-word;
 }
 .meta {
   display: flex;
   flex-wrap: wrap;
   gap: 0.7rem 1.5rem;
-  color: rgb(255 255 255 / 0.78);
+  color: var(--color-muted);
   font-size: 0.9rem;
 }
 .eventStrip {
   display: flex;
   flex-wrap: wrap;
   gap: 0.8rem 1.5rem;
-  margin-block-start: 1.75rem;
+  margin-block-start: 1.25rem;
   padding: 0.9rem 1.1rem;
   border-radius: var(--radius-sm);
   background: var(--color-sky);
@@ -56,20 +62,24 @@
 .eventStrip strong {
   color: var(--color-amber);
 }
-.articleColumn {
-  max-width: 800px;
-  margin-inline: auto;
-}
 .featuredImage {
   position: relative;
-  aspect-ratio: 16 / 8;
+  aspect-ratio: 16 / 10;
   overflow: hidden;
-  margin-block-end: 1.75rem;
   border-radius: var(--radius-md);
   background: var(--color-surface-alt);
 }
 .featuredImage img {
   object-fit: cover;
+}
+
+/* ---------- Article ---------- */
+.article:global(.section) {
+  padding-block-start: 2.5rem;
+}
+.articleColumn {
+  max-width: 800px;
+  margin-inline: auto;
 }
 .shareRow {
   display: flex;
@@ -138,6 +148,7 @@
 .avatar {
   display: grid;
   place-items: center;
+  flex-shrink: 0;
   inline-size: 2.75rem;
   block-size: 2.75rem;
   border-radius: 50%;
@@ -150,6 +161,8 @@
   color: var(--color-muted);
   font-size: 0.85rem;
 }
+
+/* ---------- Related posts ---------- */
 .related {
   max-width: 1100px;
 }
@@ -165,6 +178,8 @@
   padding: 0;
   list-style: none;
 }
+
+/* ---------- CTA band ---------- */
 .ctaBand {
   padding-block: 2.75rem;
   background: var(--color-sky);
@@ -187,6 +202,47 @@
   background: var(--color-primary);
   color: #fff;
   font-weight: 700;
+}
+
+/* ---------- Table of contents layout ---------- */
+.articleLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 800px) minmax(0, 20rem);
+  justify-content: center;
+  align-items: start;
+  gap: clamp(2rem, 4vw, 3rem);
+}
+.articleLayout .articleColumn {
+  inline-size: 100%;
+  margin: 0;
+}
+.sidebar {
+  position: sticky;
+  inset-block-start: 6rem;
+  max-block-size: calc(100vh - 7rem);
+  overflow-y: auto;
+}
+.content :global(h2),
+.content :global(h3) {
+  scroll-margin-block-start: 6rem;
+}
+
+@media (max-width: 960px) {
+  .articleLayout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sidebar {
+    position: static;
+    grid-row: 1;
+    max-block-size: none;
+  }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  .headerWithImage {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 @media (max-width: 760px) {
   .related ul {

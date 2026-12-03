@@ -4,7 +4,7 @@ import type { Locale } from "@/lib/i18n/config";
 import type { TeamMember } from "@/lib/content/types";
 
 // Change this to the exact name of your DocType in ERPNext
-const TEAM_DOCTYPE = "Team Member";
+const TEAM_DOCTYPE = "Veipex Team Member";
 
 type ERPTeamMember = {
   name: string;
