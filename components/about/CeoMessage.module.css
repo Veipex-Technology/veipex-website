@@ -263,7 +263,7 @@
 .bust {
   position: absolute;
   inset: 8% 8% 0;
-  transform: none;
+  transform: translateX(3px); /* was: none */
   border-radius: 48% 48% 12% 12%;
   overflow: hidden;
   background: none;

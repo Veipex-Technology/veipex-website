@@ -7,6 +7,8 @@ import { getBlogPost, getBlogs } from "@/lib/data/blogs";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
 import { isLocale, localizedPath } from "@/lib/i18n/config";
 import { canRegister } from "@/lib/events";
+import { TableOfContents } from "./TableOfContents";
+import { buildToc } from "./toc";
 import styles from "./page.module.css";
 
 type BlogDetailPageProps = { params: Promise<{ lang: string; slug: string }> };
@@ -47,6 +49,7 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
     post.content_md ||
     post.blog_intro ||
     "";
+  const { html: contentHtml, items: tocItems } = buildToc(content);
   const related = allPosts
     .filter(
       (item) => item.slug !== slug && item.category === post.blog_category,
@@ -63,41 +66,61 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
   return (
     <>
       <header className={styles.header}>
-        <div className={`container ${styles.headerContent}`}>
-          <div className={styles.breadcrumb}>
-            <a href={localizedPath(lang, "/blog")}>{detail.blog}</a>
-            <span>/</span>
-            <span>{post.blog_category || "Technology"}</span>
-          </div>
-          <span className={styles.category}>
-            {post.blog_category || "Technology"}
-          </span>
-          <h1>{title}</h1>
-          <div className={styles.meta}>
-            {post.blogger ? (
-              <span>
-                {detail.author} {post.blogger}
-              </span>
-            ) : null}
-            {post.published_on ? (
-              <span>
-                {detail.published} {post.published_on}
-              </span>
-            ) : null}
-          </div>
-          {isEvent ? (
-            <div className={styles.eventStrip}>
-              <strong>{detail.event}</strong>
-              {post.event_date ? (
+        <div
+          className={`container ${styles.headerContent} ${
+            post.image ? styles.headerWithImage : ""
+          }`}
+          dir={lang === "ar" ? "rtl" : "ltr"}
+        >
+          <div className={styles.headerText}>
+            <div className={styles.breadcrumb}>
+              <a href={localizedPath(lang, "/blog")}>{detail.blog}</a>
+              <span>/</span>
+              <span>{post.blog_category || "Technology"}</span>
+            </div>
+            <span className={styles.category}>
+              {post.blog_category || "Technology"}
+            </span>
+            <h1>{title}</h1>
+            <div className={styles.meta}>
+              {post.blogger ? (
                 <span>
-                  {detail.eventDate}: {post.event_date}
+                  {detail.author} {post.blogger}
                 </span>
               ) : null}
-              {post.event_location ? (
+              {post.published_on ? (
                 <span>
-                  {detail.eventLocation}: {post.event_location}
+                  {detail.published} {post.published_on}
                 </span>
               ) : null}
+            </div>
+            {isEvent ? (
+              <div className={styles.eventStrip}>
+                <strong>{detail.event}</strong>
+                {post.event_date ? (
+                  <span>
+                    {detail.eventDate}: {post.event_date}
+                  </span>
+                ) : null}
+                {post.event_location ? (
+                  <span>
+                    {detail.eventLocation}: {post.event_location}
+                  </span>
+                ) : null}
+              </div>
+            ) : null}
+          </div>
+
+          {post.image ? (
+            <div className={styles.featuredImage}>
+              <Image
+                src={post.image}
+                alt={title}
+                fill
+                unoptimized
+                loading="eager"
+                sizes="(max-width: 900px) 100vw, 550px"
+              />
             </div>
           ) : null}
         </div>
@@ -105,7 +128,9 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
 
       <main>
         <article className={`section ${styles.article}`}>
-          <div className="container">
+          <div
+            className={`container ${tocItems.length ? styles.articleLayout : ""}`}
+          >
             <div className={styles.articleColumn}>
               {isEvent && canRegister(post) ? (
                 <BlogEventRegistration
@@ -122,17 +147,6 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
                   }}
                 />
               ) : null}
-              {post.image ? (
-                <div className={styles.featuredImage}>
-                  <Image
-                    src={post.image}
-                    alt={title}
-                    fill
-                    unoptimized
-                    sizes="(max-width: 800px) 100vw, 800px"
-                  />
-                </div>
-              ) : null}
               <div className={styles.shareRow}>
                 <span>{detail.share}</span>
                 <a href={linkedInUrl} aria-label="LinkedIn">
@@ -143,7 +157,7 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
                 </a>
               </div>
               <div className={styles.content}>
-                <div dangerouslySetInnerHTML={{ __html: content }} />
+                <div dangerouslySetInnerHTML={{ __html: contentHtml }} />
               </div>
               <div className={styles.authorBlock}>
                 <div className={styles.avatar}>
@@ -155,6 +169,16 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
                 </div>
               </div>
             </div>
+
+            {tocItems.length ? (
+              <aside className={styles.sidebar}>
+                <TableOfContents
+                  key={slug}
+                  items={tocItems}
+                  title={lang === "ar" ? "جدول المحتويات" : "Table of contents"}
+                />
+              </aside>
+            ) : null}
           </div>
         </article>
 

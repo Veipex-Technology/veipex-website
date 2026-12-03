@@ -5,9 +5,10 @@ import { usePathname } from "next/navigation";
 import type { KeyboardEvent } from "react";
 import { Icon } from "@/components/ui/Icon";
 import { localizedPath, type Locale } from "@/lib/i18n/config";
-import { isActivePath, type NavLinkItem } from "@/lib/navigation";
+import { isActivePath, routes, type NavLinkItem } from "@/lib/navigation";
 import { moveFocusInList, NAV_ITEM_SELECTOR } from "./keyboard";
 import { NavThumb } from "./NavThumb";
+import { ServiceIcon, TechIcon } from "./TechIcon";
 import styles from "./Dropdown.module.css";
 
 type DropdownProps = {
@@ -18,6 +19,33 @@ type DropdownProps = {
   overview?: { label: string; href: string };
   labelledBy: string;
 };
+
+/** Technologies and services get their own icons; everything else uses NavThumb. */
+function ItemIcon({ item }: { item: NavLinkItem }) {
+  if (item.href.startsWith(`${routes.technologies}/`)) {
+    return (
+      <span className={styles.techTile}>
+        <TechIcon label={item.title} />
+      </span>
+    );
+  }
+
+  if (item.href.startsWith(`${routes.services}#`)) {
+    return (
+      <span className={styles.techTile}>
+        <ServiceIcon label={`${item.title} ${item.href.split("#")[1]}`} />
+      </span>
+    );
+  }
+
+  return (
+    <NavThumb
+      image={item.image}
+      icon={item.icon}
+      size={item.image ? "md" : "sm"}
+    />
+  );
+}
 
 /** Single-level dropdown panel (image/icon + title links). Open state is owned by DesktopNav. */
 export function Dropdown({
@@ -37,6 +65,7 @@ export function Dropdown({
     if (moveFocusInList(list, document.activeElement, e.key))
       e.preventDefault();
   };
+
   return (
     <div
       id={id}
@@ -60,11 +89,7 @@ export function Dropdown({
               }
               data-nav-item=""
             >
-              <NavThumb
-                image={item.image}
-                icon={item.icon}
-                size={item.image ? "md" : "sm"}
-              />
+              <ItemIcon item={item} />
               <span className={styles.title}>{item.title}</span>
             </Link>
           </li>

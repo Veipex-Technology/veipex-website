@@ -98,3 +98,17 @@
 :global([dir="rtl"]) .overview:hover svg {
   translate: -4px 0;
 }
+
+.techTile {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  border-radius: 0.625rem;
+  background: #eae8ff;
+  color: var(--color-primary);
+  transition:
+    background-color var(--duration) var(--ease-out),
+    color var(--duration) var(--ease-out);
+}
