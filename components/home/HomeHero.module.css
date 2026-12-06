@@ -126,6 +126,13 @@
   text-shadow: 0 0 18px rgb(123 97 255 / 0.55);
 }
 
+@media (min-width: 961px) {
+  .lead {
+    max-inline-size: 62ch;
+    inline-size: min(62ch, calc(100% + 4.5rem));
+  }
+}
+
 .ctaWrap {
   margin-block-start: 0.5rem;
 }

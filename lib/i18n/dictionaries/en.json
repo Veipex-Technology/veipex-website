@@ -55,7 +55,7 @@
       "eyebrow": "Innovate Your World",
       "headlinePrefix": "At Veipex Technology, we",
       "headlineHighlight": "Innovate Your World.",
-      "headlineBody": "We connect the right technologies, expertise, and solutions to help businesses communicate, automate, protect, and grow.",
+      "headlineBody": "Veipex connects global technology vendors with businesses and channel partners across the region, delivering solutions that help organizations communicate, automate, protect, and grow.",
       "cta": "Reach Us",
       "slides": [
         {
@@ -80,9 +80,9 @@
     },
     "whoWeAre": {
       "eyebrow": "Who We Are",
-      "title": "Bridging Global Technology Innovators with Regional Ambition",
-      "p1": "Veipex Technologies is a premier value-added distributor of next-generation enterprise technology. Headquartered regionally, we empower resellers, system integrators, and enterprises with curated infrastructure portfolios across Cybersecurity, VoIP & IP-PBX, ERP, Custom Web & Mobile Platforms, and modern POS.",
-      "p2": "We don't merely move hardware — our team of certified solutions architects delivers pre-sales engineering, localization, deployment guidance, and SLA-backed support to ensure technology investments generate tangible enterprise value.",
+      "title": "Connecting Enterprise Technology Solutions with Regional Channel Growth",
+      "p1": "Veipex Technology is a Value-Added Distributor working through resellers, system integrators, and channel partners across Egypt, Saudi Arabia, the UAE, and Kenya.",
+      "p2": "We deliver integrated solutions across Unified Communications & Networking, Cybersecurity & Digital Trust, Business Applications & Enterprise Software, and AI & Automation, supported by solution architecture, pre-sales expertise, and ongoing technical support.",
       "cta": "Learn More About Us",
       "imageAlt": "Veipex Technologies engineers reviewing an enterprise infrastructure deployment"
     },
@@ -93,14 +93,14 @@
       "cta": "Request a demo"
     },
     "technologies": {
-      "eyebrow": "Technology Pillars",
-      "title": "Four Strategic Infrastructure Domains",
-      "description": "Curated enterprise solutions engineered to secure your perimeter, connect your teams, and automate critical operations."
+      "eyebrow": "OUR SOLUTIONS",
+      "title": "Enterprise Technology Solutions Built Around Your Business Goals",
+      "description": "Integrated solution pillars designed to improve communication, strengthen security, automate operations, and support business growth."
     },
     "services": {
-      "eyebrow": "Engineering & Support",
-      "title": "Value-Added Distribution Services",
-      "description": "From solution sizing and architectural reviews to 24/7 SLA-backed escalation, our certified engineers support every step of your journey."
+      "eyebrow": "OUR SERVICES",
+      "title": "Technology Services Built Around Your Business",
+      "description": "From solution design to deployment, training, and ongoing support, Veipex helps partners and businesses get more value from their technology investments."
     },
     "products": {
       "eyebrow": "Product Catalog",
@@ -245,9 +245,9 @@
     "description": "Explore the technology domains and platforms we deliver with regional expertise, certified architecture, and dependable support."
   },
   "servicesPage": {
-    "eyebrow": "Engineering and Support",
-    "title": "Services Built Around Your Technology Goals",
-    "description": "From architecture and implementation to enablement and ongoing support, our services help enterprises turn technology into dependable business outcomes."
+    "eyebrow": "VALUE-ADDED ENGINEERING & TECHNOLOGY SERVICES",
+    "title": "From Technology Strategy to Business Execution.",
+    "description": "Veipex delivers pre-sales architecture, deployment enablement, training, and ongoing technical support—turning business requirements into scalable technology solutions."
   },
   "blogPage": {
     "eyebrow": "Knowledge & Insights",

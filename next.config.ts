@@ -19,3 +19,24 @@ const nextConfig: NextConfig = {
 };
 
 export default nextConfig;
+
+// import type { NextConfig } from "next";
+// import path from "path";
+
+// const nextConfig: NextConfig = {
+//   // Fixes the "package-lock.json outside the Git repository" warning
+//   turbopack: {
+//     root: path.resolve(__dirname),
+//   },
+//   images: {
+//     // ERPNext file attachments (Frappe Cloud) and the production domain
+//     unoptimized: true,
+//     remotePatterns: [
+//       { protocol: "https", hostname: "**.frappe.cloud" },
+//       { protocol: "https", hostname: "veipex.com" },
+//       { protocol: "https", hostname: "**.veipex.com" },
+//     ],
+//   },
+// };
+
+// export default nextConfig;

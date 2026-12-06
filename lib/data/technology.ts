@@ -28,7 +28,7 @@ export type Technology = FrappeIconField & {
   custom_image: string | null;
 
   // Page Header - Attach field from ERPNext
-  page_header: string | null;
+  custom_page_header: string | null;
 
   features?: TechnologyFeature[] | null;
 };
@@ -150,7 +150,7 @@ export async function getHomeTechnologies(
           "description",
           "custom_image",
           "custom_icon",
-          "page_header",
+          "custom_page_header",
         ],
         { limit: 4 },
         cache,
@@ -212,7 +212,7 @@ export async function getTechnologyCatalog(locale: Locale) {
         "custom_image",
         "custom_icon",
         "features",
-        "page_header",
+        "custom_page_header",
       ],
       {},
       cache,
@@ -240,15 +240,15 @@ export async function getTechnologyCatalog(locale: Locale) {
     "[TECHNOLOGY PAGE HEADER DEBUG]",
     technologies.map((technology) => ({
       name: technology.name,
-      page_header: technology.page_header,
+      custom_page_header: technology.custom_page_header,
       custom_image: technology.custom_image,
     })),
   );
 
   const formattedTechnologies = technologies.map((technology) => ({
     ...technology,
-    page_header: technology.page_header
-      ? erpFileUrl(technology.page_header)
+    custom_page_header: technology.custom_page_header
+      ? erpFileUrl(technology.custom_page_header)
       : null,
     custom_image: technology.custom_image
       ? erpFileUrl(technology.custom_image)
