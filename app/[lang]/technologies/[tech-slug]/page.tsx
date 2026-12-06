@@ -70,7 +70,7 @@ export default async function TechnologyPage({ params }: TechnologyPageProps) {
   // 3. No background image
   // =====================================================
 
-  const heroImage = page.technology.page_header || null;
+  const heroImage = page.technology.custom_page_header || null;
   const heroStyle: CSSProperties | undefined = heroImage
     ? ({
         "--hero-image": `url("${heroImage.replace(/["\\]/g, "\\$&")}")`,

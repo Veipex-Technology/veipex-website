@@ -13,7 +13,7 @@ export type Service = FrappeIconField & {
   service_description_ar: string | null;
   service_name: string | null;
   service_description: string | null;
-  image: string | null;
+  custom_image: string | null;
 };
 
 const fallbackHomeServices: Record<Locale, ServiceCard[]> = {
@@ -137,7 +137,7 @@ export async function getHomeServices(locale: Locale): Promise<ServiceCard[]> {
                 ? s.service_description_ar || s.service_description || ""
                 : s.service_description || "",
             icon: s.custom_icon || "sparkles",
-            image: s.image,
+            image: s.custom_image,
             href: `/services#${slug}`,
           };
         });
@@ -160,7 +160,7 @@ export const getServices = (locale: Locale) =>
       "service_name_ar",
       "service_description_ar",
       "service_description",
-      "image",
+      "custom_image",
       "custom_icon",
     ],
     {},
@@ -176,7 +176,7 @@ export async function getServiceMenuFromErp(
   return services.map((service) => ({
     slug: service.name.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
     title: service.service_name || service.name,
-    image: service.image,
+    image: service.custom_image,
     icon: service.custom_icon,
   }));
 }
