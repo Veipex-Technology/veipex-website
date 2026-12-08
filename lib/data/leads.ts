@@ -9,15 +9,17 @@ type ExistingLead = {
   email_id?: string;
 };
 
-// Define the ERPNext Lead creation response.
 type CreatedLead = {
   name: string;
 };
 
 export type LeadCaptureInput = {
   name: string;
+  middleName: string;
   phone: string;
   email: string;
+  city: string;
+  state: string;
   company?: string;
   productName?: string;
   resource?: string;
@@ -68,16 +70,24 @@ export async function captureLead(
         input.resource || input.productName || "General inquiry"
       }`;
 
+  const firstName = input.name.trim();
+
   try {
-    // Explicitly type the created Lead response.
     const created = await createDoc<CreatedLead>(DOCTYPE, {
-      first_name: input.name.trim(),
+      first_name: firstName,
+      middle_name: input.middleName.trim(),
       email_id: email,
       mobile_no: input.phone,
       phone: input.phone,
-      company_name: input.company || undefined,
+      whatsapp_no: input.phone,
+      company_name: input.company?.trim() || firstName,
+      city: input.city.trim(),
+      state: input.state.trim(),
+      type: "Client",
+      custom_gained_from_partnerreseller: "No",
       source: "Website",
       notes: [{ note: description }],
+      lead_owner: process.env.ERPNEXT_LEAD_OWNER || undefined,
     });
 
     return buildResult(input, created.name, false);

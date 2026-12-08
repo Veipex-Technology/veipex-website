@@ -46,6 +46,7 @@ export type SubItemList = FrappeIconField & {
   short_description: string | null;
   page_description: string | null;
   modified?: string | null;
+  creation?: string | null;
 };
 
 export type SubItem = FrappeIconField & {
@@ -285,27 +286,21 @@ export async function getHomeSubItemLists(
             "page_description",
             "image",
             "custom_icon",
-            "modified",
+            "creation",
           ],
-          { limit: 0, orderBy: "modified desc" },
+          { limit: 0, orderBy: "creation asc" },
           homeProductsCache,
         ),
       ]);
 
       if (records.length > 0) {
-        const orderedRecords = [...records].sort((a, b) => {
-          const aOrder = HOME_PRODUCT_ORDER.indexOf(slugify(a.name));
-          const bOrder = HOME_PRODUCT_ORDER.indexOf(slugify(b.name));
-          const aRank = aOrder === -1 ? HOME_PRODUCT_ORDER.length : aOrder;
-          const bRank = bOrder === -1 ? HOME_PRODUCT_ORDER.length : bOrder;
-
-          if (aRank !== bRank) return aRank - bRank;
-
-          return (
-            new Date(b.modified ?? 0).getTime() -
-            new Date(a.modified ?? 0).getTime()
-          );
-        });
+        // Oldest created first, with a stable tiebreaker for identical timestamps
+        const orderedRecords = [...records].sort(
+          (a, b) =>
+            new Date(a.creation ?? 0).getTime() -
+              new Date(b.creation ?? 0).getTime() ||
+            a.name.localeCompare(b.name),
+        );
 
         const mapped = orderedRecords.flatMap((subItemList) => {
           const parentItem = items.find(
