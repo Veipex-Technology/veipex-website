@@ -104,8 +104,8 @@
     },
     "products": {
       "eyebrow": "Product Catalog",
-      "title": "Featured Product Solutions & Lineups",
-      "description": "Explore curated hardware, software licenses, and unified appliance packages ready for enterprise deployment."
+      "title": "Explore enterprise technology, networking, security, ERP, POS, and AI solutions.",
+      "description": "Grow with Veipex through deal protection, pre-sales expertise, partner enablement, and ongoing support."
     },
     "whyPartner": {
       "eyebrow": "Partner Ecosystem",
@@ -216,6 +216,10 @@
     "phone": "Phone number",
     "email": "Email address",
     "nameRequired": "Please enter your name.",
+    "middleName": "Middle name",
+    "city": "City",
+    "state": "State / Province",
+    "fieldRequired": "This field is required.",
     "phoneRequired": "Please enter your phone number.",
     "emailInvalid": "Please enter a valid email address.",
     "submit": "Submit",

@@ -12,11 +12,15 @@ export type LeadCaptureLabels = {
   title: string;
   description: string;
   name: string;
+  middleName: string;
   phone: string;
   email: string;
+  city: string;
+  state: string;
   nameRequired: string;
   phoneRequired: string;
   emailInvalid: string;
+  fieldRequired: string;
   submit: string;
   submitting: string;
   success: string;
@@ -41,11 +45,13 @@ type LeadCaptureResponse = {
 
 type FormErrors = {
   name?: string;
+  middleName?: string;
   phone?: string;
   email?: string;
+  city?: string;
+  state?: string;
 };
 
-// Correct email validation.
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 // Download the generated datasheet.
@@ -90,42 +96,36 @@ export function LeadCaptureModal({
     // Ensure the datasheet URL is available.
     if (!fileUrl) {
       console.error("[lead-capture] Missing sheet_url for resource:", resource);
-
       setStatus("error");
       return;
     }
 
-    const form = e.currentTarget;
-    const data = new FormData(form);
+    const data = new FormData(e.currentTarget);
 
     const name = String(data.get("name") ?? "").trim();
+    const middleName = String(data.get("middle_name") ?? "").trim();
     const dial = String(data.get("phone_code") ?? "").trim();
     const phone = String(data.get("phone") ?? "").trim();
     const email = String(data.get("email") ?? "")
       .trim()
       .toLowerCase();
+    const city = String(data.get("city") ?? "").trim();
+    const state = String(data.get("state") ?? "").trim();
 
     const nextErrors: FormErrors = {};
 
-    if (!name) {
-      nextErrors.name = labels.nameRequired;
-    }
-
-    if (!phone) {
-      nextErrors.phone = labels.phoneRequired;
-    }
-
-    if (!email || !EMAIL.test(email)) {
-      nextErrors.email = labels.emailInvalid;
-    }
+    if (!name) nextErrors.name = labels.nameRequired;
+    if (!middleName) nextErrors.middleName = labels.fieldRequired;
+    if (!phone) nextErrors.phone = labels.phoneRequired;
+    if (!email || !EMAIL.test(email)) nextErrors.email = labels.emailInvalid;
+    if (!city) nextErrors.city = labels.fieldRequired;
+    if (!state) nextErrors.state = labels.fieldRequired;
 
     setErrors(nextErrors);
 
-    if (Object.keys(nextErrors).length > 0) {
-      return;
-    }
+    if (Object.keys(nextErrors).length > 0) return;
 
-    // Validate the combined phone number.
+    // Combine dial code and national number.
     const fullPhone = `${dial}${phone}`.replace(/\s+/g, "");
 
     setStatus("loading");
@@ -133,13 +133,14 @@ export function LeadCaptureModal({
     try {
       const response = await fetch("/api/lead-capture", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           name,
+          middleName,
           phone: fullPhone,
           email,
+          city,
+          state,
           resource,
           fileUrl,
         }),
@@ -152,7 +153,6 @@ export function LeadCaptureModal({
       }
 
       triggerDownload(body.downloadUrl);
-
       setStatus("success");
     } catch (error) {
       console.error("[lead-capture] Submission failed:", error);
@@ -183,6 +183,15 @@ export function LeadCaptureModal({
             autoComplete="name"
           />
 
+          <TextField
+            id="lead-middle-name"
+            name="middle_name"
+            label={labels.middleName}
+            required
+            error={errors.middleName}
+            autoComplete="additional-name"
+          />
+
           <PhoneField
             id="lead-phone"
             name="phone"
@@ -201,6 +210,24 @@ export function LeadCaptureModal({
             error={errors.email}
             autoComplete="email"
             dir="ltr"
+          />
+
+          <TextField
+            id="lead-city"
+            name="city"
+            label={labels.city}
+            required
+            error={errors.city}
+            autoComplete="address-level2"
+          />
+
+          <TextField
+            id="lead-state"
+            name="state"
+            label={labels.state}
+            required
+            error={errors.state}
+            autoComplete="address-level1"
           />
 
           {status === "error" && (
