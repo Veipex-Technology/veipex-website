@@ -72,7 +72,7 @@
   box-shadow: none;
 }
 
-.entry[aria-expanded="true"] > span:first-child {
+.entry[aria-expanded="true"] > span:first-child:not(:has(img)) {
   background: var(--color-primary);
   color: #fff;
 }

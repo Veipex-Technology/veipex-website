@@ -1,23 +1,4 @@
-.searchWrap {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  max-width: 800px;
-  margin: 0 auto 1.25rem;
-  padding: 0.85rem 1.1rem;
-  border-radius: var(--radius-pill);
-  background: #fff;
-  color: var(--color-muted);
-  box-shadow: var(--shadow-sm);
-}
-.searchWrap input {
-  inline-size: 100%;
-  border: 0;
-  outline: 0;
-  background: transparent;
-  color: var(--color-ink);
-  font: inherit;
-}
+/* ---------- Category tabs ---------- */
 .tabs {
   display: flex;
   gap: 0.6rem;
@@ -27,6 +8,7 @@
   padding-block: 0.25rem;
   scrollbar-width: thin;
 }
+
 .tabs button {
   flex: 0 0 auto;
   padding: 0.55rem 0.95rem;
@@ -37,11 +19,68 @@
   font: inherit;
   cursor: pointer;
 }
+
 .tabs .activeTab {
   border-color: var(--color-primary);
   background: var(--color-primary);
   color: #fff;
 }
+
+/* ---------- FAQ list ---------- */
+.list {
+  counter-reset: faq;
+  text-align: start;
+}
+
+/* Question row: badge, then question, then arrow on the right */
+.list button[aria-expanded] {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: start;
+  counter-increment: faq;
+}
+
+.list button[aria-expanded] > :last-child {
+  margin-inline-start: auto;
+}
+
+/* Number badge */
+.list button[aria-expanded]::before {
+  content: counter(faq, decimal-leading-zero);
+  flex: 0 0 auto;
+  display: inline-grid;
+  place-items: center;
+  inline-size: 2.25rem;
+  block-size: 2.25rem;
+  margin-inline-end: 1rem;
+  border-radius: 50%;
+  background: var(--color-surface-alt, #f1f0fb);
+  color: var(--color-primary);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.list button[aria-expanded="true"]::before {
+  background: var(--color-primary);
+  color: #fff;
+}
+
+/* Answer: aligned with the question text (badge 2.25rem + gap 1rem) */
+.list [role="region"],
+.list button[aria-expanded] + * {
+  padding-inline-start: 3.25rem;
+  text-align: start;
+}
+
+/* Remove pasted highlights from questions and answers */
+.list strong[style],
+.list span[style] {
+  background-color: transparent !important;
+  color: inherit !important;
+}
+
+/* ---------- Empty state ---------- */
 .empty {
   display: grid;
   justify-items: center;
@@ -52,9 +91,11 @@
   color: var(--color-muted);
   text-align: center;
 }
+
 .empty svg {
   color: var(--color-primary);
 }
+
 .empty button {
   border: 0;
   background: none;
@@ -62,4 +103,19 @@
   font: inherit;
   text-decoration: underline;
   cursor: pointer;
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 600px) {
+  .list button[aria-expanded]::before {
+    inline-size: 2rem;
+    block-size: 2rem;
+    margin-inline-end: 0.75rem;
+    font-size: 0.8rem;
+  }
+
+  .list [role="region"],
+  .list button[aria-expanded] + * {
+    padding-inline-start: 0;
+  }
 }

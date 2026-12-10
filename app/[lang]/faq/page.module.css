@@ -1,5 +1,5 @@
 .header {
-  padding-block: clamp(4rem, 8vw, 8rem);
+  padding-block: clamp(2.5rem, 5vw, 4.5rem);
   background:
     radial-gradient(
       circle at 85% 20%,
@@ -10,33 +10,44 @@
 }
 
 .headerContent {
-  /* max-width: 900px; */
+  max-width: 1300px;
+  margin-inline: auto;
   text-align: center;
 }
 
 .header h1 {
+  max-width: none;
   margin-inline: auto;
-  max-width: 18ch;
-  margin-block-start: 1rem;
+  margin-block: 1rem 0;
   font-size: var(--fs-display);
+  line-height: 1.15;
+  text-wrap: wrap;
 }
 
-.header p:not(.eyebrow) {
-  /* max-width: 44rem; */
-  margin-block: 1.5rem 2rem;
+/* Keep the heading on one line on large screens */
+@media (min-width: 1200px) {
+  .header h1 {
+    white-space: nowrap;
+  }
+}
+
+.header .headerContent p:not(.eyebrow) {
+  max-width: 62rem;
+  margin-inline: auto;
+  margin-block: 1.25rem 1.75rem;
   font-size: var(--fs-lead);
+  line-height: 1.6;
 }
 
 .content {
-  /* max-width: 900px; */
+  max-width: 1300px;
+  margin-inline: auto;
   text-align: center;
 }
 
 .ctaBand {
-  padding-block: 3rem;
-  padding-bottom: 6rem;
+  padding-block: 3rem 6rem;
   background: var(--color-sky);
-  /* margin-bottom: 6rem; */
 }
 
 .ctaBand > div {

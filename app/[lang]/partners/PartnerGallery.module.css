@@ -138,7 +138,6 @@
   justify-content: center;
   inline-size: 100%;
   block-size: 100%;
-  min-block-size: 0;
   padding: 1rem;
   box-sizing: border-box;
   transition: transform var(--duration) var(--ease-out);
@@ -151,11 +150,10 @@
 
 .logoArea img {
   display: block;
-  max-block-size: 65px;
-  max-inline-size: 85%;
-  inline-size: auto;
-  block-size: auto;
-  margin: auto;
+  inline-size: 100%;
+  max-inline-size: 150px;
+  block-size: 60px;
+  margin: 0;
   object-fit: contain;
   object-position: center;
   filter: drop-shadow(0 0 1px var(--color-muted));
@@ -177,6 +175,11 @@
   .tabs {
     justify-content: flex-start;
   }
+
+  .logoArea img {
+    max-inline-size: 120px;
+    block-size: 48px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -195,4 +198,3 @@
     transform: none;
   }
 }
-

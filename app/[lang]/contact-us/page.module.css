@@ -1,5 +1,5 @@
 .header {
-  padding-block: clamp(4rem, 8vw, 8rem);
+  padding-block: clamp(2rem, 4vw, 3.5rem) clamp(2.5rem, 5vw, 4.5rem);
   background:
     radial-gradient(
       circle at 85% 20%,
@@ -10,20 +10,26 @@
 }
 
 .headerContent {
-  /* max-width: 900px; */
+  max-width: 1200px;
+  margin-inline: auto;
   text-align: center;
 }
 
 .header h1 {
-  /* max-width: 14ch; */
-  margin-block-start: 1rem;
+  max-width: none;
+  margin-inline: auto;
+  margin-block: 1rem 0;
   font-size: var(--fs-display);
+  line-height: 1.15;
+  text-wrap: wrap;
 }
 
-.header p:not(.eyebrow) {
-  /* max-width: 44rem; */
-  /* margin-block-start: 1.5rem; */
+.header .headerContent p:not(.eyebrow) {
+  max-width: 62rem;
+  margin-inline: auto;
+  margin-block: clamp(1.25rem, 2.5vw, 2rem) 0;
   font-size: var(--fs-lead);
+  line-height: 1.6;
 }
 
 .layout {

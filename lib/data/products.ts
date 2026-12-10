@@ -63,6 +63,7 @@ export type SubItem = FrappeIconField & {
   sub_item_image: unknown;
   sheet_url: string | null;
   paner_of_page: string | null;
+  custom_page_header: string | null;
 };
 
 export type SeriesSubItem = {
@@ -420,6 +421,7 @@ export async function getProductCatalog(locale: Locale) {
         "sub_item_image",
         "sheet_url",
         "paner_of_page",
+        "custom_page_header",
         "custom_icon",
       ],
       {},

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import type { CSSProperties } from "react";
 import { notFound } from "next/navigation";
 import { ImageGallery } from "@/components/ui/ImageGallery";
 import { DatasheetCard } from "@/components/products/DatasheetCard";
@@ -8,6 +7,7 @@ import { erpFileUrl, erpFileUrls } from "@/lib/erpnext/client";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
 import { isLocale, localizedPath } from "@/lib/i18n/config";
 import styles from "./page.module.css";
+import type { CSSProperties } from "react";
 
 type SubItemPageProps = {
   params: Promise<{
@@ -80,6 +80,7 @@ export default async function SubItemPage({ params }: SubItemPageProps) {
   if (!page) notFound();
 
   const subItemName = page.item.sub_item_name || page.item.name;
+  const headerImage = erpFileUrl(page.item.custom_page_header);
   const bannerImage = erpFileUrl(page.item.paner_of_page);
   const galleryImages = [
     ...erpFileUrls(page.item.sub_item_image),
@@ -105,13 +106,14 @@ export default async function SubItemPage({ params }: SubItemPageProps) {
     success: dict.leadCapture.success,
     error: dict.leadCapture.error,
   };
+
   return (
     <>
       <header
-        className={`${styles.header} ${bannerImage ? styles.headerWithImage : ""}`}
+        className={`${styles.header} ${headerImage ? styles.headerWithImage : ""}`}
         style={
-          bannerImage
-            ? ({ "--banner-image": `url(${bannerImage})` } as CSSProperties)
+          headerImage
+            ? ({ "--banner-image": `url(${headerImage})` } as CSSProperties)
             : undefined
         }
       >
@@ -145,12 +147,6 @@ export default async function SubItemPage({ params }: SubItemPageProps) {
             {page.list.sub_item_category || page.parentItem.item_category || ""}
           </p>
           <h1 className={styles.headerTitle}>{subItemName}</h1>
-          {/* {page.item.summarize_features ? (
-            <div
-              className={styles.headerDescription}
-              dangerouslySetInnerHTML={{ __html: page.item.summarize_features }}
-            />
-          ) : null} */}
         </div>
       </header>
 
@@ -169,7 +165,6 @@ export default async function SubItemPage({ params }: SubItemPageProps) {
                 <p className="eyebrow">
                   {page.list.page_header || page.list.name}
                 </p>
-                {/* <h2 id="sub-item-details-title">{subItemName}</h2> */}
                 {page.item.key_feature ? (
                   <div
                     className={styles.richText}
@@ -199,7 +194,6 @@ export default async function SubItemPage({ params }: SubItemPageProps) {
                     className={styles.description}
                     aria-labelledby="description-title"
                   >
-                    {/* <h2 id="description-title">{dict.subItemPage.description}</h2> */}
                     <div
                       className={styles.richText}
                       dangerouslySetInnerHTML={{
