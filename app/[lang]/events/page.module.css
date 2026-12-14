@@ -1,14 +1,10 @@
 .header {
+  width: 100%;
   padding-block: clamp(4rem, 8vw, 8rem);
   background:
-    radial-gradient(
-      circle at 85% 20%,
-      rgb(211 230 253 / 0.8),
-      transparent 28rem
-    ),
-    var(--gradient-soft);
+    linear-gradient(rgb(8 12 35 / 0.65), rgb(8 12 35 / 0.65)),
+    url("/images/event-header-2.jpg") center / cover no-repeat;
 }
-
 .headerContent {
   /* max-width: 900px; */
   text-align: center;
@@ -19,6 +15,7 @@
   max-width: 18ch;
   margin-block-start: 1rem;
   font-size: var(--fs-display);
+  color: #fff;
 }
 
 .header p:not(.eyebrow) {
@@ -26,6 +23,11 @@
   max-width: 44rem;
   margin-block-start: 1.5rem;
   font-size: var(--fs-lead);
+  color: #fff;
+}
+
+.header :global(.eyebrow) {
+  color: #c9bfff;
 }
 
 .grid {

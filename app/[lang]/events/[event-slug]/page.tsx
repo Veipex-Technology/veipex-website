@@ -1,155 +1,216 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { EventRegistrationForm } from "@/components/forms/EventRegistrationForm";
+import sanitizeHtml from "sanitize-html";
+
 import { getEventDetail } from "@/lib/data/events";
-import { getDictionary } from "@/lib/i18n/get-dictionary";
 import { isLocale } from "@/lib/i18n/config";
+
+import EventSlideshow from "./EventSlideshow";
 import styles from "./page.module.css";
 
 type EventDetailPageProps = {
-  params: Promise<{ lang: string; "event-slug": string }>;
+  params: Promise<{
+    lang: string;
+    "event-slug": string;
+  }>;
 };
-
-function isClosed(status: string, endDatetime: string | null) {
-  return (
-    status.toLowerCase() === "closed" ||
-    Boolean(endDatetime && new Date(endDatetime).getTime() <= Date.now())
-  );
-}
 
 export async function generateMetadata({
   params,
 }: EventDetailPageProps): Promise<Metadata> {
   const { lang, "event-slug": slug } = await params;
+
   if (!isLocale(lang)) return {};
+
   const event = await getEventDetail(lang, slug);
+
   if (!event) return {};
-  return { title: event.title, description: event.description || undefined };
+
+  return {
+    title: event.title,
+    description: event.intro || undefined,
+  };
+}
+
+// Turns the Text Editor HTML into one entry per list item, paragraph or line
+function getHighlightItems(html: string): string[] {
+  const safe = sanitizeHtml(html);
+  const blocks = Array.from(
+    safe.matchAll(/<(li|p|h[1-6])\b[^>]*>([\s\S]*?)<\/\1>/g),
+    (match) => match[2],
+  );
+
+  return (blocks.length > 0 ? blocks : [safe])
+    .flatMap((block) => block.split(/<br\s*\/?>/))
+    .map((line) => sanitizeHtml(line).trim())
+    .filter((line) => line.replace(/<[^>]*>/g, "").trim().length > 0);
+}
+
+// "2026-02-12" -> "February 12, 2026" (or the Arabic equivalent)
+function formatDate(value: string, lang: string): string {
+  const date = new Date(value);
+
+  if (Number.isNaN(date.getTime())) return value;
+
+  return new Intl.DateTimeFormat(lang === "ar" ? "ar-EG" : "en-US", {
+    dateStyle: "long",
+    timeZone: "UTC",
+  }).format(date);
 }
 
 export default async function EventDetailPage({
   params,
 }: EventDetailPageProps) {
   const { lang, "event-slug": slug } = await params;
+
   if (!isLocale(lang)) notFound();
 
-  const [event, dict] = await Promise.all([
-    getEventDetail(lang, slug),
-    getDictionary(lang),
-  ]);
+  const event = await getEventDetail(lang, slug);
+
   if (!event) notFound();
 
-  const copy = dict.eventDetail;
-  const closed = isClosed(event.registrationStatus, event.endDatetime);
-  const registrationLabels = {
-    name: copy.name,
-    email: copy.email,
-    phone: copy.phone,
-    ticketType: copy.ticketType,
-    ticketPlaceholder: copy.ticketPlaceholder,
-    register: copy.register,
-    submitting: copy.submitting,
-    success: copy.success,
-    error: copy.error,
-    nameRequired: copy.nameRequired,
-    emailInvalid: copy.emailInvalid,
-    phoneRequired: copy.phoneRequired,
-  };
+  const contentType = event.contentType;
+
+  const isMarkdown = contentType === "Markdown";
+
+  const content =
+    contentType === "Markdown"
+      ? event.contentMarkdown || event.content
+      : contentType === "HTML"
+        ? event.contentHtml || event.content
+        : event.content;
+
+  const safeHtml = sanitizeHtml(content || "");
+
+  const highlights = getHighlightItems(event.highlights);
+
+  const date = event.publishedOn ? formatDate(event.publishedOn, lang) : "";
+
+  const details = [
+    {
+      label: "Published On",
+      value: date,
+      icon: "M5 5h14v15H5zM5 10h14M9 3v4M15 3v4",
+    },
+    {
+      label: "Creator",
+      value: event.creator,
+      icon: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM5 20c1-4 4-5 7-5s6 1 7 5",
+    },
+    {
+      label: "Location",
+      value: event.location,
+      icon: "M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11zM12 12a2 2 0 1 0 0-4 2 2 0 0 0 0 4z",
+    },
+    {
+      label: "Mode",
+      value: event.mode,
+      icon: "M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20c0-4 3-6 6-6s6 2 6 6M16 5a3 3 0 0 1 0 6M18 14c2 1 3 3 3 6",
+    },
+  ].filter((item) => item.value);
 
   return (
     <>
+      {/* Event Hero */}
       <header className={styles.hero}>
-        {event.image ? (
+        {event.pageHeader && (
           <Image
-            src={event.image}
-            alt=""
+            src={event.pageHeader}
+            alt={event.title}
             fill
             priority
             unoptimized
             className={styles.heroImage}
           />
-        ) : null}
+        )}
+
         <div className={styles.heroShade} />
+
         <div className={`container ${styles.heroContent}`}>
-          <p className="eyebrow">{event.mode}</p>
+          <p className="eyebrow">{event.location || "Event"}</p>
+
           <h1>{event.title}</h1>
+
           <div className={styles.heroMeta}>
-            <span>{event.startsOn}</span>
-            {event.venue ? <span>{event.venue}</span> : null}
+            {date && <span>{date}</span>}
+
+            {event.creator && <span>{event.creator}</span>}
+
+            {event.readTime !== null && <span>{event.readTime} min read</span>}
           </div>
         </div>
       </header>
 
+      {/* Event Content */}
       <main>
         <section className="section">
+          {/* Event Information */}
+          {details.length > 0 && (
+            <div className="container">
+              <dl className={styles.infoPanel}>
+                {details.map((item) => (
+                  <div key={item.label}>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d={item.icon} />
+                    </svg>
+                    <dt>{item.label}</dt>
+                    <dd>{item.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          )}
+
           <div className={`container ${styles.layout}`}>
             <article className={styles.content}>
-              <h2>{copy.description}</h2>
-              <div dangerouslySetInnerHTML={{ __html: event.description }} />
-              {event.speakers.length ? (
-                <ListSection title={copy.speakers} items={event.speakers} />
-              ) : null}
-              {event.agenda.length ? (
-                <ListSection title={copy.agenda} items={event.agenda} />
-              ) : null}
-              {event.participatingCompanies.length ? (
-                <ListSection
-                  title={copy.companies}
-                  items={event.participatingCompanies}
-                />
-              ) : null}
+              {/* Event Slideshow */}
+              <EventSlideshow
+                images={event.gallery}
+                title={event.title}
+                rtl={lang === "ar"}
+              />
+
+              {/* Event Introduction */}
+              {event.intro && (
+                <section>
+                  <h2>About This Event</h2>
+
+                  <p className={styles.lead}>{event.intro}</p>
+                </section>
+              )}
+
+              {/* Main Content */}
+              {content && (
+                <section className={styles.body}>
+                  {isMarkdown ? (
+                    <pre className={styles.markdown}>{content}</pre>
+                  ) : (
+                    <div dangerouslySetInnerHTML={{ __html: safeHtml }} />
+                  )}
+                </section>
+              )}
             </article>
 
+            {/* Event Highlights */}
             <aside className={styles.registration}>
-              <div className={styles.infoPanel}>
-                <div>
-                  <span>{copy.date}</span>
-                  <strong>{event.startsOn}</strong>
-                </div>
-                <div>
-                  <span>{copy.mode}</span>
-                  <strong>{event.mode}</strong>
-                </div>
-                <div>
-                  <span>{copy.venue}</span>
-                  <strong>{event.venue || "—"}</strong>
-                </div>
-              </div>
-              <div className={styles.formPanel}>
-                {closed ? (
-                  <div className={styles.closed} role="status">
-                    <h2>{copy.registrationClosed}</h2>
-                  </div>
-                ) : (
-                  <>
-                    <h2>{copy.registration}</h2>
-                    <p>{copy.registrationDescription}</p>
-                    <EventRegistrationForm
-                      eventSlug={event.slug}
-                      ticketTypes={event.ticketTypes}
-                      labels={registrationLabels}
-                    />
-                  </>
-                )}
-              </div>
+              {highlights.length > 0 && (
+                <details className={styles.highlights} open>
+                  <summary>Event Highlights</summary>
+
+                  <ol>
+                    {highlights.map((item, index) => (
+                      <li key={index}>
+                        <span dangerouslySetInnerHTML={{ __html: item }} />
+                      </li>
+                    ))}
+                  </ol>
+                </details>
+              )}
             </aside>
           </div>
         </section>
       </main>
     </>
-  );
-}
-
-function ListSection({ title, items }: { title: string; items: string[] }) {
-  return (
-    <section className={styles.listSection}>
-      <h3>{title}</h3>
-      <ul>
-        {items.map((item) => (
-          <li key={item}>{item}</li>
-        ))}
-      </ul>
-    </section>
   );
 }

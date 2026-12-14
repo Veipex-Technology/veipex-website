@@ -1,30 +1,26 @@
 import { NextResponse } from "next/server";
-import { registerForEvent } from "@/lib/data/events";
+import { getRawEvents } from "@/lib/data/events";
 
-export async function POST(request: Request) {
+export async function GET(request: Request) {
   try {
-    const body = (await request.json()) as Record<string, unknown>;
-    const input = {
-      event: typeof body.event === "string" ? body.event.trim() : "",
-      name: typeof body.name === "string" ? body.name.trim() : "",
-      email: typeof body.email === "string" ? body.email.trim() : "",
-      phone: typeof body.phone === "string" ? body.phone.trim() : "",
-      ticketType:
-        typeof body.ticketType === "string"
-          ? body.ticketType.trim()
-          : undefined,
-    };
-    if (!input.event || !input.name || !input.email || !input.phone) {
-      return NextResponse.json(
-        { error: "Name, email, phone, and event are required." },
-        { status: 400 },
-      );
-    }
-    return NextResponse.json(await registerForEvent(input));
-  } catch {
+    const { searchParams } = new URL(request.url);
+    const locale = searchParams.get("locale") === "ar" ? "ar" : "en";
+
+    const events = await getRawEvents(locale);
+
+    return NextResponse.json({
+      success: true,
+      data: events,
+    });
+  } catch (error) {
+    console.error("Failed to fetch events:", error);
+
     return NextResponse.json(
-      { error: "Registration could not be completed." },
-      { status: 502 },
+      {
+        success: false,
+        error: "Failed to fetch events.",
+      },
+      { status: 500 },
     );
   }
 }

@@ -70,7 +70,13 @@ export function buildNavigation(dict: Dictionary, data: MenuData): NavItem[] {
     }));
 
   return [
+    // 1. Home
     { kind: "link", id: "home", label: dict.nav.home, href: routes.home },
+
+    // 2. About Us
+    { kind: "link", id: "about", label: dict.nav.about, href: routes.about },
+
+    // 3. Products
     {
       kind: "mega",
       id: "products",
@@ -78,6 +84,8 @@ export function buildNavigation(dict: Dictionary, data: MenuData): NavItem[] {
       href: routes.products,
       tree: data.products,
     },
+
+    // 4. Technologies
     {
       kind: "dropdown",
       id: "technologies",
@@ -85,6 +93,8 @@ export function buildNavigation(dict: Dictionary, data: MenuData): NavItem[] {
       items: toLinks(data.technologies, technologyHref),
       overview: { label: dict.menu.allTechnologies, href: routes.technologies },
     },
+
+    // 5. Services
     {
       kind: "dropdown",
       id: "services",
@@ -92,19 +102,22 @@ export function buildNavigation(dict: Dictionary, data: MenuData): NavItem[] {
       items: toLinks(data.services, serviceHref),
       overview: { label: dict.menu.allServices, href: routes.services },
     },
+
+    // 6. Partners
     {
       kind: "link",
       id: "partners",
       label: dict.nav.partners,
       href: routes.partners,
     },
+
+    // 7. Resources
     {
       kind: "dropdown",
       id: "resources",
       label: dict.nav.resources,
       items: resourceLinks(dict),
     },
-    { kind: "link", id: "about", label: dict.nav.about, href: routes.about },
   ];
 }
 

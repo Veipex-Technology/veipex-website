@@ -385,28 +385,6 @@ export function CareerPageClient({
         </div>
       </div>
 
-      <section className={styles.why}>
-        <div className="container">
-          <p className={`${styles.eyebrowDark} ${styles.center}`}>
-            {t.whyEyebrow}
-          </p>
-          <h2 className={`${styles.sectionTitle} ${styles.center}`}>
-            {t.whyTitle}
-          </h2>
-          <div className={styles.benefits}>
-            {t.benefits.map((benefit) => (
-              <article key={benefit.title} className={styles.benefit}>
-                <span className={styles.benefitIcon}>
-                  <SvgIcon name={benefit.icon} />
-                </span>
-                <h3>{benefit.title}</h3>
-                <p>{benefit.text}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
       <section className={styles.roles} id="open-roles">
         <div className="container">
           <div className={styles.rolesHead}>
@@ -467,19 +445,27 @@ export function CareerPageClient({
               </div>
             )}
           </div>
+        </div>
+      </section>
 
-          <div className={styles.cta}>
-            <div>
-              <h2>{t.ctaTitle}</h2>
-              <p>{t.ctaText}</p>
-            </div>
-            <Link
-              href={generalHref}
-              className={`${styles.btn} ${styles.btnWhite}`}
-            >
-              {copy.generalInterest}
-              <Icon name="arrow" size={16} />
-            </Link>
+      <section className={styles.why}>
+        <div className="container">
+          <p className={`${styles.eyebrowDark} ${styles.center}`}>
+            {t.whyEyebrow}
+          </p>
+          <h2 className={`${styles.sectionTitle} ${styles.center}`}>
+            {t.whyTitle}
+          </h2>
+          <div className={styles.benefits}>
+            {t.benefits.map((benefit) => (
+              <article key={benefit.title} className={styles.benefit}>
+                <span className={styles.benefitIcon}>
+                  <SvgIcon name={benefit.icon} />
+                </span>
+                <h3>{benefit.title}</h3>
+                <p>{benefit.text}</p>
+              </article>
+            ))}
           </div>
         </div>
       </section>
