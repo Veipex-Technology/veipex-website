@@ -33,6 +33,10 @@ type ERPEvent = {
   content_markdown?: string;
   content_html?: string;
   gallery?: string | GalleryItem[];
+  cover_of_card?: string;
+  page_header?: string;
+  event_highlights?: string;
+  mode?: string;
 };
 
 type EventField =
@@ -48,7 +52,11 @@ type EventField =
   | "content"
   | "content_markdown"
   | "content_html"
-  | "gallery";
+  | "gallery"
+  | "cover_of_card"
+  | "page_header"
+  | "event_highlights"
+  | "mode";
 
 export type EventDetail = {
   slug: string;
@@ -64,7 +72,12 @@ export type EventDetail = {
   contentHtml: string;
   gallery: string[];
   image: string | null;
+  pageHeader: string | null;
+  highlights: string;
+  mode: string;
 };
+
+type EventListItem = EventItem & { mode: string };
 
 export type UpcomingEvent = {
   slug: string;
@@ -126,6 +139,12 @@ const getGallery = (value?: string | GalleryItem[]): string[] => {
     .filter((url): url is string => Boolean(url));
 };
 
+const getImageUrl = (value?: string): string | null => {
+  const url = value?.trim();
+
+  return url ? erpFileUrl(url) || null : null;
+};
+
 const getEventContent = (record: ERPEvent): string => {
   switch (record.content_type) {
     case "Markdown":
@@ -158,6 +177,10 @@ const eventFields: EventField[] = [
   "content_markdown",
   "content_html",
   "gallery",
+  "cover_of_card",
+  "page_header",
+  "event_highlights",
+  "mode",
 ];
 
 // ---------------------------------------------
@@ -171,14 +194,12 @@ async function fetchEvents(locale: Locale): Promise<ERPEvent[]> {
 }
 
 // ---------------------------------------------
-// Fallback Events
-// ---------------------------------------------
-
-// ---------------------------------------------
 // Latest Events
 // ---------------------------------------------
 
-export async function getLatestEvents(locale: Locale): Promise<EventItem[]> {
+export async function getLatestEvents(
+  locale: Locale,
+): Promise<EventListItem[]> {
   return (await getEvents(locale)).slice(0, 3);
 }
 
@@ -186,7 +207,7 @@ export async function getLatestEvents(locale: Locale): Promise<EventItem[]> {
 // Get Events
 // ---------------------------------------------
 
-export async function getEvents(locale: Locale): Promise<EventItem[]> {
+export async function getEvents(locale: Locale): Promise<EventListItem[]> {
   console.log("========== EVENTS DEBUG ==========");
   console.log("Locale:", locale);
   console.log("ERP Configured:", isErpConfigured());
@@ -211,8 +232,9 @@ export async function getEvents(locale: Locale): Promise<EventItem[]> {
         title: record.event_title || record.name,
         date: record.published_on || "",
         location: record.location || "",
+        mode: record.mode?.trim() || "",
         description: record.event_intro || "",
-        image: images[0] || null,
+        image: getImageUrl(record.cover_of_card) || images[0] || null,
         icon: "calendar",
         badge: "Event",
         href: `/events/${encodeURIComponent(slug)}`,
@@ -238,11 +260,9 @@ export async function getUpcomingEvents(
     slug: event.slug,
     title: event.title,
     date: event.date,
-    mode: event.location?.toLowerCase().includes("virtual")
-      ? "Online"
-      : event.location?.toLowerCase().includes("online")
-        ? "Online"
-        : "In-Person",
+    mode:
+      event.mode ||
+      (/virtual|online/i.test(event.location || "") ? "Online" : "In-Person"),
     description: event.description,
     image: event.image || null,
     href: event.href,
@@ -283,7 +303,10 @@ export async function getEventDetail(
           contentMarkdown: record.content_markdown || "",
           contentHtml: record.content_html || "",
           gallery,
-          image: gallery[0] || null,
+          image: getImageUrl(record.cover_of_card) || gallery[0] || null,
+          pageHeader: getImageUrl(record.page_header),
+          highlights: record.event_highlights || "",
+          mode: record.mode?.trim() || "",
         };
       }
     } catch (error) {
@@ -310,6 +333,9 @@ export async function getEventDetail(
         contentHtml: "",
         gallery: fallback.image ? [fallback.image] : [],
         image: fallback.image || null,
+        pageHeader: null,
+        highlights: "",
+        mode: fallback.mode,
       }
     : null;
 }

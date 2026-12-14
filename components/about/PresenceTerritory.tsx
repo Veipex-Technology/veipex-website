@@ -127,8 +127,7 @@ export function PresenceTerritory({
     ? `tel:${country.phone.replace(/[^\d+]/g, "")}`
     : null;
   const hasContacts = Boolean(
-    country.address ||
-    (country.code === "EG" && (country.phone || country.email)),
+    country.address || country.phone || country.email,
   );
 
   return (
@@ -203,7 +202,7 @@ export function PresenceTerritory({
                   <span>{country.address}</span>
                 </li>
               ) : null}
-              {country.code === "EG" && country.phone && phoneHref ? (
+              {country.phone && phoneHref ? (
                 <li className={styles.contactItem}>
                   <Icon name="phone" size={16} className={styles.contactIcon} />
                   <a className={styles.contactLink} href={phoneHref} dir="ltr">
@@ -211,7 +210,7 @@ export function PresenceTerritory({
                   </a>
                 </li>
               ) : null}
-              {country.code === "EG" && country.email ? (
+              {country.email ? (
                 <li className={styles.contactItem}>
                   <Icon name="mail" size={16} className={styles.contactIcon} />
                   <a
