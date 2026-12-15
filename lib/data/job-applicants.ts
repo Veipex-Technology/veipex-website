@@ -1,5 +1,5 @@
 import "server-only";
-import { createDoc, updateDoc, uploadFile } from "@/lib/erpnext/client";
+import { createDoc, uploadFile } from "@/lib/erpnext/client";
 
 const DOCTYPE = "Job Applicant";
 
@@ -37,23 +37,25 @@ export async function createJobApplication(
   application: JobApplication,
   resume?: File,
 ) {
+  if (!resume || resume.size === 0) {
+    throw new Error("Resume is required");
+  }
+  if (resume.size > RESUME_MAX_BYTES) {
+    throw new Error("Resume is too large");
+  }
+  if (!RESUME_TYPES.includes(resume.type)) {
+    throw new Error("Unsupported resume file type");
+  }
+
   const data: Record<string, string> = { status: "Open" };
   for (const [key, value] of Object.entries(application)) {
     if (value) data[key] = value;
   }
 
-  const created = await createDoc<{ name: string }>(DOCTYPE, data);
+  // Upload first, with no doctype/docname because the doc doesn't exist yet
+  const fileUrl = await uploadFile(resume, { isPrivate: true });
+  if (!fileUrl) throw new Error("Resume upload failed");
+  data.resume_attachment = fileUrl;
 
-  if (resume && resume.size > 0) {
-    // Resumes are personal data: store as private files
-    const fileUrl = await uploadFile(resume, {
-      doctype: DOCTYPE,
-      docname: created.name,
-      isPrivate: true,
-    });
-    if (fileUrl)
-      await updateDoc(DOCTYPE, created.name, { resume_attachment: fileUrl });
-  }
-
-  return created;
+  return createDoc<{ name: string }>(DOCTYPE, data);
 }

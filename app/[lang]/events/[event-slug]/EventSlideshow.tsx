@@ -17,7 +17,7 @@ type EventSlideshowProps = {
   rtl?: boolean;
 };
 
-const DELAY = 5000;
+const DELAY = 3000;
 
 export default function EventSlideshow({
   images,
@@ -25,7 +25,6 @@ export default function EventSlideshow({
   rtl = false,
 }: EventSlideshowProps) {
   const [index, setIndex] = useState(0);
-  const [playing, setPlaying] = useState(true);
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
   const thumbs = useRef<HTMLDivElement>(null);
@@ -38,7 +37,7 @@ export default function EventSlideshow({
 
   // Autoplay, turned off for users who prefer reduced motion
   useEffect(() => {
-    if (!playing || hovered || focused || total < 2) return;
+    if (hovered || focused || total < 2) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const timer = window.setTimeout(
@@ -46,7 +45,7 @@ export default function EventSlideshow({
       DELAY,
     );
     return () => window.clearTimeout(timer);
-  }, [current, playing, hovered, focused, total]);
+  }, [current, hovered, focused, total]);
 
   // Keep the active thumbnail visible without scrolling the page
   useEffect(() => {
@@ -122,13 +121,6 @@ export default function EventSlideshow({
             </span>
 
             <div className={styles.buttons}>
-              <button
-                type="button"
-                onClick={() => setPlaying(!playing)}
-                aria-label={playing ? "Pause slideshow" : "Play slideshow"}
-              >
-                {playing ? "❚❚" : "▶"}
-              </button>
               <button
                 type="button"
                 className={styles.arrow}
