@@ -19,6 +19,7 @@ type TechnologyStackCardProps = {
   isLast: boolean;
   isRtl: boolean;
   title: string;
+  arabicTitle?: string | null;
 };
 
 type PanelScrollStyle = {
@@ -27,7 +28,10 @@ type PanelScrollStyle = {
   overlayOpacity: MotionValue<number>;
 };
 
-type TechnologyStackPanelProps = TechnologyStackCardProps & {
+type TechnologyStackPanelProps = Omit<
+  TechnologyStackCardProps,
+  "arabicTitle"
+> & {
   panelRef?: Ref<HTMLLIElement>;
   reduceMotion: boolean;
   scrollStyle?: PanelScrollStyle;
@@ -50,19 +54,33 @@ const fadeVariants = {
   visible: { opacity: 1, y: 0 },
 };
 
-export function TechnologyStackCard(props: TechnologyStackCardProps) {
+export function TechnologyStackCard({
+  arabicTitle,
+  ...props
+}: TechnologyStackCardProps) {
   const reduceMotion = useReducedMotion();
 
-  if (props.isLast || reduceMotion) {
+  // Arabic: use the Arabic name, fall back to the English one if it is empty
+  const cardProps = {
+    ...props,
+    title: props.isRtl ? arabicTitle || props.title : props.title,
+  };
+
+  if (cardProps.isLast || reduceMotion) {
     return (
-      <TechnologyStackPanel {...props} reduceMotion={reduceMotion === true} />
+      <TechnologyStackPanel
+        {...cardProps}
+        reduceMotion={reduceMotion === true}
+      />
     );
   }
 
-  return <AnimatedTechnologyStackCard {...props} />;
+  return <AnimatedTechnologyStackCard {...cardProps} />;
 }
 
-function AnimatedTechnologyStackCard(props: TechnologyStackCardProps) {
+function AnimatedTechnologyStackCard(
+  props: Omit<TechnologyStackCardProps, "arabicTitle">,
+) {
   const panelRef = useRef<HTMLLIElement>(null);
   const { scrollYProgress } = useScroll({
     target: panelRef,
