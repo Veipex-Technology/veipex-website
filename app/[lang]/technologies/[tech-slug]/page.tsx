@@ -144,6 +144,7 @@ export default async function TechnologyPage({ params }: TechnologyPageProps) {
                   isLast={index === page.items.length - 1}
                   isRtl={lang === "ar"}
                   title={item.technology_item_name || item.name}
+                  arabicTitle={item.custom_arabic_technology_item_name}
                   description={item.description}
                   image={
                     item.image_of_technology_item || item.custom_image || null

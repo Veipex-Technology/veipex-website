@@ -43,6 +43,7 @@ export type TechnologyFeature = {
 export type TechnologyItem = FrappeIconField & {
   name: string;
   technology_item_name: string | null;
+  custom_arabic_technology_item_name: string | null;
   assigned_to_technology_category: string | null;
   description: string | null;
   custom_image: string | null;
@@ -224,6 +225,7 @@ export async function getTechnologyCatalog(locale: Locale) {
       [
         "name",
         "technology_item_name",
+        "custom_arabic_technology_item_name",
         "assigned_to_technology_category",
         "description",
         "custom_image",
