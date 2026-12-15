@@ -9,11 +9,13 @@
 .header::before {
   position: absolute;
   inset: 0;
-  background: var(--banner-image) center / cover;
+  background-image: var(--banner-image);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover; /* change this value to resize the image */
   content: "";
   opacity: 0;
 }
-
 .headerWithImage::before {
   opacity: 0.45;
 }

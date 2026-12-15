@@ -210,7 +210,7 @@ export async function updateDoc<T>(
   return json.data;
 }
 
-/** Uploads a file and attaches it to a document. Returns the stored file URL. */
+/** Uploads a file, optionally attaching it to a document. Returns the stored file URL. */
 export async function uploadFile(
   file: File,
   {
@@ -219,18 +219,19 @@ export async function uploadFile(
     fieldname,
     isPrivate = true,
   }: {
-    doctype: string;
-    docname: string;
+    doctype?: string;
+    docname?: string;
     fieldname?: string;
     isPrivate?: boolean;
-  },
+  } = {},
 ): Promise<string | undefined> {
   const form = new FormData();
   form.append("file", file, file.name);
   form.append("is_private", isPrivate ? "1" : "0");
-  form.append("doctype", doctype);
-  form.append("docname", docname);
+  if (doctype) form.append("doctype", doctype);
+  if (docname) form.append("docname", docname);
   if (fieldname) form.append("fieldname", fieldname);
+
   const json = await erpFetch<{ message?: { file_url?: string } }>(
     "/api/method/upload_file",
     {

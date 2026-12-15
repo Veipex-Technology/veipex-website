@@ -1,6 +1,9 @@
 import "server-only";
 import {
   erpFileUrl,
+  erpFileUrls,
+  getDoc,
+  getList,
   getLocalizedList,
   isErpConfigured,
 } from "@/lib/erpnext/client";
@@ -10,14 +13,6 @@ import type { EventItem } from "@/lib/content/types";
 // ---------------------------------------------
 // ERPNext Event Types
 // ---------------------------------------------
-
-type GalleryItem =
-  | string
-  | {
-      image?: string;
-      file_url?: string;
-      attachment?: string;
-    };
 
 type ERPEvent = {
   name: string;
@@ -32,7 +27,8 @@ type ERPEvent = {
   content?: string;
   content_markdown?: string;
   content_html?: string;
-  gallery?: string | GalleryItem[];
+  // List queries return null for this field; the full document has the rows
+  gallery?: unknown;
   cover_of_card?: string;
   page_header?: string;
   event_highlights?: string;
@@ -100,44 +96,8 @@ const slugify = (value: string) =>
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
 
-const getGallery = (value?: string | GalleryItem[]): string[] => {
-  if (!value) return [];
-
-  let items: GalleryItem[];
-
-  if (Array.isArray(value)) {
-    items = value;
-  } else {
-    try {
-      const parsed: unknown = JSON.parse(value);
-
-      if (
-        Array.isArray(parsed) &&
-        parsed.every(
-          (item) =>
-            typeof item === "string" ||
-            (typeof item === "object" && item !== null),
-        )
-      ) {
-        items = parsed as GalleryItem[];
-      } else {
-        items = [value];
-      }
-    } catch {
-      items = [value];
-    }
-  }
-
-  return items
-    .map((item) => {
-      if (typeof item === "string") return item;
-
-      return item.image || item.file_url || item.attachment || "";
-    })
-    .filter(Boolean)
-    .map((url) => erpFileUrl(url))
-    .filter((url): url is string => Boolean(url));
-};
+// Accepts child-table rows, a JSON string, or a list of file paths
+const getGallery = (value?: unknown): string[] => erpFileUrls(value);
 
 const getImageUrl = (value?: string): string | null => {
   const url = value?.trim();
@@ -288,7 +248,59 @@ export async function getEventDetail(
       });
 
       if (record) {
-        const gallery = getGallery(record.gallery);
+        // Child tables (the gallery rows) are not returned by list queries,
+        // so read the full document for the gallery.
+        let galleryValue: unknown = record.gallery;
+
+        try {
+          const doc = await getDoc<{ gallery?: unknown }>(
+            "Website-Event",
+            record.name,
+          );
+
+          galleryValue = doc.gallery ?? galleryValue;
+        } catch (error) {
+          console.error("Failed to fetch event gallery:", error);
+        }
+
+        let gallery = getGallery(galleryValue);
+
+        // Fallback: images attached to this event's "gallery" field as File records
+        if (gallery.length === 0) {
+          try {
+            const files = await getList<{ file_url?: string | null }>("File", {
+              fields: ["file_url"],
+              filters: [
+                ["attached_to_doctype", "=", "Website-Event"],
+                ["attached_to_name", "=", record.name],
+                ["attached_to_field", "=", "gallery"],
+              ],
+              orderBy: "creation asc",
+              limit: 50,
+            });
+
+            gallery = getGallery(files.map((file) => file.file_url));
+          } catch (error) {
+            console.error("Failed to fetch gallery files:", error);
+          }
+        }
+
+        console.log("[event gallery]", {
+          event: record.name,
+          docGallery: JSON.stringify(galleryValue)?.slice(0, 300),
+          urls: gallery,
+        });
+
+        if (
+          Array.isArray(galleryValue) &&
+          galleryValue.length > 0 &&
+          gallery.length === 0
+        ) {
+          console.warn(
+            "Gallery rows found but no image field matched. First row:",
+            galleryValue[0],
+          );
+        }
 
         return {
           slug: record.route?.trim() || slugify(record.name),
