@@ -17,14 +17,17 @@ import type { EventItem } from "@/lib/content/types";
 type ERPEvent = {
   name: string;
   event_title?: string;
+  arabic_event_title?: string;
   creator?: string;
   route?: string;
   read_time?: number;
   published_on?: string;
   location?: string;
   event_intro?: string;
+  arabic_event_intro?: string;
   content_type?: "Markdown" | "Rich Text" | "HTML";
   content?: string;
+  arabic_content?: string;
   content_markdown?: string;
   content_html?: string;
   // List queries return null for this field; the full document has the rows
@@ -32,26 +35,31 @@ type ERPEvent = {
   cover_of_card?: string;
   page_header?: string;
   event_highlights?: string;
+  arabic_event_highlight?: string;
   mode?: string;
 };
 
 type EventField =
   | "name"
   | "event_title"
+  | "arabic_event_title"
   | "creator"
   | "route"
   | "read_time"
   | "published_on"
   | "location"
   | "event_intro"
+  | "arabic_event_intro"
   | "content_type"
   | "content"
+  | "arabic_content"
   | "content_markdown"
   | "content_html"
   | "gallery"
   | "cover_of_card"
   | "page_header"
   | "event_highlights"
+  | "arabic_event_highlight"
   | "mode";
 
 export type EventDetail = {
@@ -105,6 +113,38 @@ const getImageUrl = (value?: string): string | null => {
   return url ? erpFileUrl(url) || null : null;
 };
 
+// An empty rich text editor can still save markup such as <p><br></p>
+const hasContent = (value?: string): value is string =>
+  !!value &&
+  (/<(img|video|iframe|table)\b/i.test(value) ||
+    value.replace(/<[^>]*>|&nbsp;/g, "").trim().length > 0);
+
+// For Arabic, use the Arabic fields and fall back to English when empty
+const localizeEvent = (record: ERPEvent, locale: Locale): ERPEvent => {
+  if (locale !== "ar") return record;
+
+  const localized: ERPEvent = {
+    ...record,
+    event_title: record.arabic_event_title?.trim() || record.event_title,
+    event_intro: record.arabic_event_intro?.trim() || record.event_intro,
+  };
+
+  if (hasContent(record.arabic_content)) {
+    // Replace every content variant so no English version is picked up
+    localized.content = record.arabic_content;
+    localized.content_markdown =
+      record.content_type === "Markdown" ? record.arabic_content : "";
+    localized.content_html =
+      record.content_type === "HTML" ? record.arabic_content : "";
+  }
+
+  if (hasContent(record.arabic_event_highlight)) {
+    localized.event_highlights = record.arabic_event_highlight;
+  }
+
+  return localized;
+};
+
 const getEventContent = (record: ERPEvent): string => {
   switch (record.content_type) {
     case "Markdown":
@@ -126,20 +166,24 @@ const getEventContent = (record: ERPEvent): string => {
 const eventFields: EventField[] = [
   "name",
   "event_title",
+  "arabic_event_title",
   "creator",
   "route",
   "read_time",
   "published_on",
   "location",
   "event_intro",
+  "arabic_event_intro",
   "content_type",
   "content",
+  "arabic_content",
   "content_markdown",
   "content_html",
   "gallery",
   "cover_of_card",
   "page_header",
   "event_highlights",
+  "arabic_event_highlight",
   "mode",
 ];
 
@@ -183,7 +227,8 @@ export async function getEvents(locale: Locale): Promise<EventListItem[]> {
     console.log("ERPNext Events Records:", records);
     console.log("Number of Events:", records.length);
 
-    return records.map((record) => {
+    return records.map((rawRecord) => {
+      const record = localizeEvent(rawRecord, locale);
       const images = getGallery(record.gallery);
       const slug = record.route?.trim() || slugify(record.name);
 
@@ -241,13 +286,15 @@ export async function getEventDetail(
     try {
       const records = await fetchEvents(locale);
 
-      const record = records.find((event) => {
+      const match = records.find((event) => {
         const eventSlug = event.route?.trim() || slugify(event.name);
 
         return eventSlug === slug || slugify(event.name) === slug;
       });
 
-      if (record) {
+      if (match) {
+        const record = localizeEvent(match, locale);
+
         // Child tables (the gallery rows) are not returned by list queries,
         // so read the full document for the gallery.
         let galleryValue: unknown = record.gallery;

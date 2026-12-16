@@ -46,6 +46,7 @@ export type TechnologyItem = FrappeIconField & {
   custom_arabic_technology_item_name: string | null;
   assigned_to_technology_category: string | null;
   description: string | null;
+  custom_arabic_description: string | null; // NEW
   custom_image: string | null;
 
   // Original ERPNext field (misspelled in ERPNext)
@@ -228,6 +229,7 @@ export async function getTechnologyCatalog(locale: Locale) {
         "custom_arabic_technology_item_name",
         "assigned_to_technology_category",
         "description",
+        "custom_arabic_description", // NEW
         "custom_image",
         "custom_icon",
         "image_of_teechnology_item",

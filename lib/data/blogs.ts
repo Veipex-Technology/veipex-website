@@ -11,11 +11,14 @@ import type { BlogItem, FrappeIconField } from "@/lib/content/types";
 type ERPBlogPost = FrappeIconField & {
   name: string;
   title?: string;
+  custom_arabic_title?: string | null;
   route?: string;
   blogger?: string;
   published_on?: string;
   blog_category?: string;
   blog_intro?: string;
+  custom_arabicblog_intro?: string | null;
+  custom_arabic_content?: string | null;
   meta_description?: string;
   cover_image?: string;
   meta_image?: string;
@@ -34,6 +37,9 @@ const blogSlug = (value: string) =>
     .replace(/^\/?blog\//i, "")
     .replace(/^\//, "")
     .replace(/\/$/, "");
+
+const arabicOr = (locale: Locale, arabic?: string | null, fallback = "") =>
+  locale === "ar" && arabic?.trim() ? arabic : fallback;
 
 const fallbackBlogs: Record<Locale, BlogItem[]> = {
   en: [
@@ -102,12 +108,12 @@ const fallbackBlogs: Record<Locale, BlogItem[]> = {
   ],
 };
 
-function mapBlogs(records: ERPBlogPost[]): BlogItem[] {
+function mapBlogs(records: ERPBlogPost[], locale: Locale): BlogItem[] {
   return records.map((rec) => ({
     slug: blogSlug(
       rec.route || rec.name.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
     ),
-    title: rec.title || rec.name,
+    title: arabicOr(locale, rec.custom_arabic_title) || rec.title || rec.name,
     date: rec.event_date || rec.published_on || "",
     eventDate: rec.event_date || "",
     eventLocation: rec.event_location || "",
@@ -123,7 +129,11 @@ function mapBlogs(records: ERPBlogPost[]): BlogItem[] {
         ["1", "true", "yes", "on"].includes(rec.is_owned_by_us.toLowerCase())),
     author: rec.blogger || "",
     category: rec.blog_category || "Technology",
-    excerpt: rec.blog_intro || rec.meta_description || "",
+    excerpt:
+      arabicOr(locale, rec.custom_arabicblog_intro) ||
+      rec.blog_intro ||
+      rec.meta_description ||
+      "",
     image: erpFileUrl(rec.meta_image || rec.cover_image),
     icon: rec.custom_icon || "newspaper",
     href: `/blog/${encodeURIComponent(blogSlug(rec.route || rec.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")))}`,
@@ -142,11 +152,14 @@ async function getErpBlogs(locale: Locale, limit = 0): Promise<BlogItem[]> {
     [
       "name",
       "title",
+      "custom_arabic_title",
       "route",
       "blogger",
       "published_on",
       "blog_category",
       "blog_intro",
+      "custom_arabicblog_intro",
+      "custom_arabic_content",
       "meta_description",
       "cover_image",
       "meta_image",
@@ -163,7 +176,7 @@ async function getErpBlogs(locale: Locale, limit = 0): Promise<BlogItem[]> {
     { limit, orderBy: "published_on desc" },
     { tags: ["blogs"] },
   );
-  return mapBlogs(records);
+  return mapBlogs(records, locale);
 }
 
 export async function getBlogs(locale: Locale): Promise<BlogItem[]> {
@@ -224,11 +237,14 @@ export async function getBlogPost(
       [
         "name",
         "title",
+        "custom_arabic_title",
         "route",
         "blogger",
         "published_on",
         "blog_category",
         "blog_intro",
+        "custom_arabicblog_intro",
+        "custom_arabic_content",
         "meta_description",
         "cover_image",
         "meta_image",
@@ -253,6 +269,23 @@ export async function getBlogPost(
     return record
       ? {
           ...record,
+          title: arabicOr(
+            locale,
+            record.custom_arabic_title,
+            record.title || record.name,
+          ),
+          blog_intro: arabicOr(
+            locale,
+            record.custom_arabicblog_intro,
+            record.blog_intro || "",
+          ),
+          ...(locale === "ar" && record.custom_arabic_content?.trim()
+            ? {
+                content: record.custom_arabic_content,
+                content_md: record.custom_arabic_content,
+                content_html: record.custom_arabic_content,
+              }
+            : {}),
           image: erpFileUrl(record.meta_image || record.cover_image),
         }
       : fallbackPost
