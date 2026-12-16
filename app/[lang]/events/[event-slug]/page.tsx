@@ -16,6 +16,38 @@ type EventDetailPageProps = {
   }>;
 };
 
+const labels = {
+  en: {
+    publishedOn: "Published On",
+    creator: "Creator",
+    location: "Location",
+    mode: "Mode",
+    event: "Event",
+    about: "About This Event",
+    highlights: "Event Highlights",
+    readTime: (minutes: number) => `${minutes} min read`,
+  },
+  ar: {
+    publishedOn: "تاريخ النشر",
+    creator: "المنظِّم",
+    location: "الموقع",
+    mode: "طريقة الحضور",
+    event: "فعالية",
+    about: "عن هذه الفعالية",
+    highlights: "أبرز محاور الفعالية",
+    readTime: (minutes: number) => `مدة القراءة: ${minutes} دقيقة`,
+  },
+};
+
+// Translates the known "mode" values coming from ERPNext
+const arabicModes: Record<string, string> = {
+  online: "عبر الإنترنت",
+  virtual: "افتراضي",
+  "in-person": "حضوري",
+  "in person": "حضوري",
+  hybrid: "مختلط",
+};
+
 export async function generateMetadata({
   params,
 }: EventDetailPageProps): Promise<Metadata> {
@@ -70,6 +102,8 @@ export default async function EventDetailPage({
 
   if (!event) notFound();
 
+  const t = lang === "ar" ? labels.ar : labels.en;
+
   const contentType = event.contentType;
 
   const isMarkdown = contentType === "Markdown";
@@ -87,25 +121,30 @@ export default async function EventDetailPage({
 
   const date = event.publishedOn ? formatDate(event.publishedOn, lang) : "";
 
+  const mode =
+    lang === "ar"
+      ? arabicModes[event.mode.toLowerCase()] || event.mode
+      : event.mode;
+
   const details = [
     {
-      label: "Published On",
+      label: t.publishedOn,
       value: date,
       icon: "M5 5h14v15H5zM5 10h14M9 3v4M15 3v4",
     },
     {
-      label: "Creator",
+      label: t.creator,
       value: event.creator,
       icon: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM5 20c1-4 4-5 7-5s6 1 7 5",
     },
     {
-      label: "Location",
+      label: t.location,
       value: event.location,
       icon: "M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11zM12 12a2 2 0 1 0 0-4 2 2 0 0 0 0 4z",
     },
     {
-      label: "Mode",
-      value: event.mode,
+      label: t.mode,
+      value: mode,
       icon: "M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20c0-4 3-6 6-6s6 2 6 6M16 5a3 3 0 0 1 0 6M18 14c2 1 3 3 3 6",
     },
   ].filter((item) => item.value);
@@ -128,7 +167,7 @@ export default async function EventDetailPage({
         <div className={styles.heroShade} />
 
         <div className={`container ${styles.heroContent}`}>
-          <p className="eyebrow">{event.location || "Event"}</p>
+          <p className="eyebrow">{event.location || t.event}</p>
 
           <h1>{event.title}</h1>
 
@@ -137,7 +176,9 @@ export default async function EventDetailPage({
 
             {event.creator && <span>{event.creator}</span>}
 
-            {event.readTime !== null && <span>{event.readTime} min read</span>}
+            {event.readTime !== null && (
+              <span>{t.readTime(event.readTime)}</span>
+            )}
           </div>
         </div>
       </header>
@@ -174,7 +215,7 @@ export default async function EventDetailPage({
               {/* Event Introduction */}
               {event.intro && (
                 <section>
-                  <h2>About This Event</h2>
+                  <h2>{t.about}</h2>
 
                   <p className={styles.lead}>{event.intro}</p>
                 </section>
@@ -196,7 +237,7 @@ export default async function EventDetailPage({
             <aside className={styles.registration}>
               {highlights.length > 0 && (
                 <details className={styles.highlights} open>
-                  <summary>Event Highlights</summary>
+                  <summary>{t.highlights}</summary>
 
                   <ol>
                     {highlights.map((item, index) => (

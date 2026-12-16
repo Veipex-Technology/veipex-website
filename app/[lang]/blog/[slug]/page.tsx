@@ -13,6 +13,16 @@ import styles from "./page.module.css";
 
 type BlogDetailPageProps = { params: Promise<{ lang: string; slug: string }> };
 
+// Slugs can arrive URL-encoded (e.g. "%2F" instead of "/"),
+// so decode both sides before comparing them.
+function safeDecode(value: string) {
+  try {
+    return decodeURIComponent(value);
+  } catch {
+    return value;
+  }
+}
+
 export async function generateMetadata({
   params,
 }: BlogDetailPageProps): Promise<Metadata> {
@@ -22,7 +32,10 @@ export async function generateMetadata({
   return post
     ? {
         title: post.title || post.name,
-        description: post.meta_description || post.blog_intro || undefined,
+        description:
+          (lang === "ar"
+            ? post.blog_intro || post.meta_description
+            : post.meta_description || post.blog_intro) || undefined,
       }
     : {};
 }
@@ -37,6 +50,7 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
   ]);
   if (!post) notFound();
 
+  const dir = lang === "ar" ? "rtl" : "ltr";
   const title = post.title || post.name;
   const isEvent =
     post.is_event === true ||
@@ -50,14 +64,21 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
     post.blog_intro ||
     "";
   const { html: contentHtml, items: tocItems } = buildToc(content);
-  const related = allPosts
-    .filter(
-      (item) => item.slug !== slug && item.category === post.blog_category,
-    )
-    .slice(0, 3);
-  const relatedPosts = related.length
-    ? related
-    : allPosts.filter((item) => item.slug !== slug).slice(0, 3);
+
+  // Related posts: exclude the current one, put the same category first,
+  // then fill the remaining places with other posts (3 in total).
+  const currentSlug = safeDecode(slug);
+  const others = allPosts.filter(
+    (item) => safeDecode(item.slug) !== currentSlug,
+  );
+  const sameCategory = others.filter(
+    (item) => item.category === post.blog_category,
+  );
+  const otherCategories = others.filter(
+    (item) => item.category !== post.blog_category,
+  );
+  const relatedPosts = [...sameCategory, ...otherCategories].slice(0, 3);
+
   const detail = dict.blogDetail;
   const postPath = `/blog/${slug}`;
   const linkedInUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(postPath)}`;
@@ -70,7 +91,7 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
           className={`container ${styles.headerContent} ${
             post.image ? styles.headerWithImage : ""
           }`}
-          dir={lang === "ar" ? "rtl" : "ltr"}
+          dir={dir}
         >
           <div className={styles.headerText}>
             <div className={styles.breadcrumb}>
@@ -131,7 +152,7 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
           <div
             className={`container ${tocItems.length ? styles.articleLayout : ""}`}
           >
-            <div className={styles.articleColumn}>
+            <div className={styles.articleColumn} dir={dir}>
               {isEvent && canRegister(post) ? (
                 <BlogEventRegistration
                   blogPost={post.name}
@@ -171,7 +192,7 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
             </div>
 
             {tocItems.length ? (
-              <aside className={styles.sidebar}>
+              <aside className={styles.sidebar} dir={dir}>
                 <TableOfContents
                   key={slug}
                   items={tocItems}

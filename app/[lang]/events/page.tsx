@@ -25,6 +25,18 @@ export async function generateMetadata({
   };
 }
 
+// "2026-02-12" -> "February 12, 2026" (or the Arabic equivalent)
+function formatDate(value: string, lang: string): string {
+  const date = new Date(value);
+
+  if (Number.isNaN(date.getTime())) return value;
+
+  return new Intl.DateTimeFormat(lang === "ar" ? "ar-EG" : "en-US", {
+    dateStyle: "long",
+    timeZone: "UTC",
+  }).format(date);
+}
+
 export default async function EventsPage({ params }: EventsPageProps) {
   const { lang } = await params;
 
@@ -65,8 +77,8 @@ export default async function EventsPage({ params }: EventsPageProps) {
                     icon={event.icon}
                     href={localizedPath(lang, event.href)}
                     learnMoreLabel={copy.readMore}
-                    meta={event.date}
-                    badge={event.badge}
+                    meta={event.date ? formatDate(event.date, lang) : ""}
+                    badge={lang === "ar" ? "فعالية" : event.badge}
                     unoptimizedImage
                     delay={index * 60}
                   />
