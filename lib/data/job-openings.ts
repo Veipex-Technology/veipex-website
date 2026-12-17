@@ -9,6 +9,7 @@ export type JobOpening = {
   location: string | null;
   employment_type: string | null;
   description: string | null;
+  custom_arabic_description: string | null;
   status: string | null;
   posted_on: string | null;
 };
@@ -36,6 +37,7 @@ export async function getJobOpenings(
         "location",
         "employment_type",
         "description",
+        "custom_arabic_description",
         "status",
         "posted_on",
       ],
@@ -48,6 +50,11 @@ export async function getJobOpenings(
     );
     return records.map((job) => ({
       ...job,
+      // Arabic: use the Arabic description, fall back to English if empty
+      description:
+        locale === "ar"
+          ? job.custom_arabic_description || job.description
+          : job.description,
       slug: slugify(job.name || job.job_title || "job-opening"),
     }));
   } catch {

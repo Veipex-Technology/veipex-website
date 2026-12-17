@@ -63,6 +63,10 @@ export const vendorLogos: VendorLogo[] = [
     src: "/images/Vendor%20Logos/Primary-Logo-SVG.png",
   },
   {
+    name: "Snom",
+    src: "/images/Vendor%20Logos/snom-logo.png",
+  },
+  {
     name: "TMBIll Logo",
     src: "/images/Vendor%20Logos/TMBIll-Logo.png",
   },

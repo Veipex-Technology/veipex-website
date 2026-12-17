@@ -48,7 +48,7 @@
 .vendorHeading {
   margin: 3rem auto 2.5rem;
   padding-inline: 16px;
-  color: #4F37BC;
+  color: #4f37bc;
   font-family: inherit;
   font-size: clamp(1.5rem, 2.5vw, 2.25rem);
   font-weight: 700;
@@ -78,13 +78,15 @@
   );
 }
 
+/* No gap here: spacing lives inside .vendorSet so -50% is an exact loop */
 .vendorTrack {
   display: flex;
   align-items: center;
   flex-wrap: nowrap;
-  gap: 48px;
+  gap: 0;
   inline-size: max-content;
   animation: vendorMarquee var(--vendor-marquee-duration) linear infinite;
+  will-change: transform;
 }
 
 .vendorSet {
@@ -92,45 +94,33 @@
   align-items: center;
   flex-shrink: 0;
   gap: 48px;
+  padding-inline-end: 48px;
 }
 
-/*
-Previous vendor slot rules retained for restoration:
-.vendorSet { gap: 15px; }
-.vendorCard { flex: 0 0 200px; block-size: 112px; padding: 1rem; }
-.vendorCard img {
-  inline-size: 100%;
-  block-size: auto;
-  max-inline-size: 180px;
-  max-block-size: 60px;
-}
-*/
+/* Every logo gets the same box (the Ziwo size), centered on one line */
 .vendorCard {
   box-sizing: border-box;
   display: flex;
   align-items: center;
   justify-content: center;
-  flex: 0 0 160px;
-  inline-size: 160px;
-  block-size: 64px;
+  flex: 0 0 170px;
+  inline-size: 170px;
+  block-size: 60px;
   padding: 0;
   border: none;
   outline: none;
-  border-radius: var(--radius-md);
   background: transparent;
   box-shadow: none;
 }
 
+/* The image fills the box; object-fit keeps its proportions */
 .vendorCard img {
   display: block;
-  inline-size: auto;
-  block-size: auto;
-  max-inline-size: 100%;
-  max-block-size: 100%;
+  inline-size: 100%;
+  block-size: 100%;
   object-fit: contain;
   object-position: center;
   margin: 0;
-  /* Previous per-logo transform: scale(var(--vendor-logo-scale, 1)). */
 }
 
 .vendorCarousel:hover .vendorTrack {
@@ -146,12 +136,13 @@ Previous vendor slot rules retained for restoration:
   }
 }
 
+/* RTL: the track overflows to the left, so it must move right */
 @keyframes vendorMarqueeRtl {
   from {
-    transform: translateX(-50%);
+    transform: translateX(0);
   }
   to {
-    transform: translateX(0);
+    transform: translateX(50%);
   }
 }
 
@@ -171,6 +162,19 @@ Previous vendor slot rules retained for restoration:
   }
 }
 
+@media (min-width: 581px) and (max-width: 1080px) {
+  .vendorSet {
+    gap: 40px;
+    padding-inline-end: 40px;
+  }
+
+  .vendorCard {
+    flex-basis: 140px;
+    inline-size: 140px;
+    block-size: 50px;
+  }
+}
+
 @media (max-width: 580px) {
   .grid {
     grid-template-columns: 1fr;
@@ -181,21 +185,16 @@ Previous vendor slot rules retained for restoration:
     font-size: 1.5rem;
   }
 
+  .vendorSet {
+    gap: 32px;
+    padding-inline-end: 32px;
+  }
+
   .vendorCard {
-    flex-basis: 110px;
-    inline-size: 110px;
+    flex-basis: 120px;
+    inline-size: 120px;
     block-size: 44px;
   }
-
-}
-
-@media (min-width: 581px) and (max-width: 1080px) {
-  .vendorCard {
-    flex-basis: 130px;
-    inline-size: 130px;
-    block-size: 52px;
-  }
-
 }
 
 @media (prefers-reduced-motion: reduce) {

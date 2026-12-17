@@ -89,17 +89,8 @@ export default async function LocaleLayout({
     <html
       lang={lang}
       dir={getDirection(lang)}
-      className={`${poppins.variable} ${cairo.variable}`}
-      // The inline script below adds a "js" class before hydration
-      suppressHydrationWarning
+      className={`${poppins.variable} ${cairo.variable} js`}
     >
-      <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: "document.documentElement.classList.add('js')",
-          }}
-        />
-      </head>
       <body>
         <a href="#main" className="skip-link">
           {dict.a11y.skipToContent}
