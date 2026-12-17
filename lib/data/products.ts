@@ -63,6 +63,7 @@ export type SubItem = FrappeIconField & {
   assigned_to_series_number: string | null;
 
   description: string | null;
+  custom_arabic_description?: string | null;
   summarize_features: string | null;
   key_feature: string | null;
   sub_item_image: unknown;
@@ -103,6 +104,23 @@ const slugify = (value: string) =>
 export const productSlug = slugify;
 
 /**
+ * Returns the Arabic value when it has real content, otherwise the original.
+ * A cleared ERPNext Text Editor can still hold empty HTML such as
+ * <div><p><br></p></div>, so tags and &nbsp; are ignored in the check.
+ */
+function preferArabic(
+  arabic: string | null | undefined,
+  original: string | null,
+): string | null {
+  const content = arabic
+    ?.replace(/<(?!img|video|iframe|table)[^>]*>/gi, "")
+    .replace(/&nbsp;/gi, " ")
+    .trim();
+
+  return arabic && content ? arabic : original;
+}
+
+/**
  * For the Arabic locale, replaces the page header, page subtitle, description,
  * page description and sub-item category with their custom Arabic fields when
  * they are filled in. Falls back to the original values when an Arabic field is empty.
@@ -113,21 +131,42 @@ function localizeSubItemList(locale: Locale, record: SubItemList): SubItemList {
 
   return {
     ...record,
-    page_header: record.custom_arabic_page_header?.trim()
-      ? record.custom_arabic_page_header
-      : record.page_header,
-    page_subtitle: record.custom_arabic_page_subtitle?.trim()
-      ? record.custom_arabic_page_subtitle
-      : record.page_subtitle,
-    description: record.custom_arabic_description?.trim()
-      ? record.custom_arabic_description
-      : record.description,
-    page_description: record.custom_page_arabic_description?.trim()
-      ? record.custom_page_arabic_description
-      : record.page_description,
-    sub_item_category: record.custom_arabic_sub_item_category?.trim()
-      ? record.custom_arabic_sub_item_category
-      : record.sub_item_category,
+    page_header: preferArabic(
+      record.custom_arabic_page_header,
+      record.page_header,
+    ),
+    page_subtitle: preferArabic(
+      record.custom_arabic_page_subtitle,
+      record.page_subtitle,
+    ),
+    description: preferArabic(
+      record.custom_arabic_description,
+      record.description,
+    ),
+    page_description: preferArabic(
+      record.custom_page_arabic_description,
+      record.page_description,
+    ),
+    sub_item_category: preferArabic(
+      record.custom_arabic_sub_item_category,
+      record.sub_item_category,
+    ),
+  };
+}
+
+/**
+ * For the Arabic locale, replaces the Sub Item description with
+ * custom_arabic_description when filled in. Falls back to the original.
+ */
+function localizeSubItem(locale: Locale, record: SubItem): SubItem {
+  if (locale !== "ar") return record;
+
+  return {
+    ...record,
+    description: preferArabic(
+      record.custom_arabic_description,
+      record.description,
+    ),
   };
 }
 
@@ -416,7 +455,7 @@ export async function getHomeSubItemLists(
 // ============================================================
 
 export async function getProductCatalog(locale: Locale) {
-  const [products, items, rawSubItemLists, subItems, series] =
+  const [products, items, rawSubItemLists, rawSubItems, series] =
     await Promise.all([
       getLocalizedList<Product>(
         "Products",
@@ -475,6 +514,7 @@ export async function getProductCatalog(locale: Locale) {
           "assigned_to_sub_item_list",
           "assigned_to_series_number",
           "description",
+          "custom_arabic_description",
           "summarize_features",
           "key_feature",
           "sub_item_image",
@@ -504,6 +544,8 @@ export async function getProductCatalog(locale: Locale) {
   const subItemLists = rawSubItemLists.map((record) =>
     localizeSubItemList(locale, record),
   );
+
+  const subItems = rawSubItems.map((record) => localizeSubItem(locale, record));
 
   return {
     products,
