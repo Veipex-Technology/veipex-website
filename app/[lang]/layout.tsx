@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Cairo, Poppins } from "next/font/google";
+import Script from "next/script";
 import { notFound } from "next/navigation";
 import { Footer } from "@/components/layout/footer/Footer";
 import { Header } from "@/components/layout/header/Header";
@@ -90,17 +91,14 @@ export default async function LocaleLayout({
       lang={lang}
       dir={getDirection(lang)}
       className={`${poppins.variable} ${cairo.variable}`}
-      // The inline script below adds a "js" class before hydration
+      // The script below adds a "js" class to <html> before hydration
       suppressHydrationWarning
     >
-      <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: "document.documentElement.classList.add('js')",
-          }}
-        />
-      </head>
       <body>
+        <Script id="js-class" strategy="beforeInteractive">
+          {`document.documentElement.classList.add('js')`}
+        </Script>
+
         <a href="#main" className="skip-link">
           {dict.a11y.skipToContent}
         </a>

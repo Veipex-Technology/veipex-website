@@ -34,9 +34,7 @@ export function WhyPartner({
   cta,
   reasons,
 }: WhyPartnerProps) {
-  const [failedLogos, setFailedLogos] = useState<Set<string>>(
-    () => new Set(),
-  );
+  const [failedLogos, setFailedLogos] = useState<Set<string>>(() => new Set());
   const availableVendorLogos = vendorLogos.filter(
     (logo) => logo.src && logo.src.trim() !== "" && !failedLogos.has(logo.src),
   );
@@ -89,13 +87,12 @@ export function WhyPartner({
               >
                 {availableVendorLogos.map((logo) => (
                   <div className={styles.vendorCard} key={`${set}-${logo.src}`}>
-                    {/* Previous per-logo scale style is disabled after asset normalization. */}
                     <img
                       src={logo.src}
-                      alt={logo.name}
-                      width={180}
-                      height={60}
-                      loading="lazy"
+                      alt={set === 1 ? "" : logo.name}
+                      loading="eager"
+                      decoding="async"
+                      draggable={false}
                       onError={() => handleLogoError(logo.src)}
                     />
                   </div>

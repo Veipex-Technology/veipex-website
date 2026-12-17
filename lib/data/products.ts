@@ -37,14 +37,19 @@ export type ProductItem = FrappeIconField & {
 export type SubItemList = FrappeIconField & {
   name: string;
   sub_item_category: string | null;
+  custom_arabic_sub_item_category?: string | null;
   assigned_to_item: string | null;
   description: string | null;
+  custom_arabic_description?: string | null;
   page_header: string | null;
   page_subtitle: string | null;
+  custom_arabic_page_header?: string | null;
+  custom_arabic_page_subtitle?: string | null;
   cover_image: string | null;
   image: string | null;
   short_description: string | null;
   page_description: string | null;
+  custom_page_arabic_description?: string | null;
   modified?: string | null;
   creation?: string | null;
 };
@@ -96,6 +101,48 @@ const slugify = (value: string) =>
     .replace(/^-|-$/g, "");
 
 export const productSlug = slugify;
+
+/**
+ * For the Arabic locale, replaces the page header, page subtitle, description,
+ * page description and sub-item category with their custom Arabic fields when
+ * they are filled in. Falls back to the original values when an Arabic field is empty.
+ * For any other locale the record is returned unchanged.
+ */
+function localizeSubItemList(locale: Locale, record: SubItemList): SubItemList {
+  if (locale !== "ar") return record;
+
+  return {
+    ...record,
+    page_header: record.custom_arabic_page_header?.trim()
+      ? record.custom_arabic_page_header
+      : record.page_header,
+    page_subtitle: record.custom_arabic_page_subtitle?.trim()
+      ? record.custom_arabic_page_subtitle
+      : record.page_subtitle,
+    description: record.custom_arabic_description?.trim()
+      ? record.custom_arabic_description
+      : record.description,
+    page_description: record.custom_page_arabic_description?.trim()
+      ? record.custom_page_arabic_description
+      : record.page_description,
+    sub_item_category: record.custom_arabic_sub_item_category?.trim()
+      ? record.custom_arabic_sub_item_category
+      : record.sub_item_category,
+  };
+}
+
+/**
+ * Card / menu title.
+ * Arabic: custom_arabic_sub_item_category wins, then the usual fallbacks.
+ * Other locales: unchanged (page_header -> sub_item_category -> name).
+ */
+function getSubItemListTitle(locale: Locale, record: SubItemList): string {
+  if (locale === "ar" && record.custom_arabic_sub_item_category?.trim()) {
+    return record.custom_arabic_sub_item_category;
+  }
+
+  return record.page_header || record.sub_item_category || record.name;
+}
 
 // ============================================================
 // SUB ITEM GALLERY
@@ -256,7 +303,7 @@ export async function getHomeSubItemLists(
 ): Promise<ProductSubItemList[]> {
   if (isErpConfigured()) {
     try {
-      const [products, items, records] = await Promise.all([
+      const [products, items, rawRecords] = await Promise.all([
         getLocalizedList<Product>(
           "Products",
           locale,
@@ -279,12 +326,17 @@ export async function getHomeSubItemLists(
           [
             "name",
             "sub_item_category",
+            "custom_arabic_sub_item_category",
             "assigned_to_item",
             "description",
+            "custom_arabic_description",
             "page_header",
             "page_subtitle",
+            "custom_arabic_page_header",
+            "custom_arabic_page_subtitle",
             "cover_image",
             "page_description",
+            "custom_page_arabic_description",
             "image",
             "custom_icon",
             "creation",
@@ -293,6 +345,10 @@ export async function getHomeSubItemLists(
           homeProductsCache,
         ),
       ]);
+
+      const records = rawRecords.map((record) =>
+        localizeSubItemList(locale, record),
+      );
 
       if (records.length > 0) {
         // Oldest created first, with a stable tiebreaker for identical timestamps
@@ -324,10 +380,7 @@ export async function getHomeSubItemLists(
             {
               slug: subItemSlug,
 
-              title:
-                subItemList.page_header ||
-                subItemList.sub_item_category ||
-                subItemList.name,
+              title: getSubItemListTitle(locale, subItemList),
 
               category:
                 parentItem.item_category ||
@@ -363,84 +416,94 @@ export async function getHomeSubItemLists(
 // ============================================================
 
 export async function getProductCatalog(locale: Locale) {
-  const [products, items, subItemLists, subItems, series] = await Promise.all([
-    getLocalizedList<Product>(
-      "Products",
-      locale,
-      ["name", "product_category", "description", "image", "custom_icon"],
-      {},
-      cache,
-    ),
+  const [products, items, rawSubItemLists, subItems, series] =
+    await Promise.all([
+      getLocalizedList<Product>(
+        "Products",
+        locale,
+        ["name", "product_category", "description", "image", "custom_icon"],
+        {},
+        cache,
+      ),
 
-    getLocalizedList<ProductItem>(
-      "Items",
-      locale,
-      [
-        "name",
-        "item_category",
-        "assigned_to_product",
-        "description",
-        "image",
-        "custom_icon",
-      ],
-      {},
-      cache,
-    ),
+      getLocalizedList<ProductItem>(
+        "Items",
+        locale,
+        [
+          "name",
+          "item_category",
+          "assigned_to_product",
+          "description",
+          "image",
+          "custom_icon",
+        ],
+        {},
+        cache,
+      ),
 
-    getLocalizedList<SubItemList>(
-      "Sub Item List",
-      locale,
-      [
-        "name",
-        "sub_item_category",
-        "assigned_to_item",
-        "description",
-        "page_header",
-        "page_subtitle",
-        "cover_image",
-        "image",
-        "short_description",
-        "page_description",
-        "custom_icon",
-      ],
-      {},
-      cache,
-    ),
+      getLocalizedList<SubItemList>(
+        "Sub Item List",
+        locale,
+        [
+          "name",
+          "sub_item_category",
+          "custom_arabic_sub_item_category",
+          "assigned_to_item",
+          "description",
+          "custom_arabic_description",
+          "page_header",
+          "page_subtitle",
+          "custom_arabic_page_header",
+          "custom_arabic_page_subtitle",
+          "cover_image",
+          "image",
+          "short_description",
+          "page_description",
+          "custom_page_arabic_description",
+          "custom_icon",
+        ],
+        {},
+        cache,
+      ),
 
-    getLocalizedList<SubItem>(
-      "Sub Item",
-      locale,
-      [
-        "name",
-        "sub_item_name",
-        "assigned_to_sub_item_list",
-        "assigned_to_series_number",
-        "description",
-        "summarize_features",
-        "key_feature",
-        "sub_item_image",
-        "sheet_url",
-        "paner_of_page",
-        "custom_page_header",
-        "custom_icon",
-      ],
-      {},
-      cache,
-    ),
+      getLocalizedList<SubItem>(
+        "Sub Item",
+        locale,
+        [
+          "name",
+          "sub_item_name",
+          "assigned_to_sub_item_list",
+          "assigned_to_series_number",
+          "description",
+          "summarize_features",
+          "key_feature",
+          "sub_item_image",
+          "sheet_url",
+          "paner_of_page",
+          "custom_page_header",
+          "custom_icon",
+        ],
+        {},
+        cache,
+      ),
 
-    // Series Sub Item is optional for the page: if it fails, the series
-    // filter is simply hidden instead of breaking the whole catalog.
-    getLocalizedList<SeriesSubItem>(
-      "Series Sub Item",
-      locale,
-      ["name"],
-      {},
-      cache,
-    ).catch((error): SeriesSubItem[] => {
-      console.error("Failed to fetch Series Sub Item:", error);
-      return [];
-    }),
-  ]);
+      // Series Sub Item is optional for the page: if it fails, the series
+      // filter is simply hidden instead of breaking the whole catalog.
+      getLocalizedList<SeriesSubItem>(
+        "Series Sub Item",
+        locale,
+        ["name"],
+        {},
+        cache,
+      ).catch((error): SeriesSubItem[] => {
+        console.error("Failed to fetch Series Sub Item:", error);
+        return [];
+      }),
+    ]);
+
+  const subItemLists = rawSubItemLists.map((record) =>
+    localizeSubItemList(locale, record),
+  );
 
   return {
     products,
@@ -480,8 +543,7 @@ export async function getProductMenuFromErp(
           .map((subItem) => ({
             slug: slugify(subItem.name),
 
-            title:
-              subItem.page_header || subItem.sub_item_category || subItem.name,
+            title: getSubItemListTitle(locale, subItem),
 
             description: subItem.short_description,
 
@@ -632,7 +694,6 @@ export async function getSubItemPageDataByPath(
   if (!item) return null;
 
   const gallery = await getSubItemGallery(item.name);
-  console.log("[debug] sheet_url:", item.name, JSON.stringify(item.sheet_url));
 
   return {
     ...parent,
