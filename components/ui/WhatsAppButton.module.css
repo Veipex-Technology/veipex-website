@@ -1,29 +1,46 @@
 .button {
   position: fixed;
-  inset-block-end: clamp(1.25rem, 1rem + 1vw, 2rem);
-  inset-inline-end: clamp(1.25rem, 1rem + 1vw, 2rem);
-  z-index: 40;
+  z-index: 60;
+  bottom: 20px;
+  left: 20px; /* change to "right: 20px" to place it on the right */
   display: grid;
   place-items: center;
-  inline-size: 58px;
-  block-size: 58px;
+  inline-size: 60px;
+  block-size: 60px;
   border-radius: 50%;
   background: #25d366;
-  color: #fff;
-  box-shadow: 0 12px 28px -8px rgb(37 211 102 / 0.55);
+  box-shadow: 1px 6px 24px 0 rgba(7, 94, 84, 0.24);
+  cursor: pointer;
   transition:
-    translate var(--duration) var(--ease-out),
-    box-shadow var(--duration) var(--ease-out);
+    background-color 0.2s linear,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
-.button:hover {
-  translate: 0 -3px;
-  box-shadow: 0 16px 34px -8px rgb(37 211 102 / 0.65);
+.button svg {
+  display: block;
+  inline-size: 60%;
+  block-size: 60%;
 }
 
-@media (max-width: 560px) {
+.button:hover,
+.button:focus-visible {
+  background: #20ba5a;
+  transform: scale(1.06);
+  box-shadow: 1px 8px 28px 0 rgba(7, 94, 84, 0.35);
+}
+
+@media (max-width: 580px) {
   .button {
-    inline-size: 52px;
-    block-size: 52px;
+    bottom: 14px;
+    left: 14px;
+    inline-size: 54px;
+    block-size: 54px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: none;
   }
 }

@@ -134,6 +134,64 @@
           "title": "Bilingual 24/7 Escalation",
           "description": "Round-the-clock technical support in Arabic and English, bridging your engineers directly to vendor escalation paths."
         }
+      ],
+      "tiersHeading": "Grow with every partnership tier",
+      "tierLabel": "Minimum yearly sales",
+      "tierDetails": "View details",
+      "tierApply": "Apply now",
+      "tierNote": "The annual revenue target must be achieved by December 31st. If you reach it earlier, you are promoted instantly.",
+      "tiers": [
+        {
+          "threshold": "$1K+",
+          "perks": [
+            "Partner portal access",
+            "Purchase support",
+            "NFR licenses",
+            "Website listing"
+          ]
+        },
+        {
+          "threshold": "$5K+",
+          "perks": [
+            "Dedicated account manager",
+            "Partner portal access",
+            "10 support tickets per year",
+            "NFR licenses",
+            "Website listing"
+          ]
+        },
+        {
+          "threshold": "$25K+",
+          "highlighted": true,
+          "perks": [
+            "Qualified leads",
+            "Unlimited support",
+            "Dedicated account manager",
+            "NFR licenses",
+            "Website listing"
+          ]
+        },
+        {
+          "threshold": "$50K+",
+          "highlighted": true,
+          "perks": [
+            "Priority & unlimited support",
+            "Qualified leads",
+            "Dedicated account manager",
+            "NFR licenses",
+            "Website listing"
+          ]
+        },
+        {
+          "threshold": "$150K+",
+          "perks": [
+            "Priority & unlimited support",
+            "Qualified leads",
+            "Dedicated account manager",
+            "NFR licenses",
+            "Website listing"
+          ]
+        }
       ]
     },
     "values": {
@@ -327,6 +385,7 @@
     "mapTitle": "Visit our office",
     "mapDescription": "Find our regional headquarters and get directions to our office.",
     "formTitle": "Reach Us",
+    "socialTitle": "Social media",
     "name": "Full Name",
     "phone": "Phone Number",
     "email": "Email",

@@ -7,6 +7,7 @@ import { getRegionalPresence } from "@/lib/data/about";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
 import { isLocale } from "@/lib/i18n/config";
 import styles from "./page.module.css";
+import { SocialLinks } from "@/components/contact/SocialLinks";
 
 type ContactPageProps = { params: Promise<{ lang: string }> };
 
@@ -54,7 +55,9 @@ export default async function ContactPage({ params }: ContactPageProps) {
                     <CountryFlag code={country.code} size={42} />
                     <div>
                       <h3>{country.countryName}</h3>
-                      {country.capitalCity ? <span>{country.capitalCity}</span> : null}
+                      {country.capitalCity ? (
+                        <span>{country.capitalCity}</span>
+                      ) : null}
                     </div>
                   </div>
                   {country.role ? <p>{country.role}</p> : null}
@@ -77,6 +80,7 @@ export default async function ContactPage({ params }: ContactPageProps) {
                 </article>
               ))}
             </div>
+            <SocialLinks title={copy.socialTitle} />
           </section>
           <section
             className={styles.formColumn}
