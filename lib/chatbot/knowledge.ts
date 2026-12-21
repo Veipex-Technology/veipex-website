@@ -1,5 +1,7 @@
 import { getFrappeDocuments, type FrappeDocument } from "./frappe";
 
+import { getCompanyKnowledge } from "./company";
+
 export interface KnowledgeRecord {
   doctype: string;
   name: string;
@@ -21,7 +23,7 @@ const DEFAULT_DOCTYPES = [
   "FAQS",
 ];
 
-// Only public website fields should be included.
+// Only fields approved for public chatbot answers.
 const SAFE_FIELDS = new Set([
   "name",
   "title",
@@ -80,10 +82,14 @@ function getDoctypes(): string[] {
 
   if (!configured) return DEFAULT_DOCTYPES;
 
-  return configured
-    .split(",")
-    .map((item) => item.trim())
-    .filter(Boolean);
+  return [
+    ...new Set(
+      configured
+        .split(",")
+        .map((item) => item.trim())
+        .filter(Boolean),
+    ),
+  ];
 }
 
 function isPublicRecord(doc: FrappeDocument): boolean {
@@ -106,7 +112,6 @@ function cleanRecord(doc: FrappeDocument): Record<string, string> {
 
   for (const [key, value] of Object.entries(doc)) {
     if (!SAFE_FIELDS.has(key)) continue;
-
     if (value === null || value === undefined) continue;
 
     if (
@@ -116,7 +121,9 @@ function cleanRecord(doc: FrappeDocument): Record<string, string> {
     ) {
       const text = String(value).trim();
 
-      if (text) result[key] = text.slice(0, 5000);
+      if (text) {
+        result[key] = text.slice(0, 5000);
+      }
     } else if (
       Array.isArray(value) &&
       value.every(
@@ -152,7 +159,7 @@ function recordToKnowledge(
     clean.partner_name ||
     clean.name;
 
-  if (!title) return null;
+  if (!title || !doc.name) return null;
 
   const content = Object.entries(clean)
     .filter(([key]) => key !== "name")
@@ -174,54 +181,74 @@ function normalize(text: string): string {
     .normalize("NFKC")
     .replace(/[أإآ]/g, "ا")
     .replace(/ى/g, "ي")
-    .replace(/[^\p{L}\p{N}\s]/gu, " ");
+    .replace(/ـ/g, "")
+    .replace(/[^\p{L}\p{N}\s]/gu, " ")
+    .replace(/\s+/g, " ")
+    .trim();
 }
 
-function tokenize(text: string): string[] {
-  const ignored = new Set([
-    "what",
-    "does",
-    "the",
-    "does",
-    "offer",
-    "offers",
-    "tell",
-    "about",
-    "please",
-    "show",
-    "me",
-    "can",
-    "you",
-    "veipex",
-    "your",
-    "our",
-    "is",
-    "are",
-    "for",
-    "and",
-    "with",
-    "من",
-    "في",
-    "عن",
-    "ما",
-    "ماذا",
-    "هل",
-    "كيف",
-    "ماهي",
-    "هي",
-  ]);
+const STOP_WORDS = new Set([
+  "what",
+  "does",
+  "the",
+  "offer",
+  "offers",
+  "tell",
+  "about",
+  "please",
+  "show",
+  "me",
+  "can",
+  "you",
+  "veipex",
+  "your",
+  "our",
+  "is",
+  "are",
+  "for",
+  "and",
+  "with",
+  "من",
+  "في",
+  "عن",
+  "ما",
+  "ماذا",
+  "هل",
+  "كيف",
+  "ماهي",
+  "هي",
+  "الشركة",
+  "لو",
+  "سمحت",
+]);
 
+function tokenize(text: string): string[] {
   return normalize(text)
     .split(/\s+/)
-    .filter((word) => word.length > 1 && !ignored.has(word));
+    .filter((word) => word.length > 1 && !STOP_WORDS.has(word));
 }
 
 const INTENTS: Record<string, string[]> = {
+  "Company Information": [
+    "veipex",
+    "company",
+    "introduction",
+    "overview",
+    "business",
+    "mission",
+    "vision",
+    "history",
+    "who",
+    "من نحن",
+    "الشركة",
+    "عن الشركة",
+    "رؤية",
+    "رسالة",
+  ],
+
   Products: [
     "product",
     "products",
-    "item",
-    "items",
     "catalog",
     "catalogue",
     "منتج",
@@ -235,7 +262,7 @@ const INTENTS: Record<string, string[]> = {
 
   "Sub Item": ["subitem", "subitems", "تفاصيل"],
 
-  Services: ["service", "services", "خدمات", "الخدمات"],
+  Services: ["service", "services", "خدمة", "خدمات", "الخدمات"],
 
   Technology: ["technology", "technologies", "tech", "تكنولوجيا", "تقنيات"],
 
@@ -247,7 +274,7 @@ const INTENTS: Record<string, string[]> = {
     "تقنيات",
   ],
 
-  Partners: ["partner", "partners", "partnership", "شركاء", "الشركاء"],
+  Partners: ["partner", "partners", "partnership", "شريك", "شركاء", "الشركاء"],
 
   "Veipex-Partner Category": ["partner", "partners", "category", "شركاء"],
 
@@ -260,14 +287,11 @@ function scoreRecord(
   record: KnowledgeRecord,
 ): number {
   const titleTokens = new Set(tokenize(record.title));
-
   const contentTokens = new Set(tokenize(record.content));
-
   const doctypeTokens = new Set(tokenize(record.doctype));
 
   let score = 0;
 
-  // Exact title matches are most important.
   for (const token of questionTokens) {
     if (titleTokens.has(token)) {
       score += 8;
@@ -278,20 +302,47 @@ function scoreRecord(
     }
   }
 
-  // Recognize broad questions by their intended category.
   const normalizedQuestion = normalize(question);
-
   const categoryWords = INTENTS[record.doctype] || [];
 
-  const matchesIntent = categoryWords.some((word) =>
-    normalizedQuestion.includes(normalize(word)),
-  );
+  const matchesIntent = categoryWords.some((word) => {
+    const normalizedWord = normalize(word);
+
+    return normalizedQuestion.includes(normalizedWord);
+  });
 
   if (matchesIntent) {
     score += 15;
   }
 
   return score;
+}
+
+function isBroadQuestion(question: string): boolean {
+  const normalized = normalize(question);
+
+  const broadTerms = [
+    "all",
+    "available",
+    "list",
+    "show me",
+    "what do you offer",
+    "what does veipex offer",
+    "products",
+    "services",
+    "technologies",
+    "partners",
+    "vendors",
+    "الكل",
+    "جميع",
+    "كل",
+    "منتجات",
+    "خدمات",
+    "تقنيات",
+    "شركاء",
+  ];
+
+  return broadTerms.some((term) => normalized.includes(normalize(term)));
 }
 
 export async function searchVeipexKnowledge(
@@ -306,6 +357,7 @@ export async function searchVeipexKnowledge(
 
   const questionTokens = tokenize(question);
 
+  // Retrieve all configured CMS DocTypes.
   const results = await Promise.allSettled(
     doctypes.map(async (doctype) => {
       const documents = await getFrappeDocuments(doctype, limit);
@@ -337,11 +389,31 @@ export async function searchVeipexKnowledge(
     }
   });
 
-  console.info(`[Veipex Chatbot] Total public records: ${records.length}`);
+  // Add static company information.
+  // This does not require any ERPNext DocType.
+  const companyRecords = getCompanyKnowledge();
 
-  if (records.length === 0 && failedDoctypes.length > 0) {
+  records.push(...companyRecords);
+
+  console.info(`[Veipex Chatbot] Total knowledge records: ${records.length}`);
+
+  console.info(
+    `[Veipex Chatbot] Failed DocTypes: ${
+      failedDoctypes.length ? failedDoctypes.join(", ") : "None"
+    }`,
+  );
+
+  // If all CMS requests failed, company information
+  // can still be used for company-related questions.
+  if (
+    records.length === companyRecords.length &&
+    failedDoctypes.length === doctypes.length &&
+    !companyRecords.some((record) =>
+      scoreRecord(question, questionTokens, record),
+    )
+  ) {
     throw new Error(
-      `Could not retrieve Veipex CMS records. Failed DocTypes: ${failedDoctypes.join(", ")}`,
+      `Unable to retrieve CMS records. Failed DocTypes: ${failedDoctypes.join(", ")}`,
     );
   }
 
@@ -352,13 +424,19 @@ export async function searchVeipexKnowledge(
     }))
     .sort((a, b) => b.score - a.score);
 
-  // Keep relevant matches.
-  const matched = scoredRecords.filter((item) => item.score > 0).slice(0, 15);
+  const matched = scoredRecords.filter((item) => item.score > 0);
 
-  // Broad questions should still receive records from CMS.
+  // Broad category questions should retrieve
+  // records across their relevant category.
+  if (isBroadQuestion(question)) {
+    return matched.slice(0, 20).map((item) => item.record);
+  }
+
+  // If no exact match exists, return the best available
+  // records instead of always sending empty knowledge.
   if (matched.length === 0) {
     return scoredRecords.slice(0, 12).map((item) => item.record);
   }
 
-  return matched.map((item) => item.record);
+  return matched.slice(0, 15).map((item) => item.record);
 }
