@@ -19,7 +19,7 @@ import { SolutionsCta } from "@/components/home/SolutionsCta";
 import { HomeTechnologies } from "@/components/home/HomeTechnologies";
 import { HomeServices } from "@/components/home/HomeServices";
 import { HomeProducts } from "@/components/home/HomeProducts";
-import { WhyPartner } from "@/components/home/WhyPartner";
+import { WhyPartner, type PartnerTier } from "@/components/home/WhyPartner";
 import { OurValues } from "@/components/home/OurValues";
 import { LatestEvents } from "@/components/home/LatestEvents";
 import { LatestBlogs } from "@/components/home/LatestBlogs";
@@ -124,7 +124,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
         products={products}
       />
 
-      {/* 7. Why Partner with Veipex Technology — content block, links to /partners */}
+      {/* 7. Why Partner with Veipex Technology — reasons + partner tiers + vendor logos, links to /partners */}
       <WhyPartner
         locale={lang}
         eyebrow={h.whyPartner.eyebrow}
@@ -139,6 +139,8 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
             description: string;
           }[]
         }
+        tierDetails={h.whyPartner.tierDetails}
+        tiers={h.whyPartner.tiers as PartnerTier[]}
       />
 
       {/* 8. Our Values — content block (values grid) */}

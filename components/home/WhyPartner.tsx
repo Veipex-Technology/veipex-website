@@ -15,6 +15,12 @@ export type WhyPartnerReason = {
   description: string;
 };
 
+export type PartnerTier = {
+  name?: string;
+  perks: string[];
+  highlighted?: boolean;
+};
+
 export type WhyPartnerProps = {
   locale: Locale;
   eyebrow: string;
@@ -23,7 +29,13 @@ export type WhyPartnerProps = {
   vendorHeading: string;
   cta: string;
   reasons: WhyPartnerReason[];
+  tiersHeading?: string;
+  tierDetails?: string;
+  tierNote?: string;
+  tiers?: PartnerTier[];
 };
+
+const TIER_BADGE_SRC = "/images/padge.png";
 
 export function WhyPartner({
   locale,
@@ -33,8 +45,14 @@ export function WhyPartner({
   vendorHeading,
   cta,
   reasons,
+  tiersHeading,
+  tierDetails,
+  tierNote,
+  tiers = [],
 }: WhyPartnerProps) {
   const [failedLogos, setFailedLogos] = useState<Set<string>>(() => new Set());
+  const [flipped, setFlipped] = useState<number | null>(null);
+
   const availableVendorLogos = vendorLogos.filter(
     (logo) => logo.src && logo.src.trim() !== "" && !failedLogos.has(logo.src),
   );
@@ -61,6 +79,7 @@ export function WhyPartner({
           description={description}
         />
 
+        {/* 1. Reasons */}
         <div className={styles.grid}>
           {reasons.map((reason, idx) => (
             <Reveal key={idx} delay={idx * 80} className={styles.reasonCard}>
@@ -73,6 +92,7 @@ export function WhyPartner({
           ))}
         </div>
 
+        {/* 2. Trusted Technologies & Partners */}
         <Reveal as="h3" className={styles.vendorHeading} delay={120}>
           {vendorHeading}
         </Reveal>
@@ -102,6 +122,85 @@ export function WhyPartner({
           </div>
         </div>
 
+        {/* 3. Partnership tiers */}
+        {tiers.length > 0 && (
+          <div className={styles.tierPanel}>
+            {tiersHeading && (
+              <Reveal as="h3" className={styles.tiersHeading} delay={100}>
+                {tiersHeading}
+              </Reveal>
+            )}
+
+            <div className={styles.tierGrid}>
+              {tiers.map((tier, idx) => {
+                const isFlipped = flipped === idx;
+                const cardClass = [
+                  styles.flipCard,
+                  tier.highlighted ? styles.flipCardHighlight : "",
+                  isFlipped ? styles.isFlipped : "",
+                ]
+                  .filter(Boolean)
+                  .join(" ");
+
+                return (
+                  <Reveal key={idx} delay={idx * 80} className={cardClass}>
+                    <div
+                      className={styles.flipInner}
+                      tabIndex={0}
+                      role="button"
+                      aria-pressed={isFlipped}
+                      onClick={() => setFlipped(isFlipped ? null : idx)}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter" || e.key === " ") {
+                          e.preventDefault();
+                          setFlipped(isFlipped ? null : idx);
+                        }
+                      }}
+                    >
+                      <div className={styles.flipFront}>
+                        <div className={styles.tierBadgeWrap}>
+                          <img
+                            className={styles.tierBadge}
+                            src={TIER_BADGE_SRC}
+                            alt={tier.name ?? ""}
+                            width={200}
+                            height={200}
+                            loading="lazy"
+                            decoding="async"
+                            draggable={false}
+                          />
+                        </div>
+                        {tier.name && (
+                          <strong className={styles.tierName}>
+                            {tier.name}
+                          </strong>
+                        )}
+                        {tierDetails && (
+                          <span className={styles.tierDetails}>
+                            {tierDetails}
+                            <Icon name="arrow" size={16} />
+                          </span>
+                        )}
+                      </div>
+
+                      <div className={styles.flipBack}>
+                        <ul className={styles.tierPerks}>
+                          {tier.perks.map((perk) => (
+                            <li key={perk}>{perk}</li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+                  </Reveal>
+                );
+              })}
+            </div>
+
+            {tierNote && <p className={styles.tierNote}>{tierNote}</p>}
+          </div>
+        )}
+
+        {/* 4. CTA */}
         <div className={styles.actionWrap}>
           <ButtonLink
             href={localizedPath(locale, "/partners")}

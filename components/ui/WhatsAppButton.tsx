@@ -1,29 +1,32 @@
-import { Icon } from "./Icon";
 import styles from "./WhatsAppButton.module.css";
 
 type WhatsAppButtonProps = {
-  /** Digits only, with country code, e.g. "971501234567". */
-  phone: string;
-  message?: string;
+  phone: string; // international format, digits only (e.g. 201201996000)
   label: string;
+  message?: string;
 };
 
-/** Fixed floating link to a WhatsApp chat (no live-chat widget is used on this site). */
-export function WhatsAppButton({ phone, message, label }: WhatsAppButtonProps) {
-  const digits = phone.replace(/[^\d]/g, "");
+export function WhatsAppButton({ phone, label, message }: WhatsAppButtonProps) {
+  const digits = phone.replace(/\D/g, "");
   if (!digits) return null;
 
-  const url = `https://wa.me/${digits}${message ? `?text=${encodeURIComponent(message)}` : ""}`;
+  const text = message ? `?text=${encodeURIComponent(message)}` : "";
 
   return (
     <a
-      href={url}
+      className={styles.button}
+      href={`https://wa.me/${digits}${text}`}
       target="_blank"
       rel="noopener noreferrer"
-      className={styles.button}
       aria-label={label}
+      title={label}
     >
-      <Icon name="whatsapp" size={28} />
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path
+          fill="#fff"
+          d="M3.516 3.516c4.686-4.686 12.284-4.686 16.97 0s4.686 12.283 0 16.97a12 12 0 0 1-13.754 2.299l-5.814.735a.392.392 0 0 1-.438-.44l.748-5.788A12 12 0 0 1 3.517 3.517zm3.61 17.043.3.158a9.85 9.85 0 0 0 11.534-1.758c3.843-3.843 3.843-10.074 0-13.918s-10.075-3.843-13.918 0a9.85 9.85 0 0 0-1.747 11.554l.16.303-.51 3.942a.196.196 0 0 0 .219.22zm6.534-7.003-.933 1.164a9.84 9.84 0 0 1-3.497-3.495l1.166-.933a.79.79 0 0 0 .23-.94L9.561 6.96a.79.79 0 0 0-.924-.445l-2.023.524a.797.797 0 0 0-.588.88 11.754 11.754 0 0 0 10.005 10.005.797.797 0 0 0 .88-.587l.525-2.023a.79.79 0 0 0-.445-.923L14.6 13.327a.79.79 0 0 0-.94.23z"
+        />
+      </svg>
     </a>
   );
 }

@@ -156,6 +156,233 @@
   margin-block-start: clamp(2.5rem, 2rem + 1.5vw, 3.5rem);
 }
 
+/* ---------- Partner tiers (flip cards) ---------- */
+.tierPanel {
+  --tier-primary: #5a43c1;
+  --tier-accent: #7b61ff;
+  --tier-secondary: #2f80ed;
+  --tier-soft: #ddd9ff;
+  --tier-check: #00bea6;
+
+  position: relative;
+  margin-block-start: clamp(2.5rem, 2rem + 2vw, 3.5rem);
+  padding: 0;
+}
+
+.tiersHeading {
+  margin: 0 0 clamp(2rem, 1.5rem + 1.5vw, 3rem);
+  text-align: center;
+  color: #4f37bc;
+  font-size: clamp(1.5rem, 2.2vw, 2.1rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.tierGrid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 20px;
+  perspective: 1400px;
+}
+
+.flipCard {
+  position: relative;
+  min-height: 350px;
+}
+
+.flipCardHighlight {
+  translate: none;
+}
+
+.flipInner {
+  position: relative;
+  inline-size: 100%;
+  block-size: 100%;
+  min-height: 350px;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  transition: transform 0.7s cubic-bezier(0.4, 0.2, 0.2, 1);
+  border-radius: 22px;
+  outline: none;
+}
+
+.flipCard:hover .flipInner,
+.isFlipped .flipInner {
+  transform: rotateY(180deg);
+}
+
+/* Keyboard-only focus indicator (does not appear on mouse click) */
+.flipInner:focus-visible {
+  box-shadow: 0 0 0 3px var(--tier-accent);
+}
+
+.flipFront,
+.flipBack {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  border: none;
+  border-radius: 22px;
+  padding: 24px 18px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Front */
+.flipFront {
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  text-align: center;
+  color: #2b2350;
+  background: linear-gradient(180deg, #ffffff 0%, #f3f0ff 100%);
+  box-shadow: 0 14px 36px rgba(90, 67, 193, 0.14);
+}
+
+.flipCardHighlight .flipFront {
+  border: none;
+  box-shadow: 0 14px 36px rgba(90, 67, 193, 0.14);
+}
+
+/* Badge with halo */
+.tierBadgeWrap {
+  position: relative;
+  display: grid;
+  place-items: center;
+  inline-size: 100%;
+}
+
+.tierBadgeWrap::before {
+  content: "";
+  position: absolute;
+  inline-size: 190px;
+  block-size: 190px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(123, 97, 255, 0.28) 0%,
+    rgba(47, 128, 237, 0.14) 45%,
+    transparent 70%
+  );
+  filter: blur(6px);
+  transition:
+    transform 0.5s ease,
+    opacity 0.5s ease;
+}
+
+.tierBadge {
+  position: relative;
+  display: block;
+  inline-size: clamp(150px, 12vw, 200px);
+  block-size: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 18px rgba(90, 67, 193, 0.28));
+  transition: transform 0.5s ease;
+  user-select: none;
+}
+
+.flipCard:hover .tierBadge {
+  transform: scale(1.06) rotate(-3deg);
+}
+
+.tierName {
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: #2b2350;
+}
+
+.tierDetails {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--tier-soft);
+  background: #f3f0ff;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--tier-primary);
+}
+
+/* Back */
+.flipBack {
+  transform: rotateY(180deg);
+  justify-content: center;
+  overflow: hidden;
+  background: linear-gradient(165deg, #ffffff 0%, #e9e3ff 100%);
+  color: #2b2350;
+  box-shadow: 0 18px 44px rgba(90, 67, 193, 0.28);
+}
+
+/* Gradient top bar (keeps the rounded corners) */
+.flipBack::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  block-size: 5px;
+  background: linear-gradient(
+    90deg,
+    var(--tier-primary),
+    var(--tier-secondary),
+    var(--tier-check)
+  );
+}
+
+.tierPerks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 13px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  line-height: 1.4;
+  text-align: start;
+}
+
+.tierPerks li {
+  position: relative;
+  padding-inline-start: 28px;
+}
+
+.tierPerks li::before {
+  content: "✓";
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  inline-size: 19px;
+  block-size: 19px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--tier-check), var(--tier-secondary));
+  color: #fff;
+  font-size: 0.68rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.tierNote {
+  max-inline-size: 760px;
+  margin: clamp(1.75rem, 1.25rem + 1vw, 2.5rem) auto 0;
+  text-align: center;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--color-muted);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1100px) {
+  .tierGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 1080px) {
   .grid {
     grid-template-columns: repeat(2, 1fr);
@@ -172,6 +399,12 @@
     flex-basis: 140px;
     inline-size: 140px;
     block-size: 50px;
+  }
+}
+
+@media (max-width: 720px) {
+  .tierGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -197,6 +430,31 @@
   }
 }
 
+@media (max-width: 480px) {
+  .tierGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .tierBadge {
+    inline-size: 160px;
+  }
+}
+
+/* Touch devices: no sticky hover, flip by tap only */
+@media (hover: none) {
+  .flipCard:hover .flipInner {
+    transform: none;
+  }
+
+  .isFlipped .flipInner {
+    transform: rotateY(180deg);
+  }
+
+  .flipCard:hover .tierBadge {
+    transform: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .vendorCarousel {
     overflow-x: auto;
@@ -206,5 +464,11 @@
 
   .vendorTrack {
     animation: none;
+  }
+
+  .flipInner,
+  .tierBadge,
+  .tierBadgeWrap::before {
+    transition: none;
   }
 }

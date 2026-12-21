@@ -1,19 +1,25 @@
 import type { Metadata, Viewport } from "next";
 import { Cairo, Poppins } from "next/font/google";
 import { notFound } from "next/navigation";
+
 import { Footer } from "@/components/layout/footer/Footer";
 import { Header } from "@/components/layout/header/Header";
 import { WpBakeryCtaReveal } from "@/components/ui/WpBakeryCtaReveal";
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
+import Chatbot from "@/components/chatbot/Chatbot";
+
 import {
   getProductMenu,
   getServiceMenu,
   getSiteSettings,
   getTechnologyMenu,
 } from "@/lib/content/service";
+
 import { getDirection, isLocale, localeMeta, locales } from "@/lib/i18n/config";
+
 import { getDictionary } from "@/lib/i18n/get-dictionary";
 import { buildNavigation, routes } from "@/lib/navigation";
+
 import "../globals.css";
 
 const poppins = Poppins({
@@ -31,6 +37,9 @@ const cairo = Cairo({
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://veipex.com";
 
+// +20 12 01996000 (international format, digits only)
+const WHATSAPP_PHONE = "201201996000";
+
 export function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
 }
@@ -43,21 +52,31 @@ export async function generateMetadata({
   params,
 }: LayoutProps<"/[lang]">): Promise<Metadata> {
   const { lang } = await params;
+
   if (!isLocale(lang)) return {};
+
   const dict = await getDictionary(lang);
 
   return {
     metadataBase: new URL(siteUrl),
+
     title: {
       default: dict.meta.defaultTitle,
       template: `%s | ${dict.meta.siteName}`,
     },
+
     description: dict.meta.defaultDescription,
     applicationName: dict.meta.siteName,
+
     alternates: {
       canonical: `/${lang}`,
-      languages: { en: "/en", ar: "/ar", "x-default": "/en" },
+      languages: {
+        en: "/en",
+        ar: "/ar",
+        "x-default": "/en",
+      },
     },
+
     openGraph: {
       type: "website",
       siteName: dict.meta.siteName,
@@ -74,6 +93,7 @@ export default async function LocaleLayout({
   params,
 }: LayoutProps<"/[lang]">) {
   const { lang } = await params;
+
   if (!isLocale(lang)) notFound();
 
   const [dict, settings, products, technologies, services] = await Promise.all([
@@ -83,7 +103,12 @@ export default async function LocaleLayout({
     getTechnologyMenu(lang),
     getServiceMenu(lang),
   ]);
-  const navItems = buildNavigation(dict, { products, technologies, services });
+
+  const navItems = buildNavigation(dict, {
+    products,
+    technologies,
+    services,
+  });
 
   return (
     <html
@@ -95,10 +120,14 @@ export default async function LocaleLayout({
         <a href="#main" className="skip-link">
           {dict.a11y.skipToContent}
         </a>
+
         <Header
           locale={lang}
           items={navItems}
-          cta={{ label: dict.cta.reachUs, href: routes.contact }}
+          cta={{
+            label: dict.cta.reachUs,
+            href: routes.contact,
+          }}
           labels={{
             home: dict.a11y.home,
             mainNav: dict.a11y.mainNav,
@@ -108,20 +137,22 @@ export default async function LocaleLayout({
           }}
           menuLabels={dict.menu}
         />
+
         <main id="main">{children}</main>
+
         <Footer
           locale={lang}
           dict={dict}
           settings={settings}
           items={navItems}
         />
+
         <WpBakeryCtaReveal />
-        {process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ? (
-          <WhatsAppButton
-            phone={process.env.NEXT_PUBLIC_WHATSAPP_NUMBER}
-            label={dict.a11y.whatsapp}
-          />
-        ) : null}
+
+        <WhatsAppButton phone={WHATSAPP_PHONE} label={dict.a11y.whatsapp} />
+
+        {/* Veipex AI Website Assistant */}
+        <Chatbot />
       </body>
     </html>
   );
