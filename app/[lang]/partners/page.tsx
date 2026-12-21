@@ -165,13 +165,6 @@ export default async function PartnersPage({ params }: PartnersPageProps) {
                 >
                   {page.story.moreAbout}
                 </ButtonLink>
-                <div className={styles.ceo}>
-                  <span className={styles.ceoAvatar} aria-hidden="true" />
-                  <span>
-                    <strong>{page.story.ceoName}</strong>
-                    <small>{page.story.ceoTitle}</small>
-                  </span>
-                </div>
               </div>
               <div className={styles.storyCards}>
                 <div className={styles.ratingCard}>

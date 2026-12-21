@@ -36,6 +36,7 @@ export type WhyPartnerProps = {
 };
 
 const TIER_BADGE_SRC = "/images/padge.png";
+const FIRST_TIER_BADGE_SRC = "/images/snoom%20padge.png";
 
 export function WhyPartner({
   locale,
@@ -161,7 +162,9 @@ export function WhyPartner({
                         <div className={styles.tierBadgeWrap}>
                           <img
                             className={styles.tierBadge}
-                            src={TIER_BADGE_SRC}
+                            src={
+                              idx === 0 ? FIRST_TIER_BADGE_SRC : TIER_BADGE_SRC
+                            }
                             alt={tier.name ?? ""}
                             width={200}
                             height={200}

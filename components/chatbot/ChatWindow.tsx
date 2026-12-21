@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { Bot, X, Sparkles, MessageCircle } from "lucide-react";
+import { Bot, X } from "lucide-react";
 
 import ChatInput from "./ChatInput";
 import ChatMessage, { type ChatMessageData } from "./ChatMessage";
@@ -14,6 +14,7 @@ interface Props {
 }
 
 const suggestions = [
+  "Give me a brief introduction about Veipex.",
   "What products does Veipex offer?",
   "Tell me about your technologies.",
   "What services do you provide?",
@@ -123,7 +124,6 @@ export default function ChatWindow({
           backgroundColor: "#ffffff",
         }}
       >
-        {/* Welcome label */}
         <div
           style={{
             textAlign: "center",
@@ -155,7 +155,7 @@ export default function ChatWindow({
           </div>
         )}
 
-        {/* Suggested questions */}
+        {/* SUGGESTED QUESTIONS */}
         {messages.length === 1 && !isLoading && (
           <div
             style={{
