@@ -142,54 +142,58 @@
       "tierNote": "The annual revenue target must be achieved by December 31st. If you reach it earlier, you are promoted instantly.",
       "tiers": [
         {
-          "threshold": "$1K+",
+          "threshold": "Enterprise Telephony",
           "perks": [
-            "Partner portal access",
-            "Purchase support",
-            "NFR licenses",
-            "Website listing"
+            "IP phones & DECT mobility",
+            "HD voice hardware",
+            "Zero-touch provisioning",
+            "Evaluation units",
+            "PBX pairing",
+            "Regional stock"
           ]
         },
         {
-          "threshold": "$5K+",
+          "threshold": "Network & Cybersecurity",
           "perks": [
-            "Dedicated account manager",
-            "Partner portal access",
-            "10 support tickets per year",
-            "NFR licenses",
-            "Website listing"
+            "Firewalls & SD-WAN",
+            "Security advisor",
+            "Zero-trust edge",
+            "Central policy control",
+            "PoC/sizing",
+            "Co-branded kit"
           ]
         },
         {
-          "threshold": "$25K+",
+          "threshold": "Digital Trust & PKI",
           "highlighted": true,
           "perks": [
-            "Qualified leads",
-            "Unlimited support",
-            "Dedicated account manager",
-            "NFR licenses",
-            "Website listing"
+            "Compliant e-signatures",
+            "Certificate lifecycle control",
+            "IAM readiness",
+            "Sandbox onboarding",
+            "Deal registration"
           ]
         },
         {
-          "threshold": "$50K+",
+          "threshold": "Unified Communications",
           "highlighted": true,
           "perks": [
-            "Priority & unlimited support",
-            "Qualified leads",
-            "Dedicated account manager",
-            "NFR licenses",
+            "Cloud/on-prem IP PBX",
+            "Account manager",
+            "Partner portal",
+            "10 tickets/yr",
+            "NFR/demo lab",
             "Website listing"
           ]
         },
         {
-          "threshold": "$150K+",
+          "threshold": "Workforce Intelligence",
           "perks": [
-            "Priority & unlimited support",
-            "Qualified leads",
-            "Dedicated account manager",
-            "NFR licenses",
-            "Website listing"
+            "Time & field tracking",
+            "hybrid visibility",
+            "timesheet-to-invoice sync",
+            "recurring margins",
+            " rollout help"
           ]
         }
       ]

@@ -17,6 +17,7 @@ export type WhyPartnerReason = {
 
 export type PartnerTier = {
   name?: string;
+  threshold?: string;
   perks: string[];
   highlighted?: boolean;
 };
@@ -37,6 +38,10 @@ export type WhyPartnerProps = {
 
 const TIER_BADGE_SRC = "/images/padge.png";
 const FIRST_TIER_BADGE_SRC = "/images/snoom%20padge.png";
+const SECOND_TIER_BADGE_SRC = "/images/FORTINET.png";
+const THIRD_TIER_BADGE_SRC = "/images/EMUDRAH.png";
+const FOURTH_TIER_BADGE_SRC = "/images/3CX.png";
+const FIFTH_TIER_BADGE_SRC = "/images/Hub%20staff.png";
 
 export function WhyPartner({
   locale,
@@ -143,6 +148,19 @@ export function WhyPartner({
                   .filter(Boolean)
                   .join(" ");
 
+                const badgeSrc =
+                  idx === 0
+                    ? FIRST_TIER_BADGE_SRC
+                    : idx === 1
+                      ? SECOND_TIER_BADGE_SRC
+                      : idx === 2
+                        ? THIRD_TIER_BADGE_SRC
+                        : idx === 3
+                          ? FOURTH_TIER_BADGE_SRC
+                          : idx === 4
+                            ? FIFTH_TIER_BADGE_SRC
+                            : TIER_BADGE_SRC;
+
                 return (
                   <Reveal key={idx} delay={idx * 80} className={cardClass}>
                     <div
@@ -162,9 +180,7 @@ export function WhyPartner({
                         <div className={styles.tierBadgeWrap}>
                           <img
                             className={styles.tierBadge}
-                            src={
-                              idx === 0 ? FIRST_TIER_BADGE_SRC : TIER_BADGE_SRC
-                            }
+                            src={badgeSrc}
                             alt={tier.name ?? ""}
                             width={200}
                             height={200}
@@ -177,6 +193,11 @@ export function WhyPartner({
                           <strong className={styles.tierName}>
                             {tier.name}
                           </strong>
+                        )}
+                        {tier.threshold && (
+                          <span className={styles.tierThreshold}>
+                            {tier.threshold}
+                          </span>
                         )}
                         {tierDetails && (
                           <span className={styles.tierDetails}>
