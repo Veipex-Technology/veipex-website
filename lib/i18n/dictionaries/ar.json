@@ -759,7 +759,8 @@
     "filterMarketing": "التسويق",
     "filterPreSales": "ما قبل البيع",
     "filterSales": "المبيعات",
-    "filterManagerial": "الإدارة"
+    "filterManagerial": "الإدارة",
+    "management": "الإدارة"
   },
   "states": {
     "loading": "جارٍ التحميل…",

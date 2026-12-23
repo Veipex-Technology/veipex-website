@@ -758,7 +758,8 @@
     "filterMarketing": "Marketing",
     "filterPreSales": "Pre-Sales",
     "filterSales": "Sales",
-    "filterManagerial": "Managerial"
+    "filterManagerial": "Managerial",
+    "management": "Management"
   },
   "states": {
     "loading": "Loading…",
