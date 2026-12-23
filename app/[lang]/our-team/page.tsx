@@ -110,6 +110,7 @@ export default async function OurTeamPage({ params }: OurTeamPageProps) {
               "pre-sales": copy.filterSales === "" ? "" : copy.filterPreSales,
               sales: copy.filterSales,
               managerial: copy.filterManagerial,
+              management: dict.ourTeam.management,
             }}
             memberCountTemplate={copy.memberCount}
             noResults={copy.noResults}
