@@ -18,15 +18,22 @@ type FooterProps = {
   items: NavItem[];
 };
 
-const PLATFORM_NAMES: Record<
-  SiteSettings["socials"][number]["platform"],
-  string
-> = {
+type Platform = SiteSettings["socials"][number]["platform"];
+
+const PLATFORM_NAMES: Record<Platform, string> = {
   linkedin: "LinkedIn",
   x: "X",
   facebook: "Facebook",
   instagram: "Instagram",
   youtube: "YouTube",
+};
+
+const SOCIAL_URLS: Record<Platform, string> = {
+  linkedin: "https://eg.linkedin.com/company/veipextechnologyllc",
+  x: "https://x.com/VeipexTek",
+  facebook: "https://www.facebook.com/veipextechnology",
+  instagram: "https://www.instagram.com/veipextechnologyllc",
+  youtube: "https://www.youtube.com/channel/UCnpvMzVNZrk3KnqvghnM_5w",
 };
 
 type Column = {
@@ -74,10 +81,10 @@ function buildColumns(items: NavItem[], dict: Dictionary): Column[] {
 
 export function Footer({ locale, dict, settings, items }: FooterProps) {
   const year = new Date().getFullYear();
-  // CMS-supplied URLs: allow only http(s) or "#" placeholders
-  const socials = settings.socials.filter((s) =>
-    /^(https?:\/\/|#$)/i.test(s.url),
-  );
+  const socials = settings.socials.map((s) => ({
+    platform: s.platform,
+    url: SOCIAL_URLS[s.platform],
+  }));
   const columns = buildColumns(items, dict);
 
   return (
@@ -137,25 +144,21 @@ export function Footer({ locale, dict, settings, items }: FooterProps) {
                 <div className={styles.socialBlock}>
                   <p className={styles.socialTitle}>{dict.footer.followUs}</p>
                   <ul role="list" className={styles.socials}>
-                    {socials.map((social) => {
-                      const external = social.url !== "#";
-                      return (
-                        <li key={social.platform}>
-                          <a
-                            href={social.url}
-                            aria-label={dict.a11y.social.replace(
-                              "{platform}",
-                              PLATFORM_NAMES[social.platform],
-                            )}
-                            {...(external
-                              ? { target: "_blank", rel: "noopener noreferrer" }
-                              : {})}
-                          >
-                            <Icon name={social.platform} size={18} />
-                          </a>
-                        </li>
-                      );
-                    })}
+                    {socials.map((social) => (
+                      <li key={social.platform}>
+                        <a
+                          href={social.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={dict.a11y.social.replace(
+                            "{platform}",
+                            PLATFORM_NAMES[social.platform],
+                          )}
+                        >
+                          <Icon name={social.platform} size={18} />
+                        </a>
+                      </li>
+                    ))}
                   </ul>
                 </div>
               ) : null}
