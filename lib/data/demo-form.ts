@@ -75,11 +75,42 @@ async function getDocTypeNames(doctype: string) {
   return uniqueValues(rows.map((row) => row.name));
 }
 
+/** Technology Item IDs are often random, so read the readable title instead. */
+async function getTechnologyItemNames() {
+  const rows = await getList<{ technology_item_name?: string }>(
+    "Technology Item",
+    { fields: ["technology_item_name"], limit: 0 },
+    optionsCache,
+  );
+  const names = rows
+    .map((row) => row.technology_item_name?.trim())
+    .filter((name): name is string => Boolean(name));
+
+  // Not split on commas: "Governance, Risk & Compliance (GRC)" is one item
+  return [...new Set(names)].sort((a, b) => a.localeCompare(b));
+}
+
+/** The form sends titles, but ERPNext links rows to the Technology Item ID. */
+async function toTechnologyRows(titles: string[]) {
+  const items = await getList<{ name: string; technology_item_name?: string }>(
+    "Technology Item",
+    { fields: ["name", "technology_item_name"], limit: 0 },
+    optionsCache,
+  );
+  const idByTitle = new Map(
+    items.map((item) => [item.technology_item_name?.trim(), item.name]),
+  );
+
+  return titles.map((title) => ({
+    interested_in_technology: idByTitle.get(title) ?? title,
+  }));
+}
+
 /** Select options for the demo form. Never returns the submissions themselves (they contain personal data). */
 export async function getDemoFormOptions() {
   const [products, technologies, services, countryRows] = await Promise.all([
     getDocTypeNames("Sub Item"),
-    getDocTypeNames("Technology Item"),
+    getTechnologyItemNames(),
     getDocTypeNames("Services"),
     getList<{ country_name?: string }>(
       "Country",
@@ -138,19 +169,28 @@ export async function createDemoRequest(input: DemoRequest) {
       }));
     }
     if (Array.isArray(rows) && rows.length > 0) {
-      const values = rows.flatMap((row) =>
-        typeof row === "object" && row !== null
-          ? normalizeMultiValue((row as Record<string, unknown>)[rowField])
-          : normalizeMultiValue(row),
-      );
-      const linkedDoctype =
-        name === "interstedin"
-          ? "Interested In Products"
-          : name === "interested_in_technology"
-            ? "Interested In Technology"
+      // Keep each selected value whole, including any commas
+      const values = rows.flatMap((row) => {
+        const value =
+          typeof row === "object" && row !== null
+            ? (row as Record<string, unknown>)[rowField]
+            : row;
+        return typeof value === "string" && value.trim() ? [value.trim()] : [];
+      });
+      if (name === "interested_in_technology") {
+        payload[name] = await toTechnologyRows(values);
+      } else {
+        const linkedDoctype =
+          name === "interstedin"
+            ? "Interested In Products"
             : "Interested In Services";
-      await ensureLinkedRecords(linkedDoctype, values);
-      payload[name] = rows;
+        await ensureLinkedRecords(linkedDoctype, values);
+        // The product field in ERPNext is "interested_in_product" (no "s")
+        payload[name] =
+          name === "interstedin"
+            ? values.map((value) => ({ interested_in_product: value }))
+            : rows;
+      }
     }
   }
 
