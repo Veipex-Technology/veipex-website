@@ -192,28 +192,34 @@
     padding-inline-start: 0;
   }
 
-  /* Video fills the whole hero, behind the text */
+  /* Frame covers the whole hero, behind the text */
   .heroVideoFrame {
     position: absolute;
     inset: 0;
     opacity: 1;
   }
 
+  /* Smaller video, vertically centered */
   .heroVideo {
     inline-size: 100%;
-    block-size: 100%;
+    block-size: 65%; /* video size: lower = smaller */
     max-inline-size: 100%;
-    inset-block-start: 0;
+    inset-block-start: 17.5%; /* (100% - block-size) / 2 */
     margin: 0;
     object-fit: cover;
     object-position: 85% center; /* keeps the globe in view */
-    -webkit-mask-image: none;
-    mask-image: none;
+    -webkit-mask-image: linear-gradient(
+      transparent,
+      #000 20%,
+      #000 80%,
+      transparent
+    );
+    mask-image: linear-gradient(transparent, #000 20%, #000 80%, transparent);
   }
 
-  /* Darkens the video so the text stays readable */
+  /* Light layer: video stays clear, text stays readable */
   .heroOverlay,
   .heroOverlayRtl {
-    background: rgb(2 11 43 / 0.65);
+    background: rgb(2 11 43 / 0.25); /* lower = clearer video */
   }
 }
