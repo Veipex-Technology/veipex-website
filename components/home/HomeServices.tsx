@@ -53,7 +53,7 @@ export function HomeServices({
             grabCursor
             rewind
             spaceBetween={24}
-            slidesPerView={1.15}
+            slidesPerView={1}
             breakpoints={{
               640: { slidesPerView: 2 },
               960: { slidesPerView: 3 },

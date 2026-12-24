@@ -184,16 +184,36 @@
 
 /* ---------- Mobile ---------- */
 @media (max-width: 768px) {
+  .hero.hero {
+    padding-block: 5rem 3rem;
+  }
+
   .headlineCol {
     padding-inline-start: 0;
   }
 
+  /* Video fills the whole hero, behind the text */
   .heroVideoFrame {
-    opacity: 0.45;
+    position: absolute;
+    inset: 0;
+    opacity: 1;
   }
 
+  .heroVideo {
+    inline-size: 100%;
+    block-size: 100%;
+    max-inline-size: 100%;
+    inset-block-start: 0;
+    margin: 0;
+    object-fit: cover;
+    object-position: 85% center; /* keeps the globe in view */
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  /* Darkens the video so the text stays readable */
   .heroOverlay,
   .heroOverlayRtl {
-    background: rgb(2 11 43 / 0.55);
+    background: rgb(2 11 43 / 0.65);
   }
 }

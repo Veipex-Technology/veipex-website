@@ -63,8 +63,24 @@
 }
 
 @media (max-width: 860px) {
-  .bandWrap {
+  .band {
     flex-direction: column;
-    align-items: flex-start;
+    align-items: stretch;
+    gap: 2rem;
+    padding-block: 2.5rem;
+    padding-inline: 1.5rem;
+  }
+
+  .copy {
+    max-inline-size: 100%;
+  }
+
+  .action {
+    display: flex;
+  }
+
+  .action > a {
+    inline-size: 100%;
+    justify-content: center;
   }
 }
