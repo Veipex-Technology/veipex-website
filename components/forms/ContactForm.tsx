@@ -47,7 +47,6 @@ export function ContactForm({ labels }: ContactFormProps) {
       const result = (await response.json()) as { error?: string };
       if (!response.ok) throw new Error(result.error || labels.error);
       setStatus("success");
-      event.currentTarget.reset();
     } catch (submissionError) {
       setError(
         submissionError instanceof Error

@@ -219,16 +219,6 @@ export function MegaMenu({
           </ul>
         </div>
       </div>
-
-      <div className={styles.footer}>
-        <Link
-          href={localizedPath(locale, labels.overviewHref)}
-          className={styles.overview}
-        >
-          {labels.overview}
-          <Icon name="arrow" size={16} />
-        </Link>
-      </div>
     </div>
   );
 }
